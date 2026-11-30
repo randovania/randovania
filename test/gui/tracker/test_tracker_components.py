@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING
 import pytest
 from PySide6 import QtWidgets
 
+from randovania.game.game_enum import RandovaniaGame
+from randovania.game_description.db.event_pickup import EventPickupNode
 from randovania.gui.tracker import tracker_core
 from randovania.gui.tracker.tracker_canvas_map import TrackerCanvasMap
 from randovania.gui.tracker.tracker_component import TrackerComponent
@@ -14,6 +16,7 @@ from randovania.gui.tracker.tracker_graph_map import TrackerGraphMap
 from randovania.gui.tracker.tracker_pickup_inventory import TrackerPickupInventory
 from randovania.gui.tracker.tracker_teleporters import TrackerTeleporters
 from randovania.gui.tracker.tracker_text_map import TrackerTextMap
+from randovania.interface_common.preset_manager import PresetManager
 from randovania.layout.lib.teleporters import TeleporterShuffleMode
 from randovania.lib import json_lib
 
@@ -51,6 +54,25 @@ async def test_creates_canvas_map_when_game_allows_it(skip_qtbot, tmp_path: Path
     skip_qtbot.add_widget(window)
 
     assert any(isinstance(component, TrackerCanvasMap) for component in window.tracker_components)
+
+
+@pytest.mark.parametrize("part", ["event_node", "pickup_node"])
+async def test_selecting_combined_node_in_canvas_map_adds_an_action(skip_qtbot, tmp_path: Path, part: str):
+    """The canvas map draws the nodes that were combined into an EventPickupNode, not the EventPickupNode itself."""
+    preset = PresetManager(None).default_preset_for_game(RandovaniaGame.METROID_DREAD).get_preset()
+    window = await tracker_core.TrackerWindow.create_new(tmp_path, preset)
+    skip_qtbot.add_widget(window)
+    canvas_map = _component_of(window, TrackerCanvasMap)
+
+    graph_node = next(node for node in window.graph.nodes if isinstance(node.database_node, EventPickupNode))
+    selected_node = getattr(graph_node.database_node, part)
+    assert selected_node in graph_node.area.actual_nodes
+
+    # Run
+    canvas_map.map_canvas.SelectNodeRequest.emit(selected_node)
+
+    # Assert
+    assert window._actions[-1] == graph_node
 
 
 async def test_collecting_pickup_refreshes_the_tracker(tracker, tmp_path: Path):

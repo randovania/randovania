@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Self, override
 
 from PySide6 import QtWidgets
 
+from randovania.game_description.db.event_pickup import EventPickupNode
 from randovania.gui.lib import signal_handling
 from randovania.gui.tracker.tracker_component import TrackerComponent
 from randovania.gui.widgets.data_editor_canvas import DataEditorCanvas
@@ -14,7 +15,7 @@ if TYPE_CHECKING:
     from randovania.game_description.db.node import Node
     from randovania.game_description.db.region import Region
     from randovania.game_description.game_description import GameDescription
-    from randovania.graph.world_graph import WorldGraph
+    from randovania.graph.world_graph import WorldGraph, WorldGraphNode
     from randovania.gui.tracker.tracker_component import TrackerComponentSetup
     from randovania.gui.tracker.tracker_state import TrackerState
 
@@ -80,8 +81,23 @@ class TrackerCanvasMap(TrackerComponent):
         area: Area = self.map_area_combo.currentData()
         self.map_canvas.select_area(area)
 
+    def _graph_node_for(self, node: Node) -> WorldGraphNode:
+        """
+        The canvas draws the database's actual nodes. An event and pickup that were combined into an
+        EventPickupNode have no graph node of their own, so both map to the combined one.
+        """
+        for graph_node in self.graph.nodes:
+            database_node = graph_node.database_node
+            if isinstance(database_node, EventPickupNode) and node in (
+                database_node.event_node,
+                database_node.pickup_node,
+            ):
+                return graph_node
+
+        return self.graph.original_to_node[node.node_index]
+
     def _on_map_select_node(self, node: Node) -> None:
-        self.ActionRequested.emit(self.graph.original_to_node[node.node_index])
+        self.ActionRequested.emit(self._graph_node_for(node))
 
     # Tracker Component
 
