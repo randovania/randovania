@@ -24,6 +24,7 @@ from randovania.game.game_enum import RandovaniaGame
 from randovania.gui.generated.main_window_ui import Ui_MainWindow
 from randovania.gui.lib import async_dialog, common_qt_lib, theme
 from randovania.gui.lib.background_task_mixin import BackgroundTaskMixin
+from randovania.gui.lib.generation_failure_handling import GenerationFailureHandler
 from randovania.gui.lib.window_manager import WindowManager
 from randovania.interface_common import update_checker
 from randovania.interface_common.installation_check import find_bad_installation
@@ -33,6 +34,7 @@ from randovania.layout.layout_description import LayoutDescription
 from randovania.layout.versioned_preset import InvalidPreset, VersionedPreset
 from randovania.lib import enum_lib, json_lib, version_lib
 from randovania.resolver import debug
+from randovania.resolver.exceptions import ImpossibleForSolver
 
 if typing.TYPE_CHECKING:
     from randovania.game_description.game_description import GameDescription
@@ -161,6 +163,7 @@ class MainWindow(WindowManager, BackgroundTaskMixin, Ui_MainWindow):
         self._multiworld_client = multiworld_client
         self._play_game_elements = {}
         self.opened_session_windows = {}
+        self.failure_handler = GenerationFailureHandler(self)
 
         if preview:
             debug.set_level(debug.LogLevel.HIGH)
@@ -453,6 +456,24 @@ class MainWindow(WindowManager, BackgroundTaskMixin, Ui_MainWindow):
         try:
             new_layout = await BackgroundProcessDialog.open_for_background_task(work, "Creating a game...")
         except asyncio.exceptions.CancelledError:
+            return
+        except ImpossibleForSolver as e:
+            # No option to retry: a permalink has a fixed seed number
+            code = await async_dialog.warning(
+                self,
+                "Solver Error",
+                f"{e}.\n\nDo you want to:"
+                f"\n- Keep the generated game, even without any guarantees it's possible"
+                f"\n- Cancel the process",
+                buttons=async_dialog.StandardButton.Save | async_dialog.StandardButton.Cancel,
+                default_button=async_dialog.StandardButton.Cancel,
+            )
+            if code != async_dialog.StandardButton.Save:
+                return
+            new_layout = e.layout
+        except Exception as e:
+            # The progress dialog is already closed, so there's no progress to update
+            await self.failure_handler.handle_exception(e, lambda message, percentage: None)
             return
 
         if permalink.seed_hash is not None and permalink.seed_hash != new_layout.shareable_hash_bytes:

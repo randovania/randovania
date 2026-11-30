@@ -12,6 +12,7 @@ from PySide6 import QtWidgets
 from PySide6.QtWidgets import QDialog
 
 from randovania.game.game_enum import RandovaniaGame
+from randovania.gui.lib.generation_failure_handling import GenerationFailureHandler
 from randovania.gui.lib.qt_network_client import QtNetworkClient
 from randovania.gui.main_window import MainWindow
 from randovania.gui.multiplayer_session_window import MultiplayerSessionWindow
@@ -24,6 +25,7 @@ from randovania.layout.generator_parameters import GeneratorParameters
 from randovania.layout.permalink import Permalink
 from randovania.layout.versioned_preset import VersionedPreset
 from randovania.network_common.multiplayer_session import MultiplayerSessionEntry
+from randovania.resolver.exceptions import GenerationFailure, ImpossibleForSolver
 
 if TYPE_CHECKING:
     import pytest_mock
@@ -183,6 +185,56 @@ async def test_generate_seed_from_permalink(default_main_window, mocker):
         progress_update=ANY, parameters=permalink.parameters, options=default_main_window._options
     )
     default_main_window.open_game_details.assert_called_once_with(mock_generate_layout.return_value)
+
+
+@pytest.mark.parametrize("keep_game", [False, True])
+async def test_generate_seed_from_permalink_impossible_for_solver(default_main_window, mocker, keep_game):
+    permalink = MagicMock(spec=Permalink)
+    permalink.seed_hash = None
+    permalink.parameters = MagicMock(spec=GeneratorParameters)
+    layout = MagicMock()
+    default_main_window.open_game_details = MagicMock()
+    mocker.patch(
+        "randovania.gui.dialog.background_process_dialog.BackgroundProcessDialog.open_for_background_task",
+        new_callable=AsyncMock,
+        side_effect=ImpossibleForSolver("Considered impossible", permalink.parameters, layout),
+    )
+    mock_warning = mocker.patch(
+        "randovania.gui.lib.async_dialog.warning",
+        new_callable=AsyncMock,
+        return_value=(
+            QtWidgets.QMessageBox.StandardButton.Save if keep_game else QtWidgets.QMessageBox.StandardButton.Cancel
+        ),
+    )
+
+    # Run
+    await default_main_window.generate_seed_from_permalink(permalink)
+
+    # Assert
+    mock_warning.assert_awaited_once()
+    if keep_game:
+        default_main_window.open_game_details.assert_called_once_with(layout)
+    else:
+        default_main_window.open_game_details.assert_not_called()
+
+
+async def test_generate_seed_from_permalink_failure(default_main_window, mocker):
+    permalink = MagicMock(spec=Permalink)
+    failure = GenerationFailure("Could not generate", MagicMock(spec=GeneratorParameters), None)
+    default_main_window.open_game_details = MagicMock()
+    default_main_window.failure_handler = MagicMock(spec=GenerationFailureHandler)
+    mocker.patch(
+        "randovania.gui.dialog.background_process_dialog.BackgroundProcessDialog.open_for_background_task",
+        new_callable=AsyncMock,
+        side_effect=failure,
+    )
+
+    # Run
+    await default_main_window.generate_seed_from_permalink(permalink)
+
+    # Assert
+    default_main_window.failure_handler.handle_exception.assert_awaited_once_with(failure, ANY)
+    default_main_window.open_game_details.assert_not_called()
 
 
 @pytest.mark.parametrize("os_type", ["win32", "darwin", "linux"])
