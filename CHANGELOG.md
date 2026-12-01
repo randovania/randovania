@@ -5,7 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [12.1.0] - 2026-12-XX
+## [12.2.0] - 2027-01-??
+
+### Metroid Fusion
+- Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
+
+#### Logic Database
+
+##### Sector 1 (SRX)
+
+- It's now considered logical to refill in Hornoad Housing.
+
+## [12.1.0] - 2026-12-01
 
 - Added: In an async race played in teams, every member of a team can now rename their team's worlds.
 - Changed: Adjusted how the generator decides on when each player should get progression in a Multiworld.
