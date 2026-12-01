@@ -16,7 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - It's now considered logical to refill in Hornoad Housing.
 
-#### Sector 2 (TRO)
+##### Sector 2 (TRO)
 
 - Added: Cathedral: An Intermediate Jump Bombjump to break the upper Bomb Block when climbing the room.
 
