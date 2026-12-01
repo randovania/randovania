@@ -48,13 +48,13 @@ def generate_layout(
     """
     with monitoring.start_transaction(op="task", name="generate_layout") as span:
         games = {preset.game.short_name for preset in parameters.presets}
-        span.set_tag("num_worlds", parameters.world_count)
-        span.set_tag("game", next(iter(games)) if len(games) == 1 else "cross-game")
-        span.set_tag("amount_of_games", len(games))
-        span.set_tag("unique_games", str(sorted(set(games))))
-        span.set_tag("attempts", retries if retries is not None else generator.DEFAULT_ATTEMPTS)
-        span.set_tag("validate_after", options.advanced_validate_seed_after)
-        span.set_tag(
+        span.set_attribute("num_worlds", parameters.world_count)
+        span.set_attribute("game", next(iter(games)) if len(games) == 1 else "cross-game")
+        span.set_attribute("amount_of_games", len(games))
+        span.set_attribute("unique_games", str(sorted(set(games))))
+        span.set_attribute("attempts", retries if retries is not None else generator.DEFAULT_ATTEMPTS)
+        span.set_attribute("validate_after", options.advanced_validate_seed_after)
+        span.set_attribute(
             "dock_rando",
             any(
                 preset.configuration.dock_weakness_distributor.is_any_type_mode(
@@ -63,14 +63,14 @@ def generate_layout(
                 for preset in parameters.presets
             ),
         )
-        span.set_tag(
+        span.set_attribute(
             "minimal_logic", any(preset.configuration.trick_level.minimal_logic for preset in parameters.presets)
         )
         if len(games) == 1:
             manager = PresetManager(None)
             preset = parameters.get_preset(0)
             if manager.is_included_preset_uuid(preset.uuid):
-                span.set_tag("builtin_preset", f"{preset.name} ({preset.game.short_name})")
+                span.set_attribute("builtin_preset", f"{preset.name} ({preset.game.short_name})")
 
         for preset in parameters.presets:
             tag_name_to_trick = {
@@ -113,18 +113,17 @@ def generate_layout(
                 debug_level=debug_level,
                 extra_args=extra_args,
             )
-            span.set_tag("exception", "none")
-            span.set_status("ok")
+            span.set_attribute("exception", "none")
+            span.status = "ok"
             return result
 
         except (asyncio.CancelledError, ConnectionResetError) as err:
-            span.set_tag("exception", type(err).__name__)
-            span.set_status("cancelled")
+            span.set_attribute("exception", type(err).__name__)
             raise
 
         except Exception as err:
-            span.set_tag("exception", type(err).__name__)
-            span.set_status("unknown_error")
+            span.set_attribute("exception", type(err).__name__)
+            span.status = "error"
             raise
 
 
