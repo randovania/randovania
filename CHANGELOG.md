@@ -24,6 +24,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added: Cathedral: An Intermediate Jump Bombjump to break the upper Bomb Block when climbing the room.
 
+##### Sector 5 (ARC)
+
+- Fixed: Transmutation Trial: Climbing the room using the vanilla methods now requires 2 Missiles instead of 1.
+- Added: Transmutation Trial: Added a way to climb the room without Hi-Jump or Walljumps by using an Advanced Stand on Frozen Enemies.
+
 ## [12.1.0] - 2026-12-01
 
 - Added: In an async race played in teams, every member of a team can now rename their team's worlds.
