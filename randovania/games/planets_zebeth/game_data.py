@@ -75,14 +75,14 @@ def _hash_words() -> list[str]:
 
 def _test_data() -> randovania.game.game_test_data.GameTestData:
     return randovania.game.game_test_data.GameTestData(
-        expected_seed_hash="W4GYEY3D",
+        expected_seed_hash="KRER5DTQ",
     )
 
 
 game_data: randovania.game.data.GameData = randovania.game.data.GameData(
     short_name="Planets Zebeth",
     long_name="Metroid Planets (Zebeth)",
-    development_state=randovania.game.development_state.DevelopmentState.SOURCE_ONLY,
+    development_state=randovania.game.development_state.DevelopmentState.STAGING,
     presets=[
         "starter_preset.rdvpreset",
         "starter_preset_shuffle_keys.rdvpreset",
