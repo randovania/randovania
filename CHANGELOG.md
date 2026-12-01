@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Metroid Fusion
 - Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
 
+#### Logic Database
+
+##### Sector 1 (SRX)
+
+- It's now considered logical to refill in Hornoad Housing.
+
 ## [12.1.0] - 2026-12-01
 
 - Added: In an async race played in teams, every member of a team can now rename their team's worlds.
