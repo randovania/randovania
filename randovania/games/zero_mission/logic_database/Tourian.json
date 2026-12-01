@@ -1234,6 +1234,15 @@
                                     {
                                         "type": "resource",
                                         "data": {
+                                            "type": "items",
+                                            "name": "SpaceJump",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
                                             "type": "events",
                                             "name": "MotherBrainDefeated",
                                             "amount": 1,
@@ -1559,11 +1568,8 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Door to Antechamber": {
-                            "type": "and",
-                            "data": {
-                                "comment": null,
-                                "items": []
-                            }
+                            "type": "template",
+                            "data": "Climb Ledges"
                         }
                     }
                 }
@@ -1684,12 +1690,24 @@
                             }
                         },
                         "Door to Elevator to Brinstar": {
-                            "type": "resource",
+                            "type": "and",
                             "data": {
-                                "type": "events",
-                                "name": "TourianMetroids1",
-                                "amount": 1,
-                                "negate": false
+                                "comment": null,
+                                "items": [
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "events",
+                                            "name": "TourianMetroids1",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Climb Ledges"
+                                    }
+                                ]
                             }
                         },
                         "Event - Metroids Defeated": {
@@ -1828,11 +1846,8 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Room Center": {
-                            "type": "and",
-                            "data": {
-                                "comment": null,
-                                "items": []
-                            }
+                            "type": "template",
+                            "data": "Climb Ledges"
                         }
                     }
                 },
@@ -1983,12 +1998,24 @@
                             }
                         },
                         "Door to Entrance": {
-                            "type": "resource",
+                            "type": "and",
                             "data": {
-                                "type": "events",
-                                "name": "TourianMetroids2",
-                                "amount": 1,
-                                "negate": false
+                                "comment": null,
+                                "items": [
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "events",
+                                            "name": "TourianMetroids2",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Climb Ledges"
+                                    }
+                                ]
                             }
                         },
                         "Event - Metroids Defeated": {
@@ -2645,7 +2672,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Climb Ledges"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
