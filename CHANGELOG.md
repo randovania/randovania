@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Logic Database
 
+##### Main Deck
+
+- Added: Central Reactor Core: An Intermediate Shinespark from door to Silo Checkpoint to reach Silo Catwalk or Silo Entry.
+
 ##### Sector 1 (SRX)
 
 - It's now considered logical to refill in Hornoad Housing.
