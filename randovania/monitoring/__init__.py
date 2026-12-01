@@ -9,19 +9,12 @@ from pathlib import Path
 
 import sentry_sdk
 import sentry_sdk.integrations.logging
-import sentry_sdk.scrubber
 import sentry_sdk.types
 
 import randovania
 
 if typing.TYPE_CHECKING:
     from randovania.lib.json_lib import JsonObject_RO
-
-
-class HomeEventScrubber(sentry_sdk.scrubber.EventScrubber):
-    def scrub_dict(self, d: object) -> None:
-        super().scrub_dict(d)
-        _filter_user_home(d)
 
 
 def _filter_data(data: object, str_filter: typing.Callable[[str], str]) -> typing.Any | None:
@@ -85,6 +78,16 @@ def before_send(event: sentry_sdk.types.Event, hint: sentry_sdk.types.Hint) -> s
     return event
 
 
+def before_send_span(span: typing.Any, hint: sentry_sdk.types.Hint) -> typing.Any:
+    _filter_user_home(span)
+    return span
+
+
+def before_send_log(log: typing.Any, hint: sentry_sdk.types.Hint) -> typing.Any:
+    _filter_user_home(log)
+    return log
+
+
 type SentryUrlKeys = typing.Literal["client", "server", "bot"]
 
 
@@ -138,14 +141,14 @@ def _init(
         release=f"v{randovania.VERSION}",
         environment="staging" if randovania.is_dev_version() else "production",
         traces_sampler=traces_sampler,
-        profiles_sample_rate=profiles_sample_rate,
+        profile_session_sample_rate=profiles_sample_rate,
+        profile_lifecycle="trace",
         server_name=server_name,
         auto_session_tracking=include_server,
-        event_scrubber=HomeEventScrubber(),
         before_breadcrumb=before_breadcrumb,
         before_send=before_send,
-        enable_logs=True,
-        # before_send_log=before_send_log,  # If we need to explicitly filter user data
+        before_send_span=before_send_span,
+        before_send_log=before_send_log,
     )
     sentry_sdk.Scope.get_global_scope().set_context(
         "os",
@@ -180,16 +183,16 @@ def bot_init() -> None:
 
 trace_function = sentry_sdk.trace
 set_tag = sentry_sdk.set_tag
-start_transaction = sentry_sdk.start_transaction
+
+
+def start_transaction(op: str, name: str) -> sentry_sdk.traces.Span:
+    return sentry_sdk.start_span(name=name, attributes={"sentry.op": op})
 
 
 def trace_block(description: str):
     current_span = sentry_sdk.get_current_span()
     if current_span is not None:
-        return current_span.start_child(
-            op=sentry_sdk.consts.OP.FUNCTION,
-            description=description,
-        )
+        return sentry_sdk.start_span(name=description, attributes={"sentry.op": sentry_sdk.consts.OP.FUNCTION})
     else:
         return contextlib.nullcontext()
 
