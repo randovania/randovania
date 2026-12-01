@@ -50,36 +50,36 @@ def describe_session(session: MultiplayerSession, world: World | None = None) ->
 
 
 async def emit_session_meta_update(sa: ServerApp, session: MultiplayerSession) -> None:
-    with sentry_sdk.start_span(op="emit", description="session_meta_update") as span:
-        span.set_data("session.id", session.id)
-        span.set_data("session.name", session.name)
+    with sentry_sdk.start_span(name="session_meta_update", attributes={"sentry.op": "emit"}) as span:
+        span.set_attribute("session.id", session.id)
+        span.set_attribute("session.name", session.name)
         sa.logger.debug("multiplayer_session_meta_update for session %d (%s)", session.id, session.name)
 
         await _emit(client_signals.SessionMetaUpdate, sa, session)(session.create_session_entry().as_json)
 
 
 async def emit_session_actions_update(sa: ServerApp, session: MultiplayerSession) -> None:
-    with sentry_sdk.start_span(op="emit", description="session_actions_update") as span:
+    with sentry_sdk.start_span(name="session_actions_update", attributes={"sentry.op": "emit"}) as span:
         sa.logger.debug("multiplayer_session_actions_update for session %d (%s)", session.id, session.name)
         # FIXME: some sort of pagination for the clients.
         # Ideally the client stores locally all the actions it has received, so it only needs to request the difference
         actions = session.describe_actions()
 
-        span.set_data("session.id", session.id)
-        span.set_data("session.name", session.name)
-        span.set_data("session.actions", len(actions.actions))
+        span.set_attribute("session.id", session.id)
+        span.set_attribute("session.name", session.name)
+        span.set_attribute("session.actions", len(actions.actions))
 
         await _emit(client_signals.SessionActionsUpdate, sa, session)(construct_pack.encode(actions))
 
 
 async def emit_session_audit_update(sa: ServerApp, session: MultiplayerSession) -> None:
-    with sentry_sdk.start_span(op="emit", description="session_audit_update") as span:
+    with sentry_sdk.start_span(name="session_audit_update", attributes={"sentry.op": "emit"}) as span:
         sa.logger.debug("multiplayer_session_audit_update for session %d (%s)", session.id, session.name)
         log = session.get_audit_log()
 
-        span.set_data("session.id", session.id)
-        span.set_data("session.name", session.name)
-        span.set_data("session.audit", len(log.entries))
+        span.set_attribute("session.id", session.id)
+        span.set_attribute("session.name", session.name)
+        span.set_attribute("session.audit", len(log.entries))
 
         await _emit(client_signals.SessionAuditUpdate, sa, session)(construct_pack.encode(log))
 
