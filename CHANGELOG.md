@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ##### Sector 1 (SRX)
 
-- Hornoad Hole: It's now considered logical to refill your health.
+- Changed: Hornoad Hole: It's now considered logical to refill your health.
 
 ##### Sector 2 (TRO)
 
@@ -34,6 +34,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed: Transmutation Trial: Climbing the room using the vanilla methods now requires 2 Missiles instead of 1.
 - Added: Transmutation Trial: Added a way to climb the room without Hi-Jump or Walljumps by using an Advanced Stand on Frozen Enemies.
+
+##### Sector 6 (NOC)
+
+- Changed: Cavern Save Access: It's now considered logical to refill your health.
 
 ## [12.1.0] - 2026-12-01
 
