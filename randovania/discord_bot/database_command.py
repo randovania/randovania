@@ -211,7 +211,7 @@ def render_area_with_pillow(area: Area, region: Region, data_path: Path) -> io.B
 
     area_image_path = _find_map_image(maps_path.joinpath(region.name), area.map_name)
     if area_image_path is not None:
-        im, location_to_pos = _crop_area_image(_open_rgba(area_image_path), area)
+        im, base_to_pos = _crop_area_image(_open_rgba(area_image_path), area)
 
     else:
         # if no area image, crop the region image if there's one
@@ -222,12 +222,11 @@ def render_area_with_pillow(area: Area, region: Region, data_path: Path) -> io.B
         cropped = _crop_region_image(_open_rgba(region_image_path), region, area)
         if cropped is None:
             return None
-        im, location_to_pos = cropped
+        im, base_to_pos = cropped
 
     # render at a higher resolution so the lines and text are sharp
     # small rooms are zoomed in more, so the nodes and their names don't overlap
     scale = min(max(_TARGET_IMAGE_WIDTH / im.width, _MIN_RENDER_SCALE), _MAX_RENDER_SCALE)
-    base_to_pos = location_to_pos
     im = im.resize((round(im.width * scale), round(im.height * scale)), PIL.Image.Resampling.LANCZOS)
     font = ImageFont.load_default(size=20)
     draw = ImageDraw.Draw(im)
