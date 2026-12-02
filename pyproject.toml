@@ -51,7 +51,7 @@ dependencies = [
     # Versioning presets
     "dulwich>=0.24.6", # Older versions have an issue on windows when using ProcessPoolExecutor
     # error reports
-    "sentry-sdk",
+    "sentry-sdk>=3",
     # Patch GamesPatches JSON from rdvgame
     "json-delta",
     # For the Version class
@@ -137,7 +137,7 @@ server = [
     "fastapi-socketio-handler>=0.4.0", # socketio server
 
     # monitoring
-    "sentry-sdk[fastapi]>=2.35.0",
+    "sentry-sdk[fastapi]>=3",
     "prometheus-fastapi-instrumentator",
 
     # discord auth
