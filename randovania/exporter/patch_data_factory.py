@@ -111,7 +111,6 @@ class PatchDataFactory[Configuration: BaseConfiguration, CosmeticPatches: BaseCo
                 json.dumps(description_json).encode("utf-8"),
                 filename="rdvgame.json",
                 content_type="application/json",
-                add_to_transactions=True,
             )
 
     def create_data(self, custom_metadata: PatcherDataMeta | None = None) -> dict:
