@@ -23,8 +23,34 @@ if TYPE_CHECKING:
     from randovania.interface_common.options import Options, PerGameOptions
 
 
-def _is_valid_input_dir(path: Path) -> bool:
-    return path.joinpath("data.win").exists() and path.joinpath("Metroid Planets v1.27g.exe").exists()
+_MAX_LABEL_SIZE = 16777215
+
+
+def _get_updated_input_folder_label(path: Path) -> str:
+    base_text = ""
+    if path.joinpath("execute_shell_simple.dll").exists():
+        if path.joinpath("libdlgmod_x64.dll").exists():
+            base_text = """
+                        <font color='red'><b>YYC version detected!
+                        Since the code is not decompilable in this version, it cannot be patched.</b></font>
+                        """
+        # else it's 1.27g VM
+    return base_text
+
+
+def _is_valid_input_dir(game_export_dialog: PlanetsZebethGameExportDialog) -> bool:
+    path = game_export_dialog.input_folder
+    error_msg = _get_updated_input_folder_label(path)
+
+    game_export_dialog.input_folder_error_label.setMaximumSize(
+        0 if error_msg == "" else _MAX_LABEL_SIZE,
+        0 if error_msg == "" else _MAX_LABEL_SIZE,
+    )
+    game_export_dialog.input_folder_error_label.setText(error_msg)
+
+    return (
+        error_msg == "" and path.joinpath("data.win").exists() and path.joinpath("Metroid Planets v1.27g.exe").exists()
+    )
 
 
 class PlanetsZebethGameExportDialog(GameExportDialog[PlanetsZebethConfiguration], Ui_PlanetsZebethGameExportDialog):
@@ -62,9 +88,7 @@ class PlanetsZebethGameExportDialog(GameExportDialog[PlanetsZebethConfiguration]
         add_field_validation(
             accept_button=self.accept_button,
             fields={
-                self.input_folder_edit: lambda: (
-                    not (self.input_folder.is_dir() and _is_valid_input_dir(self.input_folder))
-                ),
+                self.input_folder_edit: lambda: not (self.input_folder.is_dir() and _is_valid_input_dir(self)),
                 self.output_folder_edit: lambda: (
                     not (self.output_folder.is_dir() and self.output_folder != self.input_folder)
                 ),
