@@ -26,6 +26,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added: Cathedral: An Intermediate Jump Bombjump to break the upper Bomb Block when climbing the room.
 
+##### Sector 4 (AQA)
+
+- Changed: Cargo Hold: Breaking the Speed Booster blocks from the left is now trickless if you have Space Jump but no Hi-Jump.
+
 ##### Sector 5 (ARC)
 
 - Fixed: Transmutation Trial: Climbing the room using the vanilla methods now requires 2 Missiles instead of 1.
