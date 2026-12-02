@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed: Transmutation Trial: Climbing the room using the vanilla methods now requires 2 Missiles instead of 1.
 - Added: Transmutation Trial: Added a way to climb the room without Hi-Jump or Walljumps by using an Advanced Stand on Frozen Enemies.
+- Changed: Crow's Nest: The Walljump to get up to the Pirate section has been bumped to Walljump Advanced.
 
 ##### Sector 6 (NOC)
 
