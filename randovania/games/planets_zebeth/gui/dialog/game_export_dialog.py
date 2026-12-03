@@ -32,7 +32,7 @@ def _get_updated_input_folder_label(path: Path) -> str:
         if path.joinpath("libdlgmod_x64.dll").exists():
             base_text = """
                         <font color='red'><b>YYC version detected!
-                        Since the code is not decompilable in this version, it cannot be patched.</b></font>
+                        This version of Planets is not supported by Randovania.</b></font>
                         """
         # else it's 1.27g VM
     return base_text
