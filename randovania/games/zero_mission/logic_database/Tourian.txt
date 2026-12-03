@@ -104,7 +104,10 @@ Extra - room_id: [4, 9]
   * Missile Door to Rinka Hall/Door to Command Center
   * Extra - door_idx: [18]
   > Arena
-      Tunnel Climb
+      After Tourian Zebetites Defeated and Tunnel Climb
+  > Event - Zebetites Defeated
+      # 4 Zebetites (140HP each)
+      Missiles ≥ 40 or Super Missiles ≥ 10
 
 > Door to Escape Shaft; Heals? False
   * Layers: default
@@ -123,24 +126,32 @@ Extra - room_id: [4, 9]
 > Arena; Heals? False
   * Layers: default
   > Door to Rinka Hall
-      Tunnel Climb
+      All of the following:
+          # After Mother Brain is defeated the room changes states
+          After Boss Mother Brain Defeated
+          Any of the following:
+              Space Jump (Unknown Item 2)
+              Gravity Suit and Climb High Ledges
   > Door to Escape Shaft
       After Boss Mother Brain Defeated
   > Open Passage to Reliquary
       After Boss Mother Brain Defeated
   > Event - Mother Brain
       All of the following:
-          # 2 Zebetites (140HP each)
-          Missiles ≥ 20 or Super Missiles ≥ 4
-          All of the following:
-              # Mother Brain (400HP for the Glass, 700HP for the Body)
-              Normal Damage ≥ 500
-              Missiles ≥ 70 or Super Missiles ≥ 15
+          # Mother Brain (400HP for the Glass, 700HP for the Body)
+          Normal Damage ≥ 500
+          Missiles ≥ 70 or Super Missiles ≥ 15
 
 > Event - Mother Brain; Heals? False
   * Layers: default
   * Event Boss Mother Brain Defeated
   > Arena
+      Trivial
+
+> Event - Zebetites Defeated; Heals? False
+  * Layers: default
+  * Event Tourian Zebetites Defeated
+  > Door to Rinka Hall
       Trivial
 
 ----------------
