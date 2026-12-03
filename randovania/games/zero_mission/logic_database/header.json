@@ -346,6 +346,34 @@
             "ChargeBeast": {
                 "long_name": "Boss Charge Beast",
                 "extra": {}
+            },
+            "TourianMetroids1": {
+                "long_name": "Metroid Room 1 Cleared",
+                "extra": {}
+            },
+            "TourianMetroids2": {
+                "long_name": "Metroid Room 2 Cleared",
+                "extra": {}
+            },
+            "TourianMetroids3": {
+                "long_name": "Metroid Room 3 Cleared",
+                "extra": {}
+            },
+            "TourianMetroids4": {
+                "long_name": "Metroid Room 4 Cleared",
+                "extra": {}
+            },
+            "TourianMetroids5": {
+                "long_name": "Metroid Room 5 Cleared",
+                "extra": {}
+            },
+            "TourianMetroids6": {
+                "long_name": "Metroid Room 6 Cleared",
+                "extra": {}
+            },
+            "TourianZebetites": {
+                "long_name": "Tourian Zebetites Defeated",
+                "extra": {}
             }
         },
         "tricks": {
@@ -1155,14 +1183,23 @@
                 },
                 "weakness_distributor": null
             },
-            "teleporter": {
-                "name": "Teleporter",
-                "extra": {
-                    "is_teleporter": true,
-                    "ignore_for_hints": true
-                },
+            "elevator": {
+                "name": "Elevator",
+                "extra": {},
                 "items": {
-                    "Teleporter": {
+                    "Elevator Up": {
+                        "extra": {},
+                        "requirement": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        },
+                        "lock": null,
+                        "unsafe_target_in_distributor_wtw": false
+                    },
+                    "Elevator Down": {
                         "extra": {},
                         "requirement": {
                             "type": "and",
