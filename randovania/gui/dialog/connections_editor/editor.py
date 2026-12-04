@@ -179,7 +179,7 @@ class CountedResourceEditor(ResourceEditor):
         self._spinbox_amount = self._create_spin_box(1, self.SPINBOX_MAX)
 
         self._combo_negate.currentIndexChanged.connect(self._notify_changed)
-        self._spinbox_amount.valueChanged.connect(self._notify_changed)
+        self._spinbox_amount.editingFinished.connect(self._notify_changed)
 
         self._add_to_layout([self._combo_negate, self._spinbox_amount])
 
