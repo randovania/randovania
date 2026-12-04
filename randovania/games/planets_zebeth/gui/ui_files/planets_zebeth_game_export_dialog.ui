@@ -14,34 +14,6 @@
    <string>Game Patching</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
-   <item row="13" column="0">
-    <widget class="QPushButton" name="accept_button">
-     <property name="text">
-      <string>Accept</string>
-     </property>
-    </widget>
-   </item>
-   <item row="6" column="1">
-    <widget class="QPushButton" name="output_folder_button">
-     <property name="text">
-      <string>Select Folder</string>
-     </property>
-    </widget>
-   </item>
-   <item row="3" column="0">
-    <widget class="QLineEdit" name="input_folder_edit">
-     <property name="placeholderText">
-      <string>Path to Metroid Planets 1.27g folder</string>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="0">
-    <widget class="QLabel" name="input_folder_label">
-     <property name="text">
-      <string>Input Directory (1.27g)</string>
-     </property>
-    </widget>
-   </item>
    <item row="0" column="0" colspan="2">
     <widget class="QLabel" name="description_label">
      <property name="text">
@@ -52,21 +24,14 @@
      </property>
     </widget>
    </item>
-   <item row="13" column="1">
-    <widget class="QPushButton" name="cancel_button">
-     <property name="text">
-      <string>Cancel</string>
-     </property>
-    </widget>
-   </item>
-   <item row="9" column="0">
+   <item row="10" column="0">
     <widget class="QCheckBox" name="auto_save_spoiler_check">
      <property name="text">
       <string>Include a spoiler log on same directory</string>
      </property>
     </widget>
    </item>
-   <item row="7" column="0" colspan="2">
+   <item row="8" column="0" colspan="2">
     <widget class="Line" name="line">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
@@ -79,21 +44,21 @@
      </property>
     </widget>
    </item>
-   <item row="3" column="1">
+   <item row="14" column="0">
+    <widget class="QPushButton" name="accept_button">
+     <property name="text">
+      <string>Accept</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1">
     <widget class="QPushButton" name="input_folder_button">
      <property name="text">
       <string>Select Folder</string>
      </property>
     </widget>
    </item>
-   <item row="6" column="0">
-    <widget class="QLineEdit" name="output_folder_edit">
-     <property name="placeholderText">
-      <string>Path where to place the randomized game</string>
-     </property>
-    </widget>
-   </item>
-   <item row="8" column="0">
+   <item row="9" column="0">
     <widget class="QLabel" name="output_format_label">
      <property name="text">
       <string>Output Format</string>
@@ -101,9 +66,37 @@
     </widget>
    </item>
    <item row="4" column="0">
+    <widget class="QLineEdit" name="input_folder_edit">
+     <property name="placeholderText">
+      <string>Path to Metroid Planets 1.27g folder</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0">
     <widget class="QLabel" name="output_folder_label">
      <property name="text">
       <string>Output Directory</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="input_folder_label">
+     <property name="text">
+      <string>Input Directory (1.27g)</string>
+     </property>
+    </widget>
+   </item>
+   <item row="14" column="1">
+    <widget class="QPushButton" name="cancel_button">
+     <property name="text">
+      <string>Cancel</string>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="1">
+    <widget class="QPushButton" name="output_folder_button">
+     <property name="text">
+      <string>Select Folder</string>
      </property>
     </widget>
    </item>
@@ -117,6 +110,29 @@
      </property>
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="0">
+    <widget class="QLineEdit" name="output_folder_edit">
+     <property name="placeholderText">
+      <string>Path where to place the randomized game</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="input_folder_error_label">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="text">
+      <string/>
      </property>
     </widget>
    </item>
