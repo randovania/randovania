@@ -24,16 +24,16 @@ if TYPE_CHECKING:
 
 
 _MAX_LABEL_SIZE = 16777215
+YYC_ERROR_MESSAGE = (
+    "<font color='red'><b>YYC version detected! This version of Planets is not supported by Randovania.</b></font>"
+)
 
 
 def _get_updated_input_folder_label(path: Path) -> str:
     base_text = ""
     if path.joinpath("execute_shell_simple.dll").exists():
         if path.joinpath("libdlgmod_x64.dll").exists():
-            base_text = """
-                        <font color='red'><b>YYC version detected!
-                        This version of Planets is not supported by Randovania.</b></font>
-                        """
+            base_text = YYC_ERROR_MESSAGE
         # else it's 1.27g VM
     return base_text
 
