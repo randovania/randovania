@@ -23,7 +23,6 @@ if TYPE_CHECKING:
     from randovania.interface_common.options import Options, PerGameOptions
 
 
-_MAX_LABEL_SIZE = 16777215
 YYC_ERROR_MESSAGE = (
     "<font color='red'><b>YYC version detected! This version of Planets is not supported by Randovania.</b></font>"
 )
@@ -42,10 +41,7 @@ def _is_valid_input_dir(game_export_dialog: PlanetsZebethGameExportDialog) -> bo
     path = game_export_dialog.input_folder
     error_msg = _get_updated_input_folder_label(path)
 
-    game_export_dialog.input_folder_error_label.setMaximumSize(
-        0 if error_msg == "" else _MAX_LABEL_SIZE,
-        0 if error_msg == "" else _MAX_LABEL_SIZE,
-    )
+    game_export_dialog.input_folder_error_label.setVisible(error_msg != "")
     game_export_dialog.input_folder_error_label.setText(error_msg)
 
     return (
