@@ -96,7 +96,6 @@ class ConnectionsEditorDelegate(QStyledItemDelegate):
         document = QTextDocument()
         document.setHtml(html)
         document.setDefaultFont(option.font)
-        document.setTextWidth(option.rect.width())
 
         return document
 
