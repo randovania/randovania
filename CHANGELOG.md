@@ -24,7 +24,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ##### Sector 2 (TRO)
 
-- Added: Cathedral: An Intermediate Jump Bombjump to break the upper Bomb Block when climbing the room.
+- Added: Cathedral: A Beginner Jump Bombjump to break the upper Bomb Block when climbing the room.
+- Changed: Cultivation Station: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Changed: Data Courtyard: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+
+##### Sector 3 (PYR)
+
+- Changed: Sector 3 (PYR) Westbound Glass Tube: Breaking the Bomb Block from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
 
 ##### Sector 4 (AQA)
 
