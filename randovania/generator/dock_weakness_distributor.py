@@ -134,12 +134,13 @@ def distribute_pre_fill_weaknesses(
 
         nodes_to_shuffle: list[DockNode] = [
             node
-            for node in all_docks.keys()
+            for node, target in all_docks.items()
             if (
                 patches.has_default_weakness(node)  # don't randomize anything that was already modified
                 and node.dock_type == dock_type
                 and node.default_dock_weakness in dock_rando_config.types_state[dock_type].can_change_from
                 and not node.exclude_from_dock_rando
+                and not target.exclude_from_dock_rando
             )
         ]
 
