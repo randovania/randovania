@@ -365,6 +365,8 @@ Extra - minimap_coordinates: [{'x': 1, 'y': 11}, {'x': 1, 'y': 12}, {'x': 1, 'y'
   * L0 Hatch to Maintenance Wing/Door to Cultivation Station
   * Extra - door_idx: [22]
   > Door to Puyo Corridor
+      After Sector 2 Cultivation Station Bomb Blocks Destroyed
+  > Event - Upper Bomb Blocks
       Can Break Single Bomb Blocks
 
 > Door to Puyo Corridor; Heals? False
@@ -374,6 +376,8 @@ Extra - minimap_coordinates: [{'x': 1, 'y': 11}, {'x': 1, 'y': 12}, {'x': 1, 'y'
   > Pickup (Missile Tank)
       Can Use Any Bombs
   > Door to Maintenance Wing
+      After Sector 2 Cultivation Station Bomb Blocks Destroyed
+  > Event - Upper Bomb Blocks
       Any of the following:
           Can Use Power Bombs
           All of the following:
@@ -384,6 +388,12 @@ Extra - minimap_coordinates: [{'x': 1, 'y': 11}, {'x': 1, 'y': 12}, {'x': 1, 'y'
                   Jump Bombjump (Beginner)
           # Break with Screw
           Screw Attack and Knowledge (Beginner)
+
+> Event - Upper Bomb Blocks; Heals? False
+  * Layers: default
+  * Event Sector 2 Cultivation Station Bomb Blocks Destroyed
+  > Door to Maintenance Wing
+      Trivial
 
 ----------------
 Puyo Corridor
