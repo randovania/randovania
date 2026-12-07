@@ -9,7 +9,7 @@ Extra - room_id: [3]
   > Door to Alcove Shaft
       Can Use Any Bombs and Climb High Ledges
   > Door to Small Compartment
-      Can Use Any Bombs and Climb High Ledges
+      Can Use Any Bombs and Climb Ledges
 
 > Door to Hiding Place A; Heals? False
   * Layers: default
@@ -59,14 +59,16 @@ Extra - room_id: [4]
   > Save Station
       Trivial
 
-> Save Station; Heals? True
+> Save Station; Heals? True; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Door to Map Station
       Trivial
   > Door to First Stealth Chamber
       Trivial
   > Tunnel to First Stealth Chamber
-      Trivial
+      Climb Ledges
 
 ----------------
 First Stealth Chamber
@@ -79,7 +81,7 @@ Extra - room_id: [5]
   > Door to Hiding Place A
       Climb High Ledges
   > Tunnel to Save Station (Ship South)
-      Use Space Jump
+      Climb High Ledges
 
 > Door to Hiding Place A; Heals? False
   * Layers: default
@@ -140,9 +142,7 @@ Extra - room_id: [8]
   * Blue Door to Tripwire Corridor/Door to Alcove Shaft
   * Extra - door_idx: [17]
   > Door to Multi-Platform Shaft
-      All of the following:
-          Morph Ball
-          Power Grip or Have Any Jump Upgrade
+      Morph Ball and Climb High Ledges
 
 > Door to Multi-Platform Shaft; Heals? False
   * Layers: default
@@ -184,7 +184,7 @@ Extra - room_id: [10]
   * Super Missile Door to Mother Ship Entrance East (final)/Door to Mother Ship Exit East
   * Extra - door_idx: [21]
   > Pickup (Super Missile Tank)
-      Missiles and Have Any Jump Upgrade
+      Missiles and Super Missiles
   > Door to Map Station
       Trivial
 
@@ -200,7 +200,7 @@ Extra - room_id: [10]
   * Tunnel to Mother Ship Entrance East (final)/Tunnel to Mother Ship Exit East
   * Extra - door_idx: [176]
   > Tunnel to Map Station
-      Morph Ball and Climb Ledges
+      Climb High Ledges and Tunnel Climb
 
 > Tunnel to Map Station; Heals? False
   * Layers: default
@@ -252,7 +252,7 @@ Extra - room_id: [12]
   * Blue Door to Alcove Shaft/Door to Multi-Platform Shaft
   * Extra - door_idx: [25]
   > Door to Escape-Ship Bay Access
-      Climb High Ledges
+      Climb Ledges
 
 > Door to Escape-Ship Bay Access; Heals? False
   * Layers: default
@@ -269,8 +269,8 @@ Extra - room_id: [13]
   * Layers: default
   * Blue Door to Save Station (Ship East)/Door to Mother Ship Hangar
   * Extra - door_idx: [27]
-  > Outside Triple Fork
-      Morph Ball
+  > Door to Escape-Ship Bay
+      Morph Ball and Climb High Ledges
 
 > Door to Cracked Surface Shaft; Heals? False
   * Layers: default
@@ -296,21 +296,19 @@ Extra - room_id: [13]
   * Extra - door_idx: [96]
   > Door to Save Station (Ship East)
       Trivial
-  > Outside Triple Fork
-      Missiles
 
 > Door to Escape-Ship Bay; Heals? False
   * Layers: default
   * Missile Door to Escape-Ship Bay/Door to Mother Ship Hangar
   * Extra - door_idx: [100]
+  > Door to Save Station (Ship East)
+      Morph Ball
   > Door to Cracked Surface Shaft
       Climb High Ledges
   > Tunnel to Cracked Surface Shaft
       Knowledge (Beginner) and Can Use Power Bombs and Use Space Jump
   > Tunnel to Escape-Ship Bay (Lower)
-      Missiles
-  > Outside Triple Fork
-      Trivial
+      Missiles ≥ 4
 
 > Tunnel to Escape-Ship Bay (Upper); Heals? False
   * Layers: default
@@ -324,7 +322,7 @@ Extra - room_id: [13]
   * Blue Door to Mother Ship Concourse/Door to Mother Ship Hangar
   * Extra - door_idx: [106]
   > Tunnel to Escape-Ship Bay (Upper)
-      Climb Ledges
+      Climb High Ledges
 
 > Door to Small Compartment; Heals? False
   * Layers: default
@@ -332,15 +330,6 @@ Extra - room_id: [13]
   * Extra - door_idx: [166]
   > Tunnel to Cracked Surface Shaft
       Can Use Any Bombs and Use Space Jump
-
-> Outside Triple Fork; Heals? False
-  * Layers: default
-  > Door to Save Station (Ship East)
-      Morph Ball
-  > Tunnel to Escape-Ship Bay (Lower)
-      Missiles and Climb Ledges
-  > Door to Escape-Ship Bay
-      Climb High Ledges
 
 ----------------
 Cracked Surface Shaft
@@ -359,9 +348,11 @@ Extra - room_id: [14]
   * Blue Door to Mother Ship Hangar/Door to Cracked Surface Shaft
   * Extra - door_idx: [29]
   > Pickup (Super Missile Tank)
-      Missiles and Morph Ball and Climb Ledges
+      All of the following:
+          Climb High Ledges and Tunnel Climb
+          Missiles or Super Missiles
   > Tunnel to Mother Ship Hangar
-      Missiles or Can Use Any Bombs
+      Missiles or Super Missiles or Can Use Any Bombs
   > Door to Pit Access
       Trivial
 
@@ -370,9 +361,9 @@ Extra - room_id: [14]
   * Tunnel to Mother Ship Hangar/Tunnel to Cracked Surface Shaft
   * Extra - door_idx: [31]
   > Door to Mother Ship Hangar
-      Missiles or Can Use Any Bombs
+      Missiles or Super Missiles or Can Use Any Bombs
   > Door to Gate Chamber
-      Missiles or Screw Attack
+      Missiles ≥ 3 or Screw Attack or Super Missiles ≥ 3
 
 > Door to Gate Chamber; Heals? False
   * Layers: default
@@ -380,8 +371,8 @@ Extra - room_id: [14]
   * Extra - door_idx: [36]
   > Tunnel to Mother Ship Hangar
       All of the following:
-          Have Any Jump Upgrade
-          Missiles or Screw Attack
+          Climb High Ledges
+          Missiles ≥ 3 or Screw Attack or Super Missiles ≥ 3
   > Door to Searchlight Shaft
       Trivial
 
@@ -397,7 +388,7 @@ Extra - room_id: [14]
   * Blue Door to Searchlight Shaft/Door to Cracked Surface Shaft
   * Extra - door_idx: [168]
   > Door to Gate Chamber
-      Have Any Jump Upgrade
+      Climb High Ledges
 
 ----------------
 Save Station (Ship East)
@@ -469,7 +460,7 @@ Extra - room_id: [18]
   * Blue Door to Save Station (Ship Central)/Door to Tripwire Maze
   * Extra - door_idx: [41]
   > Door to Hiding Place B
-      Use Space Jump
+      Climb High Ledges
 
 > Door to Hiding Place B; Heals? False
   * Layers: default
@@ -496,7 +487,7 @@ Extra - room_id: [19]
   * Tunnel to Inner Drop/Tunnel to Hidden Zebesian
   * Extra - door_idx: [46]
   > Door to Hiding Place B
-      Morph Ball and Use Space Jump
+      Morph Ball and Climb High Ledges
 
 > Open Passage to Outer Drop; Heals? False
   * Layers: default
@@ -523,8 +514,10 @@ Extra - room_id: [21]
   > Save Station
       Trivial
 
-> Save Station; Heals? True
+> Save Station; Heals? True; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Door to Tripwire Maze
       Trivial
   > Door to Gate Chamber
@@ -539,7 +532,7 @@ Extra - room_id: [22]
   * Blue Door to Tripwire Maze/Door to Hiding Place B
   * Extra - door_idx: [49]
   > Door to Hidden Zebesian
-      Climb High Ledges
+      Climb Ledges
 
 > Door to Hidden Zebesian; Heals? False
   * Layers: default
@@ -629,8 +622,10 @@ Extra - room_id: [27]
   > Save Station
       Trivial
 
-> Save Station; Heals? True
+> Save Station; Heals? True; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Open Passage to Dark-Blue Alcove
       Trivial
   > Open Passage to Checkpoint
@@ -647,7 +642,7 @@ Extra - room_id: [28]
   > Open Passage to Chozodia's Fork
       Any of the following:
           Use Space Jump
-          Morph Ball and Climb Ledges
+          Morph Ball and Climb High Ledges
 
 > Open Passage to Chozodia's Fork; Heals? False
   * Layers: default
@@ -778,8 +773,8 @@ Extra - room_id: [34]
   * Pickup 73; Category? Minor
   * Extra - blockx: 34
   * Extra - blocky: 14
-  > Open Passage to Crateria
-      Climb Ledges
+  > Beside Pickup
+      Trivial
 
 > Open Passage to Hall of Lights; Heals? False
   * Layers: default
@@ -793,16 +788,27 @@ Extra - room_id: [34]
   * Horizontal Passage to Hanging Barrier Hall/Open Passage to Chozodia's Fork
   * Extra - door_idx: [74]
   > Open Passage to Hall of Lights
-      Climb Ledges
+      Climb High Ledges
 
 > Open Passage to Crateria; Heals? False
   * Layers: default
   * Horizontal Passage to Chozodia Access Hall (eastbound)/Open Passage to Chozodia
   * Extra - door_idx: [220]
+  > Beside Pickup
+      Trivial
+
+> Beside Pickup; Heals? False
+  * Layers: default
   > Pickup (Power Bomb Tank)
-      Missiles and Tunnel Climb
+      All of the following:
+          Can Bounce in Ball
+          Missiles or Super Missiles
   > Open Passage to Hall of Lights
-      Missiles and Can Use Power Bombs
+      All of the following:
+          Can Use Power Bombs
+          Missiles or Super Missiles
+  > Open Passage to Crateria
+      Space Jump (Unknown Item 2)
 
 ----------------
 Patrolled Path
@@ -831,7 +837,7 @@ Extra - room_id: [37]
   * Tunnel to Ruins Foyer/Tunnel to Obstructed Hall
   * Extra - door_idx: [79]
   > Open Passage to Dark-Blue Alcove
-      Can Use Any Bombs and Climb High Ledges
+      Can Use Any Bombs and Climb Ledges
 
 > Open Passage to Dark-Blue Alcove; Heals? False
   * Layers: default
@@ -946,7 +952,7 @@ Extra - room_id: [44]
   * Blue Door to Robot-Patrolled Hall/Door to Stairwell
   * Extra - door_idx: [123]
   > Door to Atomic Corridor
-      Use Space Jump
+      Climb High Ledges
 
 > Door to Atomic Corridor; Heals? False
   * Layers: default
@@ -971,7 +977,7 @@ Extra - room_id: [45]
   * Tunnel to Armory Access/Tunnel to Ventilation Tunnel
   * Extra - door_idx: [98]
   > Tunnel to Mother Ship Bridge
-      Tunnel Climb and Use Space Jump
+      Tunnel Climb
 
 ----------------
 Armory Access
@@ -989,7 +995,7 @@ Extra - room_id: [46]
   * Horizontal Passage to Armory Chamber/Door to Armory Access
   * Extra - door_idx: [99]
   > Tunnel to Ventilation Tunnel
-      Can Use Any Bombs and Have Any Jump Upgrade and Tunnel Climb
+      Can Use Any Bombs and Climb High Ledges and Tunnel Climb
 
 ----------------
 Armory Chamber
@@ -1044,9 +1050,10 @@ Extra - room_id: [48, 92]
   * Missile Door to Mother Ship Hangar/Door to Escape-Ship Bay
   * Extra - door_idx: [101, 217]
   > Tunnel to Mother Ship Hangar (Upper)
-      Climb Ledges and Tunnel Climb
+      Space Jump (Unknown Item 2) and Tunnel Climb
   > Event - Victory
-      Trivial
+      # TODO: add plasma pirate requirements
+      After Boss Mecha Ridley Defeated
 
 > Tunnel to Mother Ship Hangar (Upper); Heals? False
   * Layers: default
@@ -1060,7 +1067,7 @@ Extra - room_id: [48, 92]
   * Tunnel to Escape-Ship Bay Access/Tunnel to Escape-Ship Bay
   * Extra - door_idx: [171, 215]
   > Tunnel to Mother Ship Hangar (Lower)
-      Morph Ball and Use Space Jump
+      Morph Ball and Climb Ledges
 
 > Event - Victory; Heals? False
   * Layers: default
@@ -1149,9 +1156,9 @@ Extra - room_id: [52]
   * Blue Door to Robot-Patrolled Hall/Door to Sloped Shaft
   * Extra - door_idx: [110]
   > Door to Missile Pit
-      Have Any Jump Upgrade
+      Trivial
   > Door to Mother Ship Concourse
-      Climb High Ledges
+      Climb Ledges
 
 ----------------
 Robot-Patrolled Hall
@@ -1162,7 +1169,9 @@ Extra - room_id: [53]
   * Blue Door to Sloped Shaft/Door to Robot-Patrolled Hall
   * Extra - door_idx: [111]
   > Door to Stairwell
-      Can Use Any Bombs
+      Any of the following:
+          Can Use Bombs
+          Power Bombs ≥ 2 and Can Use Power Bombs
 
 > Door to Stairwell; Heals? False
   * Layers: default
@@ -1170,7 +1179,8 @@ Extra - room_id: [53]
   * Extra - door_idx: [122]
   > Door to Sloped Shaft
       Any of the following:
-          Can Use Any Bombs
+          Can Use Bombs
+          Power Bombs ≥ 2 and Can Use Power Bombs
           Speed Booster and Climb High Ledges
 
 ----------------
@@ -1217,7 +1227,7 @@ Extra - room_id: [55]
   * Blue Door to Multi-Platform Shaft/Door to Escape-Ship Bay Access
   * Extra - door_idx: [117]
   > Tunnel to Escape-Ship Bay
-      Morph Ball and Use Space Jump
+      Morph Ball and Climb Ledges
 
 > Tunnel to Escape-Ship Bay; Heals? False
   * Layers: default
@@ -1226,7 +1236,7 @@ Extra - room_id: [55]
   > Door to Multi-Platform Shaft
       All of the following:
           Morph Ball
-          Can Use Any Bombs or Climb High Ledges
+          Can Use Any Bombs or Climb Ledges
 
 ----------------
 Eye Ascension
@@ -1351,7 +1361,7 @@ Extra - room_id: [58]
   * Blue Door to Bridge Access/Door to Atomic Corridor
   * Extra - door_idx: [126]
   > Door to Stairwell
-      Can Bounce in Ball
+      Can Bounce in Ball and Climb Ledges
 
 ----------------
 Bridge Access
@@ -1369,7 +1379,9 @@ Extra - room_id: [59]
   * Blue Door to Mother Ship Bridge/Door to Bridge Access
   * Extra - door_idx: [128]
   > Door to Atomic Corridor
-      Use Space Jump
+      Any of the following:
+          Space Jump (Unknown Item 2)
+          Can Use Power Bombs and Climb Ledges
 
 ----------------
 Mother Ship Bridge
@@ -1380,7 +1392,7 @@ Extra - room_id: [60, 96]
   * Tunnel to Ventilation Tunnel/Tunnel to Mother Ship Bridge
   * Extra - door_idx: [92]
   > Bridge Floor
-      Use Space Jump
+      Climb Ledges
 
 > Door to Bridge Access; Heals? False
   * Layers: default
@@ -1425,8 +1437,10 @@ Extra - room_id: [61]
   > Save Station
       Trivial
 
-> Save Station; Heals? True
+> Save Station; Heals? True; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Door to Upper Antechamber
       Trivial
 
@@ -1453,7 +1467,7 @@ Extra - room_id: [62]
   * Blue Door to Save Station (Ruins Southeast)/Door to Atomic Shaft
   * Extra - door_idx: [161]
   > Open Passage to Large Glass Tube
-      Power Grip or Have Any Jump Upgrade
+      Climb Ledges
   > Door to Infested Slope
       Trivial
 
@@ -1491,7 +1505,7 @@ Extra - room_id: [64]
   * Blue Door to Super Missile Maze A/Door to Platform Shaft
   * Extra - door_idx: [142]
   > Door to Infested Slope
-      Use Space Jump
+      Climb High Ledges
 
 ----------------
 Super Missile Maze A
@@ -1510,7 +1524,7 @@ Extra - room_id: [65]
   * Blue Door to Platform Shaft/Door to Super Missile Maze A
   * Extra - door_idx: [143]
   > Pickup (Super Missile Tank)
-      Have Any Jump Upgrade and Tunnel Climb
+      Tunnel Climb
   > Door to Super Missile Maze B
       Trivial
 
@@ -1541,10 +1555,8 @@ Extra - room_id: [66]
   * Extra - door_idx: [145]
   > Pickup (Super Missile Tank)
       All of the following:
-          Power Grip and Have Any Jump Upgrade
-          Any of the following:
-              Can Use Power Bombs
-              Can Use Bombs and Can Use Springball
+          Climb High Ledges
+          Can Use Bombs or Can Use Power Bombs
   > Door to Wrecked Ship Entrance
       Tunnel Climb and Use Space Jump
 
@@ -1604,14 +1616,20 @@ Extra - room_id: [69]
           Tunnel Climb
           Any of the following:
               Can Use Power Bombs
-              Knowledge (Beginner) and Use Space Jump
+              # Hidden shortcut in the ceiling 1-tile away from wall
+              Space Jump (Unknown Item 2) and Knowledge (Beginner) and Can Use Bombs
 
 > Door to Energy Vault Hall; Heals? False
   * Layers: default
   * Blue Door to Energy Vault Hall/Door to Wall Tunnel
   * Extra - door_idx: [153]
   > Door to Mother Ship Bridge
-      Have Any Jump Upgrade or Tunnel Climb
+      All of the following:
+          Tunnel Climb
+          Any of the following:
+              Can Use Power Bombs
+              # Hidden shortcut in the ceiling next to the Power Bomb Blocks
+              Knowledge (Beginner)
 
 ----------------
 Last Barrier
@@ -1632,7 +1650,7 @@ Extra - room_id: [70]
   * Extra - door_idx: [155]
   > Door to Energy Vault Hall
       All of the following:
-          Hi-Jump Boots and Tunnel Climb
+          Tunnel Climb
           Wave Beam or Can Use Any Bombs
 
 ----------------
@@ -1672,7 +1690,10 @@ Extra - room_id: [72]
   * Missile Door to Last Barrier/Door to Mecha Ridley Chamber
   * Extra - door_idx: [158]
   > Event - Mecha Ridley
-      Missiles and Super Missiles
+      All of the following:
+          # Mecha Ridley (360HP)
+          Normal Damage ≥ 700
+          Missiles ≥ 40 or Super Missiles ≥ 8
 
 > Event - Mecha Ridley; Heals? False
   * Layers: default
@@ -1719,8 +1740,10 @@ Extra - room_id: [74]
   > Save Station
       Trivial
 
-> Save Station; Heals? True
+> Save Station; Heals? True; Spawn Point
   * Layers: default
+  * Extra - X: 10
+  * Extra - Y: 9
   > Door to Atomic Shaft
       Trivial
 
@@ -1782,8 +1805,10 @@ Extra - room_id: [77]
   * Extra - door_idx: [38]
   > Door to Mother Ship Hangar
       Any of the following:
-          Screw Attack and Have Any Jump Upgrade
-          Missiles and Can Bounce in Ball
+          Screw Attack and Climb Ledges
+          All of the following:
+              Can Bounce in Ball
+              Missiles ≥ 2 or Super Missiles ≥ 2
 
 > Door to Mother Ship Hangar; Heals? False
   * Layers: default
@@ -1794,7 +1819,10 @@ Extra - room_id: [77]
   > Door to Searchlight Shaft (Middle)
       Any of the following:
           Screw Attack and Have Any Jump Upgrade
-          Missiles and Can Bounce in Ball
+          All of the following:
+              # TODO: consider this being a trick because of the Crumbles
+              Can Bounce in Ball
+              Missiles ≥ 2 or Super Missiles ≥ 2
 
 ----------------
 Energy Runway
@@ -1961,7 +1989,7 @@ Extra - room_id: [85, 23]
   > Open Passage to Wrecked Antechamber (Shinepsark)
       Speed Booster
   > Outside Tube
-      Use Space Jump
+      Can Use Power Bombs and Use Space Jump
 
 > Open Passage to Wrecked Antechamber (Shinepsark); Heals? False
   * Layers: default
@@ -1991,7 +2019,7 @@ Extra - room_id: [85, 23]
   * Horizontal Passage to Launchpad/Open Passage to Large Glass Tube
   * Extra - door_idx: [229]
   > Outside Tube
-      Use Space Jump
+      Can Use Power Bombs and Use Space Jump
 
 > Tunnel to Outer Drop; Heals? False
   * Layers: default
@@ -2025,24 +2053,31 @@ Extra - room_id: [86]
   * Layers: default
   * Super Missile Door to Mother Ship Exit East/Door to Mother Ship Entrance East (final)
   * Extra - door_idx: [6]
-  > Tunnel to Mother Ship Exit East
+  > Beneath Ramp
       Trivial
 
 > Open Passage to Mother Ship Approach (final); Heals? False
   * Layers: default
   * Horizontal Passage to Mother Ship Approach (final)/Open Passage to Mother Ship Entrance East (final)
   * Extra - door_idx: [200]
-  > Tunnel to Mother Ship Exit East
-      Morph Ball
+  > Beneath Ramp
+      Trivial
 
 > Tunnel to Mother Ship Exit East; Heals? False
   * Layers: default
   * Tunnel to Mother Ship Exit East/Tunnel to Mother Ship Entrance East (final)
   * Extra - door_idx: [201]
+  > Beneath Ramp
+      Can Use Any Bombs
+
+> Beneath Ramp; Heals? False
+  * Layers: default
   > Door to Mother Ship Exit East
       Climb Ledges
   > Open Passage to Mother Ship Approach (final)
-      Morph Ball and Climb Ledges
+      Climb Ledges
+  > Tunnel to Mother Ship Exit East
+      Trivial
 
 ----------------
 Mother Ship Approach (final)
@@ -2072,9 +2107,9 @@ Extra - room_id: [87]
   * Horizontal Passage to Crash Landing Site (final)/Open Passage to Mother Ship Approach (final)
   * Extra - door_idx: [203]
   > Pickup (Power Bomb Tank)
-      Can Use Power Bombs or Climb Ledges
+      Can Use Power Bombs and Climb Ledges
   > Open Passage to Mother Ship Entrance East (final)
-      Morph Ball or Climb Ledges
+      Morph Ball and Climb High Ledges
 
 > Tunnel to Mother Ship East Upper Entrance; Heals? False
   * Layers: default
@@ -2092,10 +2127,12 @@ Extra - room_id: [88]
   * Horizontal Passage to Mother Ship Approach (final)/Open Passage to Crash Landing Site (final)
   * Extra - door_idx: [204]
   > Spawn Point
-      Have Any Jump Upgrade
+      Space Jump (Unknown Item 2)
 
 > Spawn Point; Heals? False; Spawn Point
   * Layers: default
+  * Extra - X: 23
+  * Extra - Y: 19
   > Open Passage to Mother Ship Approach (final)
       Trivial
 

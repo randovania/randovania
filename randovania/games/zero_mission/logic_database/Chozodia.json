@@ -72,7 +72,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Climb High Ledges"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -357,16 +357,19 @@
                     "node_type": "generic",
                     "heal": true,
                     "coordinates": {
-                        "x": 149.76271915671722,
-                        "y": 87.38991072388944,
+                        "x": 149.76,
+                        "y": 87.39,
                         "z": 0.0
                     },
                     "description": "",
                     "layers": [
                         "default"
                     ],
-                    "extra": {},
-                    "valid_starting_location": false,
+                    "extra": {
+                        "X": 9,
+                        "Y": 9
+                    },
+                    "valid_starting_location": true,
                     "connections": {
                         "Door to Map Station": {
                             "type": "and",
@@ -383,11 +386,8 @@
                             }
                         },
                         "Tunnel to First Stealth Chamber": {
-                            "type": "and",
-                            "data": {
-                                "comment": null,
-                                "items": []
-                            }
+                            "type": "template",
+                            "data": "Climb Ledges"
                         }
                     }
                 }
@@ -453,7 +453,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -802,25 +802,8 @@
                                         }
                                     },
                                     {
-                                        "type": "or",
-                                        "data": {
-                                            "comment": null,
-                                            "items": [
-                                                {
-                                                    "type": "template",
-                                                    "data": "Have Any Jump Upgrade"
-                                                },
-                                                {
-                                                    "type": "resource",
-                                                    "data": {
-                                                        "type": "items",
-                                                        "name": "PowerGrip",
-                                                        "amount": 1,
-                                                        "negate": false
-                                                    }
-                                                }
-                                            ]
-                                        }
+                                        "type": "template",
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -1054,8 +1037,13 @@
                                         }
                                     },
                                     {
-                                        "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SuperMissiles",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
                                     }
                                 ]
                             }
@@ -1147,16 +1135,11 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb Ledges"
+                                        "data": "Climb High Ledges"
                                     },
                                     {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "MorphBall",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
+                                        "type": "template",
+                                        "data": "Tunnel Climb"
                                     }
                                 ]
                             }
@@ -1438,7 +1421,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb High Ledges"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -1528,8 +1511,8 @@
                     "override_default_lock_requirement": null,
                     "ui_custom_name": null,
                     "connections": {
-                        "Outside Triple Fork": {
-                            "type": "or",
+                        "Door to Escape-Ship Bay": {
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
@@ -1541,6 +1524,10 @@
                                             "amount": 1,
                                             "negate": false
                                         }
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -1712,23 +1699,6 @@
                                 "comment": null,
                                 "items": []
                             }
-                        },
-                        "Outside Triple Fork": {
-                            "type": "or",
-                            "data": {
-                                "comment": null,
-                                "items": [
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "Missiles",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    }
-                                ]
-                            }
                         }
                     }
                 },
@@ -1763,6 +1733,15 @@
                     "override_default_lock_requirement": null,
                     "ui_custom_name": null,
                     "connections": {
+                        "Door to Save Station (Ship East)": {
+                            "type": "resource",
+                            "data": {
+                                "type": "items",
+                                "name": "MorphBall",
+                                "amount": 1,
+                                "negate": false
+                            }
+                        },
                         "Door to Cracked Surface Shaft": {
                             "type": "or",
                             "data": {
@@ -1810,18 +1789,11 @@
                                         "data": {
                                             "type": "items",
                                             "name": "Missiles",
-                                            "amount": 1,
+                                            "amount": 4,
                                             "negate": false
                                         }
                                     }
                                 ]
-                            }
-                        },
-                        "Outside Triple Fork": {
-                            "type": "and",
-                            "data": {
-                                "comment": null,
-                                "items": []
                             }
                         }
                     }
@@ -1904,7 +1876,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb Ledges"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -1954,73 +1926,6 @@
                                     {
                                         "type": "template",
                                         "data": "Use Space Jump"
-                                    }
-                                ]
-                            }
-                        }
-                    }
-                },
-                "Outside Triple Fork": {
-                    "node_type": "generic",
-                    "heal": false,
-                    "coordinates": {
-                        "x": 310.48388239461565,
-                        "y": 595.4289762663833,
-                        "z": 0.0
-                    },
-                    "description": "",
-                    "layers": [
-                        "default"
-                    ],
-                    "extra": {},
-                    "valid_starting_location": false,
-                    "connections": {
-                        "Door to Save Station (Ship East)": {
-                            "type": "or",
-                            "data": {
-                                "comment": null,
-                                "items": [
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "MorphBall",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    }
-                                ]
-                            }
-                        },
-                        "Tunnel to Escape-Ship Bay (Lower)": {
-                            "type": "and",
-                            "data": {
-                                "comment": null,
-                                "items": [
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "Missiles",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    },
-                                    {
-                                        "type": "template",
-                                        "data": "Climb Ledges"
-                                    }
-                                ]
-                            }
-                        },
-                        "Door to Escape-Ship Bay": {
-                            "type": "and",
-                            "data": {
-                                "comment": null,
-                                "items": [
-                                    {
-                                        "type": "template",
-                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -2118,26 +2023,38 @@
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "resource",
+                                        "type": "or",
                                         "data": {
-                                            "type": "items",
-                                            "name": "Missiles",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    },
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "MorphBall",
-                                            "amount": 1,
-                                            "negate": false
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "Missiles",
+                                                        "amount": 1,
+                                                        "negate": false
+                                                    }
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "SuperMissiles",
+                                                        "amount": 1,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
                                         }
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Climb Ledges"
+                                        "data": "Climb High Ledges"
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Tunnel Climb"
                                     }
                                 ]
                             }
@@ -2156,6 +2073,15 @@
                                         "data": {
                                             "type": "items",
                                             "name": "Missiles",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SuperMissiles",
                                             "amount": 1,
                                             "negate": false
                                         }
@@ -2220,6 +2146,15 @@
                                             "amount": 1,
                                             "negate": false
                                         }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SuperMissiles",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
                                     }
                                 ]
                             }
@@ -2234,7 +2169,16 @@
                                         "data": {
                                             "type": "items",
                                             "name": "Missiles",
-                                            "amount": 1,
+                                            "amount": 3,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SuperMissiles",
+                                            "amount": 3,
                                             "negate": false
                                         }
                                     },
@@ -2307,7 +2251,16 @@
                                                     "data": {
                                                         "type": "items",
                                                         "name": "Missiles",
-                                                        "amount": 1,
+                                                        "amount": 3,
+                                                        "negate": false
+                                                    }
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "SuperMissiles",
+                                                        "amount": 3,
                                                         "negate": false
                                                     }
                                                 }
@@ -2316,7 +2269,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -2408,7 +2361,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -2796,7 +2749,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -2967,10 +2920,6 @@
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "template",
-                                        "data": "Use Space Jump"
-                                    },
-                                    {
                                         "type": "resource",
                                         "data": {
                                             "type": "items",
@@ -2978,6 +2927,10 @@
                                             "amount": 1,
                                             "negate": false
                                         }
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -3133,16 +3086,19 @@
                     "node_type": "generic",
                     "heal": true,
                     "coordinates": {
-                        "x": 147.6975368398408,
-                        "y": 88.76669893514037,
+                        "x": 147.7,
+                        "y": 88.77,
                         "z": 0.0
                     },
                     "description": "",
                     "layers": [
                         "default"
                     ],
-                    "extra": {},
-                    "valid_starting_location": false,
+                    "extra": {
+                        "X": 9,
+                        "Y": 9
+                    },
+                    "valid_starting_location": true,
                     "connections": {
                         "Door to Tripwire Maze": {
                             "type": "and",
@@ -3210,7 +3166,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb High Ledges"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -3728,16 +3684,19 @@
                     "node_type": "generic",
                     "heal": true,
                     "coordinates": {
-                        "x": 151.4837044207809,
-                        "y": 87.38991072388944,
+                        "x": 151.48,
+                        "y": 87.39,
                         "z": 0.0
                     },
                     "description": "",
                     "layers": [
                         "default"
                     ],
-                    "extra": {},
-                    "valid_starting_location": false,
+                    "extra": {
+                        "X": 9,
+                        "Y": 9
+                    },
+                    "valid_starting_location": true,
                     "connections": {
                         "Open Passage to Dark-Blue Alcove": {
                             "type": "and",
@@ -3823,7 +3782,7 @@
                                                 },
                                                 {
                                                     "type": "template",
-                                                    "data": "Climb Ledges"
+                                                    "data": "Climb High Ledges"
                                                 }
                                             ]
                                         }
@@ -4561,16 +4520,11 @@
                     "hint_features": [],
                     "grants_on_collect": [],
                     "connections": {
-                        "Open Passage to Crateria": {
+                        "Beside Pickup": {
                             "type": "and",
                             "data": {
                                 "comment": null,
-                                "items": [
-                                    {
-                                        "type": "template",
-                                        "data": "Climb Ledges"
-                                    }
-                                ]
+                                "items": []
                             }
                         }
                     }
@@ -4653,7 +4607,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb Ledges"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -4691,23 +4645,64 @@
                     "override_default_lock_requirement": null,
                     "ui_custom_name": null,
                     "connections": {
+                        "Beside Pickup": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        }
+                    }
+                },
+                "Beside Pickup": {
+                    "node_type": "generic",
+                    "heal": false,
+                    "coordinates": {
+                        "x": 658.7656520663202,
+                        "y": 314.68250433061127,
+                        "z": 0.0
+                    },
+                    "description": "",
+                    "layers": [
+                        "default"
+                    ],
+                    "extra": {},
+                    "valid_starting_location": false,
+                    "connections": {
                         "Pickup (Power Bomb Tank)": {
                             "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "template",
-                                        "data": "Tunnel Climb"
+                                        "type": "or",
+                                        "data": {
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "Missiles",
+                                                        "amount": 1,
+                                                        "negate": false
+                                                    }
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "SuperMissiles",
+                                                        "amount": 1,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
+                                        }
                                     },
                                     {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "Missiles",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
+                                        "type": "template",
+                                        "data": "Can Bounce in Ball"
                                     }
                                 ]
                             }
@@ -4718,19 +4713,45 @@
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "template",
-                                        "data": "Can Use Power Bombs"
+                                        "type": "or",
+                                        "data": {
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "Missiles",
+                                                        "amount": 1,
+                                                        "negate": false
+                                                    }
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "SuperMissiles",
+                                                        "amount": 1,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
+                                        }
                                     },
                                     {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "Missiles",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
+                                        "type": "template",
+                                        "data": "Can Use Power Bombs"
                                     }
                                 ]
+                            }
+                        },
+                        "Open Passage to Crateria": {
+                            "type": "resource",
+                            "data": {
+                                "type": "items",
+                                "name": "SpaceJump",
+                                "amount": 1,
+                                "negate": false
                             }
                         }
                     }
@@ -4896,7 +4917,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb High Ledges"
+                                        "data": "Climb Ledges"
                                     },
                                     {
                                         "type": "template",
@@ -5514,7 +5535,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -5662,10 +5683,6 @@
                                     {
                                         "type": "template",
                                         "data": "Tunnel Climb"
-                                    },
-                                    {
-                                        "type": "template",
-                                        "data": "Use Space Jump"
                                     }
                                 ]
                             }
@@ -5775,7 +5792,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -6066,8 +6083,13 @@
                                         "data": "Tunnel Climb"
                                     },
                                     {
-                                        "type": "template",
-                                        "data": "Climb Ledges"
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SpaceJump",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
                                     }
                                 ]
                             }
@@ -6075,8 +6097,18 @@
                         "Event - Victory": {
                             "type": "and",
                             "data": {
-                                "comment": null,
-                                "items": []
+                                "comment": "TODO: add plasma pirate requirements",
+                                "items": [
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "events",
+                                            "name": "MechaDefeated",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
@@ -6170,7 +6202,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -6643,15 +6675,10 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Door to Missile Pit": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
-                                "items": [
-                                    {
-                                        "type": "template",
-                                        "data": "Have Any Jump Upgrade"
-                                    }
-                                ]
+                                "items": []
                             }
                         },
                         "Door to Mother Ship Concourse": {
@@ -6661,7 +6688,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Climb High Ledges"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -6718,7 +6745,28 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Can Use Any Bombs"
+                                        "data": "Can Use Bombs"
+                                    },
+                                    {
+                                        "type": "and",
+                                        "data": {
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "template",
+                                                    "data": "Can Use Power Bombs"
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "PowerBombs",
+                                                        "amount": 2,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
+                                        }
                                     }
                                 ]
                             }
@@ -6762,6 +6810,31 @@
                                 "comment": null,
                                 "items": [
                                     {
+                                        "type": "template",
+                                        "data": "Can Use Bombs"
+                                    },
+                                    {
+                                        "type": "and",
+                                        "data": {
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "template",
+                                                    "data": "Can Use Power Bombs"
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "PowerBombs",
+                                                        "amount": 2,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    },
+                                    {
                                         "type": "and",
                                         "data": {
                                             "comment": null,
@@ -6781,10 +6854,6 @@
                                                 }
                                             ]
                                         }
-                                    },
-                                    {
-                                        "type": "template",
-                                        "data": "Can Use Any Bombs"
                                     }
                                 ]
                             }
@@ -7012,7 +7081,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -7075,7 +7144,7 @@
                                                 },
                                                 {
                                                     "type": "template",
-                                                    "data": "Climb High Ledges"
+                                                    "data": "Climb Ledges"
                                                 }
                                             ]
                                         }
@@ -7876,13 +7945,17 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Door to Stairwell": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
                                     {
                                         "type": "template",
                                         "data": "Can Bounce in Ball"
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -7983,8 +8056,29 @@
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "template",
-                                        "data": "Use Space Jump"
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SpaceJump",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "and",
+                                        "data": {
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "template",
+                                                    "data": "Climb Ledges"
+                                                },
+                                                {
+                                                    "type": "template",
+                                                    "data": "Can Use Power Bombs"
+                                                }
+                                            ]
+                                        }
                                     }
                                 ]
                             }
@@ -8042,7 +8136,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -8311,16 +8405,19 @@
                     "node_type": "generic",
                     "heal": true,
                     "coordinates": {
-                        "x": 148.73012799827902,
-                        "y": 92.8970635688932,
+                        "x": 148.73,
+                        "y": 92.9,
                         "z": 0.0
                     },
                     "description": "",
                     "layers": [
                         "default"
                     ],
-                    "extra": {},
-                    "valid_starting_location": false,
+                    "extra": {
+                        "X": 9,
+                        "Y": 9
+                    },
+                    "valid_starting_location": true,
                     "connections": {
                         "Door to Upper Antechamber": {
                             "type": "and",
@@ -8461,16 +8558,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Have Any Jump Upgrade"
-                                    },
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "PowerGrip",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
+                                        "data": "Climb Ledges"
                                     }
                                 ]
                             }
@@ -8666,7 +8754,7 @@
                                 "items": [
                                     {
                                         "type": "template",
-                                        "data": "Use Space Jump"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -8766,10 +8854,6 @@
                                     {
                                         "type": "template",
                                         "data": "Tunnel Climb"
-                                    },
-                                    {
-                                        "type": "template",
-                                        "data": "Have Any Jump Upgrade"
                                     }
                                 ]
                             }
@@ -8924,45 +9008,24 @@
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "PowerGrip",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    },
-                                    {
                                         "type": "or",
                                         "data": {
                                             "comment": null,
                                             "items": [
                                                 {
                                                     "type": "template",
-                                                    "data": "Can Use Power Bombs"
+                                                    "data": "Can Use Bombs"
                                                 },
                                                 {
-                                                    "type": "and",
-                                                    "data": {
-                                                        "comment": null,
-                                                        "items": [
-                                                            {
-                                                                "type": "template",
-                                                                "data": "Can Use Bombs"
-                                                            },
-                                                            {
-                                                                "type": "template",
-                                                                "data": "Can Use Springball"
-                                                            }
-                                                        ]
-                                                    }
+                                                    "type": "template",
+                                                    "data": "Can Use Power Bombs"
                                                 }
                                             ]
                                         }
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -9291,7 +9354,7 @@
                                                 {
                                                     "type": "and",
                                                     "data": {
-                                                        "comment": null,
+                                                        "comment": "Hidden shortcut in the ceiling 1-tile away from wall",
                                                         "items": [
                                                             {
                                                                 "type": "resource",
@@ -9303,8 +9366,17 @@
                                                                 }
                                                             },
                                                             {
+                                                                "type": "resource",
+                                                                "data": {
+                                                                    "type": "items",
+                                                                    "name": "SpaceJump",
+                                                                    "amount": 1,
+                                                                    "negate": false
+                                                                }
+                                                            },
+                                                            {
                                                                 "type": "template",
-                                                                "data": "Use Space Jump"
+                                                                "data": "Can Use Bombs"
                                                             }
                                                         ]
                                                     }
@@ -9349,7 +9421,7 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Door to Mother Ship Bridge": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
@@ -9358,8 +9430,33 @@
                                         "data": "Tunnel Climb"
                                     },
                                     {
-                                        "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "type": "or",
+                                        "data": {
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "template",
+                                                    "data": "Can Use Power Bombs"
+                                                },
+                                                {
+                                                    "type": "and",
+                                                    "data": {
+                                                        "comment": "Hidden shortcut in the ceiling next to the Power Bomb Blocks",
+                                                        "items": [
+                                                            {
+                                                                "type": "resource",
+                                                                "data": {
+                                                                    "type": "tricks",
+                                                                    "name": "Knowledge",
+                                                                    "amount": 1,
+                                                                    "negate": false
+                                                                }
+                                                            }
+                                                        ]
+                                                    }
+                                                }
+                                            ]
+                                        }
                                     }
                                 ]
                             }
@@ -9503,15 +9600,6 @@
                                                     "data": "Can Use Any Bombs"
                                                 }
                                             ]
-                                        }
-                                    },
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "Hi-Jump",
-                                            "amount": 1,
-                                            "negate": false
                                         }
                                     }
                                 ]
@@ -9711,24 +9799,49 @@
                         "Event - Mecha Ridley": {
                             "type": "and",
                             "data": {
-                                "comment": null,
+                                "comment": "Mecha Ridley (360HP)",
                                 "items": [
                                     {
-                                        "type": "resource",
+                                        "type": "or",
                                         "data": {
-                                            "type": "items",
-                                            "name": "Missiles",
-                                            "amount": 1,
-                                            "negate": false
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "Missiles",
+                                                        "amount": 40,
+                                                        "negate": false
+                                                    }
+                                                },
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "items",
+                                                        "name": "SuperMissiles",
+                                                        "amount": 8,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
                                         }
                                     },
                                     {
-                                        "type": "resource",
+                                        "type": "or",
                                         "data": {
-                                            "type": "items",
-                                            "name": "SuperMissiles",
-                                            "amount": 1,
-                                            "negate": false
+                                            "comment": null,
+                                            "items": [
+                                                {
+                                                    "type": "resource",
+                                                    "data": {
+                                                        "type": "damage",
+                                                        "name": "Damage",
+                                                        "amount": 700,
+                                                        "negate": false
+                                                    }
+                                                }
+                                            ]
                                         }
                                     }
                                 ]
@@ -9985,16 +10098,19 @@
                     "node_type": "generic",
                     "heal": true,
                     "coordinates": {
-                        "x": 167.31676885016674,
-                        "y": 92.8970635688932,
+                        "x": 167.32,
+                        "y": 92.9,
                         "z": 0.0
                     },
                     "description": "",
                     "layers": [
                         "default"
                     ],
-                    "extra": {},
-                    "valid_starting_location": false,
+                    "extra": {
+                        "X": 10,
+                        "Y": 9
+                    },
+                    "valid_starting_location": true,
                     "connections": {
                         "Door to Atomic Shaft": {
                             "type": "and",
@@ -10322,7 +10438,7 @@
                                             "items": [
                                                 {
                                                     "type": "template",
-                                                    "data": "Have Any Jump Upgrade"
+                                                    "data": "Climb Ledges"
                                                 },
                                                 {
                                                     "type": "resource",
@@ -10342,12 +10458,29 @@
                                             "comment": null,
                                             "items": [
                                                 {
-                                                    "type": "resource",
+                                                    "type": "or",
                                                     "data": {
-                                                        "type": "items",
-                                                        "name": "Missiles",
-                                                        "amount": 1,
-                                                        "negate": false
+                                                        "comment": null,
+                                                        "items": [
+                                                            {
+                                                                "type": "resource",
+                                                                "data": {
+                                                                    "type": "items",
+                                                                    "name": "Missiles",
+                                                                    "amount": 2,
+                                                                    "negate": false
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "resource",
+                                                                "data": {
+                                                                    "type": "items",
+                                                                    "name": "SuperMissiles",
+                                                                    "amount": 2,
+                                                                    "negate": false
+                                                                }
+                                                            }
+                                                        ]
                                                     }
                                                 },
                                                 {
@@ -10429,15 +10562,32 @@
                                     {
                                         "type": "and",
                                         "data": {
-                                            "comment": null,
+                                            "comment": "TODO: consider this being a trick because of the Crumbles",
                                             "items": [
                                                 {
-                                                    "type": "resource",
+                                                    "type": "or",
                                                     "data": {
-                                                        "type": "items",
-                                                        "name": "Missiles",
-                                                        "amount": 1,
-                                                        "negate": false
+                                                        "comment": null,
+                                                        "items": [
+                                                            {
+                                                                "type": "resource",
+                                                                "data": {
+                                                                    "type": "items",
+                                                                    "name": "Missiles",
+                                                                    "amount": 2,
+                                                                    "negate": false
+                                                                }
+                                                            },
+                                                            {
+                                                                "type": "resource",
+                                                                "data": {
+                                                                    "type": "items",
+                                                                    "name": "SuperMissiles",
+                                                                    "amount": 2,
+                                                                    "negate": false
+                                                                }
+                                                            }
+                                                        ]
                                                     }
                                                 },
                                                 {
@@ -11416,13 +11566,17 @@
                             }
                         },
                         "Outside Tube": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
                                     {
                                         "type": "template",
                                         "data": "Use Space Jump"
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Can Use Power Bombs"
                                     }
                                 ]
                             }
@@ -11604,13 +11758,17 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Outside Tube": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
                                     {
                                         "type": "template",
                                         "data": "Use Space Jump"
+                                    },
+                                    {
+                                        "type": "template",
+                                        "data": "Can Use Power Bombs"
                                     }
                                 ]
                             }
@@ -11789,7 +11947,7 @@
                     "override_default_lock_requirement": null,
                     "ui_custom_name": null,
                     "connections": {
-                        "Tunnel to Mother Ship Exit East": {
+                        "Beneath Ramp": {
                             "type": "and",
                             "data": {
                                 "comment": null,
@@ -11829,21 +11987,11 @@
                     "override_default_lock_requirement": null,
                     "ui_custom_name": null,
                     "connections": {
-                        "Tunnel to Mother Ship Exit East": {
-                            "type": "or",
+                        "Beneath Ramp": {
+                            "type": "and",
                             "data": {
                                 "comment": null,
-                                "items": [
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "MorphBall",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    }
-                                ]
+                                "items": []
                             }
                         }
                     }
@@ -11879,8 +12027,33 @@
                     "override_default_lock_requirement": null,
                     "ui_custom_name": null,
                     "connections": {
+                        "Beneath Ramp": {
+                            "type": "template",
+                            "data": "Can Use Any Bombs"
+                        }
+                    }
+                },
+                "Beneath Ramp": {
+                    "node_type": "generic",
+                    "heal": false,
+                    "coordinates": {
+                        "x": 322.7102202425142,
+                        "y": 94.07044460942006,
+                        "z": 0.0
+                    },
+                    "description": "",
+                    "layers": [
+                        "default"
+                    ],
+                    "extra": {},
+                    "valid_starting_location": false,
+                    "connections": {
                         "Door to Mother Ship Exit East": {
-                            "type": "or",
+                            "type": "template",
+                            "data": "Climb Ledges"
+                        },
+                        "Open Passage to Mother Ship Approach (final)": {
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
@@ -11891,25 +12064,11 @@
                                 ]
                             }
                         },
-                        "Open Passage to Mother Ship Approach (final)": {
+                        "Tunnel to Mother Ship Exit East": {
                             "type": "and",
                             "data": {
                                 "comment": null,
-                                "items": [
-                                    {
-                                        "type": "template",
-                                        "data": "Climb Ledges"
-                                    },
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "MorphBall",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    }
-                                ]
+                                "items": []
                             }
                         }
                     }
@@ -12078,7 +12237,7 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Pickup (Power Bomb Tank)": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
@@ -12094,7 +12253,7 @@
                             }
                         },
                         "Open Passage to Mother Ship Entrance East (final)": {
-                            "type": "or",
+                            "type": "and",
                             "data": {
                                 "comment": null,
                                 "items": [
@@ -12109,7 +12268,7 @@
                                     },
                                     {
                                         "type": "template",
-                                        "data": "Climb Ledges"
+                                        "data": "Climb High Ledges"
                                     }
                                 ]
                             }
@@ -12215,8 +12374,13 @@
                                 "comment": null,
                                 "items": [
                                     {
-                                        "type": "template",
-                                        "data": "Have Any Jump Upgrade"
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "SpaceJump",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
                                     }
                                 ]
                             }
@@ -12227,15 +12391,18 @@
                     "node_type": "generic",
                     "heal": false,
                     "coordinates": {
-                        "x": 360.3221159522966,
-                        "y": 266.5400873774944,
+                        "x": 360.32,
+                        "y": 266.54,
                         "z": 0.0
                     },
                     "description": "",
                     "layers": [
                         "default"
                     ],
-                    "extra": {},
+                    "extra": {
+                        "X": 23,
+                        "Y": 19
+                    },
                     "valid_starting_location": true,
                     "connections": {
                         "Open Passage to Mother Ship Approach (final)": {
