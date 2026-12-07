@@ -26,6 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Added: Cathedral: A Beginner Jump Bombjump to break the upper Bomb Block when climbing the room.
 - Changed: Cultivation Station: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Changed: Cultivation Station: Logic now doesn't expect you to rebreak the upper Bomb Blocks from below if you have already broken them from above.
 - Changed: Data Courtyard: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
 
 ##### Sector 3 (PYR)
