@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changed: Cultivation Station: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
 - Changed: Cultivation Station: Logic now doesn't expect you to rebreak the upper Bomb Blocks from below if you have already broken them from above.
 - Changed: Data Courtyard: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Added: Kihunter Hallway: Added a Ludicrous Combat method of killing the Kihunters hitless with only Bombs.
+- Changed: Crumble City: Shinesparking halfway across the puzzle has been bumped down from Expert Shinesparking to Advanced.
+- Added: Overgrown Spire: Added a way to climb from the bottom level to the middle level by freezing the Kihunters without Hi-Jump, using Intermediate Walljumping and either Advanced Standing on Frozen Enemies or Expert depending on whether Diffusion is used for freezing.
 
 ##### Sector 3 (PYR)
 
