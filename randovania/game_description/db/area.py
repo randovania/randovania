@@ -84,3 +84,6 @@ class Area:
             nodes=list(self.nodes),
             connections={node: copy.copy(connection) for node, connection in self.connections.items()},
         )
+
+    def is_single_pickup_in_area(self) -> bool:
+        return len([node for node in self.nodes if isinstance(node, PickupNode)]) == 1

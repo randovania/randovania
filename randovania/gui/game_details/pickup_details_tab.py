@@ -63,7 +63,10 @@ def _hide_pickup_spoiler(button: PickupSpoilerPushButton) -> None:
 
 class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
     pickup_spoiler_buttons: list[PickupSpoilerPushButton]
+    pickup_spoiler_buttons_pickup_category: list[PickupSpoilerPushButton]
     _pickup_spoiler_region_to_group: dict[str, PickupSpoilerGroupBox]
+    _pickup_spoiler_pickup_category_to_group: dict[str, PickupSpoilerGroupBox]
+    is_view_by_pickup: bool
 
     def __init__(self, parent: QtWidgets.QWidget, game: RandovaniaGame) -> None:
         super().__init__(parent, game)
@@ -71,7 +74,10 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         self.setupUi(self.root)
 
         self.pickup_spoiler_buttons = []
+        self.pickup_spoiler_buttons_pickup_category = []
         self._pickup_spoiler_region_to_group = {}
+        self._pickup_spoiler_pickup_category_to_group = {}
+        self.is_view_by_pickup = False
 
         self.search_pickup_group.set_content_layout(self.search_pickup_layout)
         self.search_pickup_model = QtGui.QStandardItemModel(0, 4, self.root)
@@ -84,6 +90,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
 
         self.pickup_spoiler_pickup_combobox.currentTextChanged.connect(self._on_change_pickup_filter)
         self.pickup_spoiler_show_all_button.clicked.connect(self._toggle_show_all_pickup_spoiler)
+        self.pickup_spoiler_type_checkbox.toggled.connect(self._toggle_display_by_pickup_category)
         signal_handling.on_combo(self.search_pickup_combo, self._show_location_for_pickup)
 
     def widget(self) -> QtWidgets.QWidget:
@@ -104,6 +111,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             configuration,
         )
         self._create_pickup_spoilers(game_view)
+        self._create_pickup_spoilers_by_pickup_category(patches)
         starting_node = game_view.node_by_identifier(patches.starting_location)
 
         extra_items = item_names.additional_starting_equipment(configuration, game_view, patches)
@@ -133,6 +141,27 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
 
             if not pickup_button.item_is_hidden:
                 pickup_button.setText(pickup_button.item_name)
+
+        for pickup_button in self.pickup_spoiler_buttons_pickup_category:
+            pickup_target = game_view.node_from_pickup_index(pickup_button.pickup_index)
+
+            pickup_button.target_player = None
+            if pickup_target is not None:
+                if game_view.area_from_node(pickup_target).is_single_pickup_in_area():
+                    node_identifier = game_view.node_from_pickup_index(pickup_button.pickup_index).identifier
+                    pickup_button.item_name = "/".join([node_identifier.region, node_identifier.area])
+                else:
+                    pickup_button.item_name = pickup_target.full_name()
+                if players.is_multiworld:
+                    pickup_button.target_player = pickup_target.world
+                    pickup_button.player_names = players.world_names
+            else:
+                pickup_button.item_name = "Nothing"
+
+            if not pickup_button.item_is_hidden:
+                pickup_button.setText(pickup_button.item_name)
+
+        self._display_pickup_spoilers()
 
     def _create_pickup_spoilers(self, game_view: GameDatabaseView) -> None:
         for groups in self._pickup_spoiler_region_to_group.values():
@@ -183,6 +212,74 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                 group_box.vertical_layout.addLayout(horizontal_layout)
                 group_box.vertical_layout.horizontal_layouts.append(horizontal_layout)
 
+    def _create_pickup_spoilers_by_pickup_category(self, patches: GamePatches) -> None:
+        for groups in self._pickup_spoiler_pickup_category_to_group.values():
+            groups.deleteLater()
+
+        self.pickup_spoiler_show_all_button.currently_show_all = True
+        self.pickup_spoiler_buttons_pickup_category.clear()
+
+        self._pickup_spoiler_pickup_category_to_group = {}
+        items_in_item_category: dict[str, list[tuple[str, PickupIndex]]] = collections.defaultdict(list)
+
+        for index, target in patches.pickup_assignment.items():
+            if target.pickup.show_in_credits_spoiler:
+                items_in_item_category[target.pickup.gui_category.long_name].append((target.pickup.name, index))
+
+        for category_name in sorted(items_in_item_category.keys()):
+            group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents)
+            group_box.setTitle(category_name)
+            vertical_layout = PickupSpoilerVerticalLayout(group_box)
+            vertical_layout.setContentsMargins(8, 4, 8, 4)
+            vertical_layout.setSpacing(2)
+            group_box.vertical_layout = vertical_layout
+
+            vertical_layout.horizontal_layouts = []
+            self._pickup_spoiler_pickup_category_to_group[category_name] = group_box
+            self.pickup_spoiler_scroll_content_layout.addWidget(group_box)
+
+            for pickup_name, pickup_index in sorted(items_in_item_category[category_name], key=lambda it: it[0]):
+                horizontal_layout = PickupSpoilerRow()
+                horizontal_layout.setSpacing(2)
+
+                label = QtWidgets.QLabel(group_box)
+                label.setText(pickup_name)
+                horizontal_layout.addWidget(label)
+                horizontal_layout.label = label
+
+                push_button = PickupSpoilerPushButton(group_box)
+                push_button.setFlat(True)
+                push_button.setText("Hidden")
+                push_button.item_is_hidden = True
+                push_button.pickup_index = pickup_index
+                push_button.clicked.connect(functools.partial(self._toggle_pickup_spoiler, push_button))
+                push_button.item_name = "Nothing was Set, ohno"
+                push_button.row = horizontal_layout
+                horizontal_layout.addWidget(push_button)
+                horizontal_layout.button = push_button
+                self.pickup_spoiler_buttons_pickup_category.append(push_button)
+
+                group_box.vertical_layout.addLayout(horizontal_layout)
+                group_box.vertical_layout.horizontal_layouts.append(horizontal_layout)
+
+    def _display_pickup_spoilers(self):
+        if self.is_view_by_pickup:
+            spoiler_groups = self._pickup_spoiler_pickup_category_to_group
+        else:
+            spoiler_groups = self._pickup_spoiler_region_to_group
+
+        self.pickup_spoiler_scroll_contents.setUpdatesEnabled(False)
+
+        for group_box in self._pickup_spoiler_region_to_group.values():
+            group_box.hide()
+        for group_box in self._pickup_spoiler_pickup_category_to_group.values():
+            group_box.hide()
+
+        for group_box in spoiler_groups.values():
+            group_box.show()
+
+        self.pickup_spoiler_scroll_contents.setUpdatesEnabled(True)
+
     def _update_show_all_button_state(self) -> None:
         self.pickup_spoiler_show_all_button.currently_show_all = all(
             button.item_is_hidden for button in self.pickup_spoiler_buttons
@@ -215,6 +312,10 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             visible = text == "None" or text == button.item_name
             button.setVisible(visible)
             button.row.label.setVisible(visible)
+
+    def _toggle_display_by_pickup_category(self, value: bool) -> None:
+        self.is_view_by_pickup = value
+        self._display_pickup_spoilers()
 
     def _update_search_pickup_group(self, all_patches: list[GamePatches], worlds_config: WorldsConfiguration) -> None:
         self.search_pickup_group.setVisible(worlds_config.is_multiworld)

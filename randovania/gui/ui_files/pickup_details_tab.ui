@@ -23,53 +23,41 @@
    <property name="bottomMargin">
     <number>0</number>
    </property>
-   <item row="1" column="0" colspan="3">
-    <widget class="QLabel" name="spoiler_starting_items_label">
-     <property name="text">
-      <string>Starting Items</string>
-     </property>
-     <property name="wordWrap">
-      <bool>true</bool>
-     </property>
-    </widget>
-   </item>
    <item row="3" column="2">
-    <widget class="QComboBox" name="pickup_spoiler_pickup_combobox">
-     <item>
-      <property name="text">
-       <string>None</string>
-      </property>
-     </item>
+    <widget class="QPushButton" name="pickup_spoiler_show_all_button">
+     <property name="text">
+      <string>Show All</string>
+     </property>
     </widget>
    </item>
-   <item row="0" column="0" colspan="3">
+   <item row="0" column="0" colspan="4">
     <widget class="QLabel" name="spoiler_starting_location_label">
      <property name="text">
       <string>Starting Location</string>
      </property>
     </widget>
    </item>
-   <item row="5" column="0" colspan="3">
+   <item row="5" column="0" colspan="4">
     <widget class="QScrollArea" name="pickup_spoiler_scroll_area">
      <property name="verticalScrollBarPolicy">
-      <enum>Qt::ScrollBarAlwaysOn</enum>
+      <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOn</enum>
      </property>
      <property name="sizeAdjustPolicy">
-      <enum>QAbstractScrollArea::AdjustToContents</enum>
+      <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustToContents</enum>
      </property>
      <property name="widgetResizable">
       <bool>true</bool>
      </property>
      <property name="alignment">
-      <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+      <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
      </property>
      <widget class="QWidget" name="pickup_spoiler_scroll_contents">
       <property name="geometry">
        <rect>
         <x>0</x>
         <y>0</y>
-        <width>608</width>
-        <height>198</height>
+        <width>604</width>
+        <height>186</height>
        </rect>
       </property>
       <layout class="QVBoxLayout" name="verticalLayout_3">
@@ -89,24 +77,7 @@
      </widget>
     </widget>
    </item>
-   <item row="3" column="0">
-    <widget class="QLabel" name="pickup_spoiler_label">
-     <property name="toolTip">
-      <string>Enter text to the right to filter the list below</string>
-     </property>
-     <property name="text">
-      <string>Filter locations</string>
-     </property>
-    </widget>
-   </item>
-   <item row="3" column="1">
-    <widget class="QPushButton" name="pickup_spoiler_show_all_button">
-     <property name="text">
-      <string>Show All</string>
-     </property>
-    </widget>
-   </item>
-   <item row="2" column="0" colspan="3">
+   <item row="2" column="0" colspan="4">
     <widget class="Foldable" name="search_pickup_group">
      <property name="title">
       <string>Search for own pickup</string>
@@ -124,13 +95,13 @@
       <item>
        <widget class="QTableView" name="search_pickup_view">
         <property name="horizontalScrollBarPolicy">
-         <enum>Qt::ScrollBarAlwaysOff</enum>
+         <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
         </property>
         <property name="sizeAdjustPolicy">
-         <enum>QAbstractScrollArea::AdjustToContentsOnFirstShow</enum>
+         <enum>QAbstractScrollArea::SizeAdjustPolicy::AdjustToContentsOnFirstShow</enum>
         </property>
         <property name="editTriggers">
-         <set>QAbstractItemView::NoEditTriggers</set>
+         <set>QAbstractItemView::EditTrigger::NoEditTriggers</set>
         </property>
         <property name="sortingEnabled">
          <bool>true</bool>
@@ -144,6 +115,42 @@
        </widget>
       </item>
      </layout>
+    </widget>
+   </item>
+   <item row="1" column="0" colspan="4">
+    <widget class="QLabel" name="spoiler_starting_items_label">
+     <property name="text">
+      <string>Starting Items</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="3">
+    <widget class="QComboBox" name="pickup_spoiler_pickup_combobox">
+     <item>
+      <property name="text">
+       <string>None</string>
+      </property>
+     </item>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="pickup_spoiler_label">
+     <property name="toolTip">
+      <string>Enter text to the right to filter the list below</string>
+     </property>
+     <property name="text">
+      <string>Filter locations</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="1">
+    <widget class="QCheckBox" name="pickup_spoiler_type_checkbox">
+     <property name="text">
+      <string>Display by pickup category</string>
+     </property>
     </widget>
    </item>
   </layout>
