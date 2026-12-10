@@ -225,6 +225,8 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         for index, target in patches.pickup_assignment.items():
             if target.pickup.show_in_credits_spoiler:
                 pickups_in_pickup_category[target.pickup.gui_category.long_name].append((target.pickup.name, index))
+            else:
+                pickups_in_pickup_category["Minor Pickups"].append((target.pickup.name, index))
 
         for category_name in sorted(pickups_in_pickup_category.keys()):
             group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents)
