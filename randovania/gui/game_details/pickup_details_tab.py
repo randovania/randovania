@@ -148,24 +148,18 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                 pickup_button.setText(pickup_button.item_name)
 
         for pickup_button in self.pickup_spoiler_buttons_pickup_category:
-            pickup_target = all_patches[pickup_button.location_world_index].pickup_assignment.get(
-                pickup_button.pickup_index
-            )
             pickup_view = game_views[pickup_button.location_world_index]
             pickup_node = pickup_view.node_from_pickup_index(pickup_button.pickup_index)
 
             pickup_button.target_player = None
-            if pickup_target is not None:
-                if pickup_view.area_from_node(pickup_node).is_single_pickup_in_area():
-                    node_identifier = pickup_view.node_from_pickup_index(pickup_button.pickup_index).identifier
-                    pickup_button.item_name = "/".join([node_identifier.region, node_identifier.area])
-                else:
-                    pickup_button.item_name = pickup_node.full_name()
-                if players.is_multiworld:
-                    pickup_button.target_player = pickup_button.location_world_index
-                    pickup_button.player_names = players.world_names
+            if pickup_view.area_from_node(pickup_node).is_single_pickup_in_area():
+                node_identifier = pickup_view.node_from_pickup_index(pickup_button.pickup_index).identifier
+                pickup_button.item_name = "/".join([node_identifier.region, node_identifier.area])
             else:
-                pickup_button.item_name = "Nothing"
+                pickup_button.item_name = pickup_node.full_name()
+            if players.is_multiworld:
+                pickup_button.target_player = pickup_button.location_world_index
+                pickup_button.player_names = players.world_names
 
             if not pickup_button.item_is_hidden:
                 pickup_button.setText(pickup_button.item_name)
