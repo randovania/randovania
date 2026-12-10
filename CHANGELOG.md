@@ -467,6 +467,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed: Typo in the knowledge trick description.
 - Fixed: Generation now takes takes into account when Open Hatches in Door Lock Rando are shuffled.
+- Changed: Removed short sounds from the title and epilogue sequences from the music shuffle pool.
 
 #### Logic Database
 
