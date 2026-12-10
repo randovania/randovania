@@ -220,13 +220,13 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         self.pickup_spoiler_buttons_pickup_category.clear()
 
         self._pickup_spoiler_pickup_category_to_group = {}
-        items_in_item_category: dict[str, list[tuple[str, PickupIndex]]] = collections.defaultdict(list)
+        pickups_in_pickup_category: dict[str, list[tuple[str, PickupIndex]]] = collections.defaultdict(list)
 
         for index, target in patches.pickup_assignment.items():
             if target.pickup.show_in_credits_spoiler:
-                items_in_item_category[target.pickup.gui_category.long_name].append((target.pickup.name, index))
+                pickups_in_pickup_category[target.pickup.gui_category.long_name].append((target.pickup.name, index))
 
-        for category_name in sorted(items_in_item_category.keys()):
+        for category_name in sorted(pickups_in_pickup_category.keys()):
             group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents)
             group_box.setTitle(category_name)
             vertical_layout = PickupSpoilerVerticalLayout(group_box)
@@ -238,7 +238,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             self._pickup_spoiler_pickup_category_to_group[category_name] = group_box
             self.pickup_spoiler_scroll_content_layout.addWidget(group_box)
 
-            for pickup_name, pickup_index in sorted(items_in_item_category[category_name], key=lambda it: it[0]):
+            for pickup_name, pickup_index in sorted(pickups_in_pickup_category[category_name], key=lambda it: it[0]):
                 horizontal_layout = PickupSpoilerRow()
                 horizontal_layout.setSpacing(2)
 
@@ -302,14 +302,14 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         else:
             action = _hide_pickup_spoiler
 
-        for button in self.pickup_spoiler_buttons:
+        for button in self.pickup_spoiler_buttons + self.pickup_spoiler_buttons_pickup_category:
             action(button)
 
         self._update_show_all_button_state()
 
     def _on_change_pickup_filter(self, text: str) -> None:
-        for button in self.pickup_spoiler_buttons:
-            visible = text == "None" or text == button.item_name
+        for button in self.pickup_spoiler_buttons + self.pickup_spoiler_buttons_pickup_category:
+            visible = text == "None" or text == button.item_name or text == button.row.label.text()
             button.setVisible(visible)
             button.row.label.setVisible(visible)
 
