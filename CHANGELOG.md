@@ -60,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Fixed: A failed connection attempt to a game connected via a socket no longer leaves the connection open, which could prevent any further connection until the game was restarted.
 - Fixed: Logic no longer falsely optimizes out the easier alternatives when the presence of one resource lessens the amount required of another.
 - Fixed: A requirement that needs several resources to be absent is now unmet as soon as the player has any one of them. Previously, it was unmet only when the player had all of them.
+- Fixed: In the Map Tracker, double-clicking on the map an event or pickup that is tracked as part of a combined node, such as Kraid's pickup in Metroid Dread, no longer causes an error.
 
 ### Metroid Dread
 
