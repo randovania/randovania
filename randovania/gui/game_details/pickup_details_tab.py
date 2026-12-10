@@ -41,6 +41,7 @@ class PickupSpoilerPushButton(QtWidgets.QPushButton):
     pickup_index: PickupIndex
     item_name: str
     row: PickupSpoilerRow
+    location_world_index: int
 
     target_player: int | None = None
     player_names: dict[int, str] | None = None
@@ -106,12 +107,16 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
 
         patches = all_patches[players.world_index]
         pickup_names = {pickup.pickup.name for pickup in patches.pickup_assignment.values()}
-        game_view = LayerFilteredGameDatabaseView.create_for_configuration(
-            configuration.game_enum().game_description,
-            configuration,
-        )
+        game_views: dict[int, LayerFilteredGameDatabaseView] = {}
+        for patch in all_patches:
+            game_views[patch.player_index] = LayerFilteredGameDatabaseView.create_for_configuration(
+                patch.configuration.game_enum().game_description,
+                patch.configuration,
+            )
+        game_view = game_views[players.world_index]
+
         self._create_pickup_spoilers(game_view)
-        self._create_pickup_spoilers_by_pickup_category(patches)
+        self._create_pickup_spoilers_by_pickup_category(all_patches, players.world_index)
         starting_node = game_view.node_by_identifier(patches.starting_location)
 
         extra_items = item_names.additional_starting_equipment(configuration, game_view, patches)
@@ -143,18 +148,21 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                 pickup_button.setText(pickup_button.item_name)
 
         for pickup_button in self.pickup_spoiler_buttons_pickup_category:
-            pickup_target = patches.pickup_assignment.get(pickup_button.pickup_index)
-            pickup_node = game_view.node_from_pickup_index(pickup_button.pickup_index)
+            pickup_target = all_patches[pickup_button.location_world_index].pickup_assignment.get(
+                pickup_button.pickup_index
+            )
+            pickup_view = game_views[pickup_button.location_world_index]
+            pickup_node = pickup_view.node_from_pickup_index(pickup_button.pickup_index)
 
             pickup_button.target_player = None
             if pickup_target is not None:
-                if game_view.area_from_node(pickup_node).is_single_pickup_in_area():
-                    node_identifier = game_view.node_from_pickup_index(pickup_button.pickup_index).identifier
+                if pickup_view.area_from_node(pickup_node).is_single_pickup_in_area():
+                    node_identifier = pickup_view.node_from_pickup_index(pickup_button.pickup_index).identifier
                     pickup_button.item_name = "/".join([node_identifier.region, node_identifier.area])
                 else:
                     pickup_button.item_name = pickup_node.full_name()
                 if players.is_multiworld:
-                    pickup_button.target_player = pickup_target.world
+                    pickup_button.target_player = pickup_button.location_world_index
                     pickup_button.player_names = players.world_names
             else:
                 pickup_button.item_name = "Nothing"
@@ -213,7 +221,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                 group_box.vertical_layout.addLayout(horizontal_layout)
                 group_box.vertical_layout.horizontal_layouts.append(horizontal_layout)
 
-    def _create_pickup_spoilers_by_pickup_category(self, patches: GamePatches) -> None:
+    def _create_pickup_spoilers_by_pickup_category(self, all_patches: list[GamePatches], world_index: int) -> None:
         for groups in self._pickup_spoiler_pickup_category_to_group.values():
             groups.deleteLater()
 
@@ -221,13 +229,19 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         self.pickup_spoiler_buttons_pickup_category.clear()
 
         self._pickup_spoiler_pickup_category_to_group = {}
-        pickups_in_pickup_category: dict[str, list[tuple[str, PickupIndex]]] = collections.defaultdict(list)
+        pickups_in_pickup_category: dict[str, list[tuple[str, PickupIndex, int]]] = collections.defaultdict(list)
 
-        for index, target in patches.pickup_assignment.items():
-            if target.pickup.show_in_credits_spoiler:
-                pickups_in_pickup_category[target.pickup.gui_category.long_name].append((target.pickup.name, index))
-            else:
-                pickups_in_pickup_category["Minor Pickups"].append((target.pickup.name, index))
+        for patches in all_patches:
+            for index, target in patches.pickup_assignment.items():
+                if target.world == world_index:
+                    if target.pickup.show_in_credits_spoiler:
+                        pickups_in_pickup_category[target.pickup.gui_category.long_name].append(
+                            (target.pickup.name, index, patches.player_index)
+                        )
+                    else:
+                        pickups_in_pickup_category["Minor Pickups"].append(
+                            (target.pickup.name, index, patches.player_index)
+                        )
 
         for category_name in sorted(pickups_in_pickup_category.keys()):
             group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents)
@@ -241,7 +255,9 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             self._pickup_spoiler_pickup_category_to_group[category_name] = group_box
             self.pickup_spoiler_scroll_content_layout.addWidget(group_box)
 
-            for pickup_name, pickup_index in sorted(pickups_in_pickup_category[category_name], key=lambda it: it[0]):
+            for pickup_name, pickup_index, world in sorted(
+                pickups_in_pickup_category[category_name], key=lambda it: it[0]
+            ):
                 horizontal_layout = PickupSpoilerRow()
                 horizontal_layout.setSpacing(2)
 
@@ -255,6 +271,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                 push_button.setText("Hidden")
                 push_button.item_is_hidden = True
                 push_button.pickup_index = pickup_index
+                push_button.location_world_index = world
                 push_button.clicked.connect(functools.partial(self._toggle_pickup_spoiler, push_button))
                 push_button.item_name = "Nothing was Set, ohno"
                 push_button.row = horizontal_layout
