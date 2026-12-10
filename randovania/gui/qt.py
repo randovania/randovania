@@ -339,9 +339,9 @@ def _on_application_state_changed(new_state: QtCore.Qt.ApplicationState) -> None
     import sentry_sdk
 
     if new_state == QtCore.Qt.ApplicationState.ApplicationActive:
-        sentry_sdk.Hub.current.start_session(session_mode="application")
+        sentry_sdk.start_session(session_mode="application")
     elif new_state == QtCore.Qt.ApplicationState.ApplicationInactive:
-        sentry_sdk.Hub.current.end_session()
+        sentry_sdk.end_session()
 
 
 def run(args: argparse.Namespace) -> None:

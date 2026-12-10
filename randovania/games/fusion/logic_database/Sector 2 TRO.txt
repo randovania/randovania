@@ -308,9 +308,9 @@ Hint Features - Pillar
               # Simply climb up to item
               Have Any Jump Upgrade
   > Door to Maintenance Wing
-      After Sector 2 Zig-Zag-Zone Bomb Blocks Broken and Can Bounce in Ball
+      After Sector 2 Zig-Zag-Zone Bomb Blocks Broken and Can Jump in Ball
   > Event - Break Bomb Blocks
-      Can Bounce in Ball and Can Use Any Bombs
+      Can Jump in Ball and Can Use Any Bombs
 
 > Door to Maintenance Wing; Heals? False
   * Layers: default
@@ -365,6 +365,8 @@ Extra - minimap_coordinates: [{'x': 1, 'y': 11}, {'x': 1, 'y': 12}, {'x': 1, 'y'
   * L0 Hatch to Maintenance Wing/Door to Cultivation Station
   * Extra - door_idx: [22]
   > Door to Puyo Corridor
+      After Sector 2 Cultivation Station Bomb Blocks Destroyed
+  > Event - Upper Bomb Blocks
       Can Break Single Bomb Blocks
 
 > Door to Puyo Corridor; Heals? False
@@ -374,6 +376,8 @@ Extra - minimap_coordinates: [{'x': 1, 'y': 11}, {'x': 1, 'y': 12}, {'x': 1, 'y'
   > Pickup (Missile Tank)
       Can Use Any Bombs
   > Door to Maintenance Wing
+      After Sector 2 Cultivation Station Bomb Blocks Destroyed
+  > Event - Upper Bomb Blocks
       Any of the following:
           Can Use Power Bombs
           All of the following:
@@ -381,9 +385,15 @@ Extra - minimap_coordinates: [{'x': 1, 'y': 11}, {'x': 1, 'y': 12}, {'x': 1, 'y'
               Any of the following:
                   Can Use Springball
                   # JBJ: https://youtu.be/gDFuo_4ODSo
-                  Jump Bombjump (Intermediate)
+                  Jump Bombjump (Beginner)
           # Break with Screw
           Screw Attack and Knowledge (Beginner)
+
+> Event - Upper Bomb Blocks; Heals? False
+  * Layers: default
+  * Event Sector 2 Cultivation Station Bomb Blocks Destroyed
+  > Door to Maintenance Wing
+      Trivial
 
 ----------------
 Puyo Corridor
@@ -570,7 +580,7 @@ Palace which we cannot do here. Thus it isn't modelled.
               Can Use Power Bombs
               All of the following:
                   Can Use Bombs
-                  Mid-Air Morph (Beginner) or Can Use Springball
+                  Jump Bombjump (Beginner) or Mid-Air Morph (Beginner) or Can Use Springball
   > Door to Ripper Tower
       Morph Ball
 
@@ -1226,10 +1236,10 @@ Extra - minimap_coordinates: [{'x': 2, 'y': 4}, {'x': 2, 'y': 5}, {'x': 2, 'y': 
   > Door to Zig-Zag-Zone
       Trivial
   > Door to Courtyard Access
-      After Sector 2 Data Hub Bomb Block Destroyed and Can Bounce in Ball
+      After Sector 2 Data Hub Bomb Block Destroyed and Can Jump in Ball
   > Event - Bomb Block
       All of the following:
-          Can Bounce in Ball
+          Can Jump in Ball
           Any of the following:
               # Break Bomb block
               Can Use Power Bombs
@@ -1240,7 +1250,7 @@ Extra - minimap_coordinates: [{'x': 2, 'y': 4}, {'x': 2, 'y': 5}, {'x': 2, 'y': 
                   Any of the following:
                       Can Use Springball
                       # JBJ: https://youtu.be/rBjunlUjoGI
-                      Jump Bombjump (Intermediate)
+                      Jump Bombjump (Beginner)
 
 > Door to Courtyard Access; Heals? False
   * Layers: default

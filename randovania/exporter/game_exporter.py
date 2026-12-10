@@ -6,6 +6,7 @@ from pathlib import Path
 
 import sentry_sdk
 
+from randovania import monitoring
 from randovania.exporter.patch_data_factory import PatcherDataMeta
 from randovania.lib import status_update_lib
 from randovania.lib.background_task import AbortBackgroundTask
@@ -81,11 +82,10 @@ class GameExporter[ExportParams: GameExportParams]:
                 json.dumps(patch_data).encode("utf-8"),
                 filename="patcher.json",
                 content_type="application/json",
-                add_to_transactions=True,
             )
-            with scope.start_transaction(op="task", name="export_game") as span:
-                span.set_tag("exporter", type(self).__name__)
-                span.set_tag("layout_was_user_modified", meta_data["layout_was_user_modified"])
+            with monitoring.start_transaction(op="task", name="export_game") as span:
+                span.set_attribute("exporter", type(self).__name__)
+                span.set_attribute("layout_was_user_modified", meta_data["layout_was_user_modified"])
 
                 self._before_export()
                 try:

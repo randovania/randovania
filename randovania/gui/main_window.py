@@ -403,8 +403,8 @@ class MainWindow(WindowManager, BackgroundTaskMixin, Ui_MainWindow):
 
     def _select_game(self, game: RandovaniaGame) -> None:
         with monitoring.start_transaction(op="task", name="load_game_tab") as span:
-            span.set_tag("game", game)
-            span.set_tag("first_show", self.tab_game_details._first_show)
+            span.set_attribute("game", game.value)
+            span.set_attribute("first_show", self.tab_game_details._first_show)
             # Set the game we want first, so we don't waste CPU creating wrong widgets
             self.tab_game_details.set_current_game(game)
 
