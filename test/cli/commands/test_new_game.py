@@ -1,0 +1,15 @@
+import shutil
+
+from randovania.cli.commands import new_game
+
+
+def test_copy_files_code_sets_source_only(tmp_path, monkeypatch):
+    real_blank = new_game._GAMES_PATH.joinpath("blank")
+    shutil.copytree(real_blank, tmp_path.joinpath("blank"))
+    monkeypatch.setattr(new_game, "_GAMES_PATH", tmp_path)
+
+    new_game.copy_files_code("TEST_GAME", "test_game", "Test", "Test Game")
+
+    code = tmp_path.joinpath("test_game", "game_data.py").read_text()
+    assert "DevelopmentState.SOURCE_ONLY" in code
+    assert "DevelopmentState.STAGING" not in code
