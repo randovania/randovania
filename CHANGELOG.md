@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
 - Changed: The generator no longer considers actions that place multiple pickups when a subset of those pickups is also considered as an action.
 - Changed: The generator no longer considers more than one dangerous resource action among options that each reach the same nodes.
+- Added: The Spoiler: Pickups tab in the Game Details window can now switch to a view sorted by pickups rather than pickup locations.
 
 ### Metroid Fusion
 - Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
