@@ -272,7 +272,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                 group_box.vertical_layout.addLayout(horizontal_layout)
                 group_box.vertical_layout.horizontal_layouts.append(horizontal_layout)
 
-    def _display_pickup_spoilers(self):
+    def _display_pickup_spoilers(self) -> None:
         if self.is_view_by_pickup:
             spoiler_groups = self._pickup_spoiler_pickup_category_to_group
             pickup_names = {
@@ -374,7 +374,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         else:
             self.search_pickup_proxy.setFilterRegularExpression(f"^{target}$")
 
-    def _fill_pickup_combobox(self, pickup_names: dict[str]) -> None:
+    def _fill_pickup_combobox(self, pickup_names: set[str]) -> None:
         self.pickup_spoiler_pickup_combobox.clear()
         self.pickup_spoiler_pickup_combobox.addItem("None")
         for pickup_name in sorted(pickup_names):
