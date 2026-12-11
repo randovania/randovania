@@ -126,11 +126,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             "Random Starting Items: {}".format(", ".join(extra_items) if extra_items else "None")
         )
         self._update_show_all_button_state()
-
-        self.pickup_spoiler_pickup_combobox.clear()
-        self.pickup_spoiler_pickup_combobox.addItem("None")
-        for pickup_name in sorted(pickup_names):
-            self.pickup_spoiler_pickup_combobox.addItem(pickup_name)
+        self._fill_pickup_combobox(pickup_names)
 
         for pickup_button in self.pickup_spoiler_buttons:
             pickup_target = patches.pickup_assignment.get(pickup_button.pickup_index)
@@ -279,11 +275,14 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
     def _display_pickup_spoilers(self):
         if self.is_view_by_pickup:
             spoiler_groups = self._pickup_spoiler_pickup_category_to_group
+            pickup_names = {
+                pickup_button.row.label.text() for pickup_button in self.pickup_spoiler_buttons_pickup_category
+            }
         else:
             spoiler_groups = self._pickup_spoiler_region_to_group
+            pickup_names = {pickup_button.item_name for pickup_button in self.pickup_spoiler_buttons}
 
         self.pickup_spoiler_scroll_contents.setUpdatesEnabled(False)
-
         for group_box in self._pickup_spoiler_region_to_group.values():
             group_box.hide()
         for group_box in self._pickup_spoiler_pickup_category_to_group.values():
@@ -291,8 +290,9 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
 
         for group_box in spoiler_groups.values():
             group_box.show()
-
         self.pickup_spoiler_scroll_contents.setUpdatesEnabled(True)
+
+        self._fill_pickup_combobox(pickup_names)
 
     def _update_show_all_button_state(self) -> None:
         self.pickup_spoiler_show_all_button.currently_show_all = all(
@@ -373,3 +373,9 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             self.search_pickup_proxy.setFilterFixedString("<@NOT PRESENT@>")
         else:
             self.search_pickup_proxy.setFilterRegularExpression(f"^{target}$")
+
+    def _fill_pickup_combobox(self, pickup_names: dict[str]) -> None:
+        self.pickup_spoiler_pickup_combobox.clear()
+        self.pickup_spoiler_pickup_combobox.addItem("None")
+        for pickup_name in sorted(pickup_names):
+            self.pickup_spoiler_pickup_combobox.addItem(pickup_name)
