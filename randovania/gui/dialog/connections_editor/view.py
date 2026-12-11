@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, cast
 
-from PySide6.QtCore import QItemSelectionModel, QModelIndex, QObject, QPersistentModelIndex, QSize, Qt, Signal
+from PySide6.QtCore import QItemSelectionModel, QModelIndex, QObject, QPersistentModelIndex, QRect, QSize, Qt, Signal
 from PySide6.QtGui import QAbstractTextDocumentLayout, QPainter, QPalette, QTextDocument
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -30,7 +30,9 @@ class ConnectionsEditorView(QObject):
         super().__init__(parent)
 
         tree.setModel(model)
-        tree.setItemDelegate(ConnectionsEditorDelegate(tree))
+        delegate = ConnectionsEditorDelegate(tree)
+        tree.setItemDelegate(delegate)
+        tree.header().sectionResized.connect(lambda *_: delegate.sizeHintChanged.emit(QModelIndex()))
         tree.expandAll()
 
         tree.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
@@ -99,6 +101,17 @@ class ConnectionsEditorDelegate(QStyledItemDelegate):
 
         return document
 
+    def _text_rect(
+        self, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex
+    ) -> tuple[QStyleOptionViewItem, QStyle, QRect]:
+        _option = QStyleOptionViewItem(option)
+        self.initStyleOption(_option, index)
+        _option.text = ""
+
+        style: QStyle = _option.widget.style() if _option.widget else QApplication.style()
+        text_rect = style.subElementRect(QStyle.SubElement.SE_ItemViewItemText, _option, _option.widget)
+        return _option, style, text_rect
+
     def paint(
         self, painter: QPainter, option: QStyleOptionViewItem, index: QModelIndex | QPersistentModelIndex
     ) -> None:
@@ -107,15 +120,12 @@ class ConnectionsEditorDelegate(QStyledItemDelegate):
             super().paint(painter, option, index)
             return
 
-        _option = QStyleOptionViewItem(option)
-        self.initStyleOption(_option, index)
-        _option.text = ""
+        _option, style, text_rect = self._text_rect(option, index)
+        document.setTextWidth(text_rect.width())
 
-        style: QStyle = _option.widget.style() if _option.widget else QApplication.style()
         style.drawControl(QStyle.ControlElement.CE_ItemViewItem, _option, painter, _option.widget)
 
         painter.save()
-        text_rect = style.subElementRect(QStyle.SubElement.SE_ItemViewItemText, _option, _option.widget)
         painter.translate(text_rect.topLeft())
         document.documentLayout().draw(painter, QAbstractTextDocumentLayout.PaintContext())
         painter.restore()
@@ -124,4 +134,16 @@ class ConnectionsEditorDelegate(QStyledItemDelegate):
         document = self._build_document(option, index)
         if document is None:
             return super().sizeHint(option, index)
+
+        tree = option.widget
+        if isinstance(tree, QTreeView):
+            depth = int(tree.rootIsDecorated())
+            parent = index.parent()
+            while parent.isValid():
+                depth += 1
+                parent = parent.parent()
+            _option = QStyleOptionViewItem(option)
+            _option.rect.setWidth(tree.columnWidth(index.column()) - tree.indentation() * depth)
+            document.setTextWidth(self._text_rect(_option, index)[2].width())
+
         return document.size().toSize()
