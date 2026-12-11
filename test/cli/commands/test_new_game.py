@@ -1,8 +1,12 @@
 import shutil
 
+import pytest
+
+import randovania
 from randovania.cli.commands import new_game
 
 
+@pytest.mark.skipif(randovania.is_frozen(), reason="frozen executable doesn't have the game source files")
 def test_copy_files_code_sets_source_only(tmp_path, monkeypatch):
     real_blank = new_game._GAMES_PATH.joinpath("blank")
     shutil.copytree(real_blank, tmp_path.joinpath("blank"))
