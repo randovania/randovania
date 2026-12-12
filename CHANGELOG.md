@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [12.2.0] - 2027-01-??
 
 - Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.
+- Added: The Spoiler: Pickups tab in the Game Details window can now switch to a view sorted by pickups rather than pickup locations.
 
 ### Metroid Fusion
 - Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
