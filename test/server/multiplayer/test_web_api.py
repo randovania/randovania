@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime
+import locale
 
 import pytest
 
@@ -14,7 +15,13 @@ def test_admin_sessions(test_client, solo_two_world_session) -> None:
     test_client.set_logged_in_user(1234)
 
     # Run
-    result = test_client.get("/sessions")
+    # %b is localized by LC_TIME, so pin it to the C locale while rendering to get the English month name
+    previous_locale = locale.setlocale(locale.LC_TIME)
+    locale.setlocale(locale.LC_TIME, "C")
+    try:
+        result = test_client.get("/sessions")
+    finally:
+        locale.setlocale(locale.LC_TIME, previous_locale)
 
     # Assert
     whitespace = "\n                        "
