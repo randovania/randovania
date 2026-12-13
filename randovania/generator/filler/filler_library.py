@@ -47,8 +47,8 @@ class UncollectedState(NamedTuple):
         pickups, hints, events = reach.state.collected_pickups_hints_and_events(reach.graph)
 
         return cls(
-            _filter_not_in_dict(set(pickups), reach.state.patches.pickup_assignment),
-            _filter_not_in_dict(set(hints), reach.state.patches.hints),
+            set(pickups),
+            set(hints),
             set(events),
         )
 
@@ -95,14 +95,8 @@ class UncollectedState(NamedTuple):
             return result
 
         return cls(
-            _filter_not_in_dict(
-                all_pickup_indices_in(),
-                reach.state.patches.pickup_assignment,
-            ),
-            _filter_not_in_dict(
-                all_hint_node_identifiers(),
-                reach.state.patches.hints,
-            ),
+            all_pickup_indices_in(),
+            all_hint_node_identifiers(),
             all_events(),
         )
 
