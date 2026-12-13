@@ -108,7 +108,6 @@ class Ui_PlanetsZebethGameExportDialog(object):
         self.input_folder_error_label = QLabel(PlanetsZebethGameExportDialog)
         self.input_folder_error_label.setObjectName(u"input_folder_error_label")
         self.input_folder_error_label.setEnabled(True)
-        self.input_folder_error_label.setMaximumSize(QSize(0, 0))
 
         self.gridLayout.addWidget(self.input_folder_error_label, 3, 0, 1, 1)
 
