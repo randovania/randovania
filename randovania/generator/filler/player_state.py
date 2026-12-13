@@ -201,7 +201,7 @@ class PlayerState:
         self.hint_state.assign_available_locations(pickup_index, available)
 
     def current_state_report(self) -> str:
-        uncollected_pickup_indices = UncollectedState.pickup_indices_from_reach(self.reach)
+        uncollected_pickup_indices = UncollectedState.unassigned_pickup_indices_from_reach(self.reach)
         pickups_by_name_and_quantity: dict[str, int] = collections.defaultdict(int)
 
         _KEY_MATCH = re.compile(r"Key (\d+)")
