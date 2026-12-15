@@ -192,9 +192,10 @@ def _remove_fusion_overrides(options: dict) -> None:
     groups = ("suit", "beam", "enemy", "tileset")
     for group in groups:
         # Removes the override variables outright
-        enabled_override = f"enable_{group}_palette_override"
-        if enabled_override in cosmetic_patches:
-            del cosmetic_patches[enabled_override]
+        enabled_override = False
+        enabled_override_key = f"enable_{group}_palette_override"
+        if enabled_override_key in cosmetic_patches:
+            enabled_override = cosmetic_patches.pop(enabled_override_key)
 
         # Removes override_min/max, and if it was enabled and non-zero writes it to normal_min_max
         for min_or_max in ("min", "max"):
