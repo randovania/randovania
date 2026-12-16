@@ -480,7 +480,7 @@ def _assign_pickup_somewhere(
         index_owner_state.assign_pickup(
             pickup_index,
             PickupTarget(action, current_player.index),
-            UncollectedState.pickup_indices_from_reach(index_owner_state.reach),
+            UncollectedState.unassigned_pickup_indices_from_reach(index_owner_state.reach),
             all_locations,
         )
 
@@ -527,7 +527,7 @@ def _calculate_all_pickup_indices_weight(player_states: list[PlayerState]) -> We
         # print(f"** {player_state.name} -- {player_weight}")
 
         pickup_index_weights = _calculate_uncollected_index_weights(
-            player_state.all_indices & UncollectedState.pickup_indices_from_reach(player_state.reach),
+            player_state.all_indices & UncollectedState.unassigned_pickup_indices_from_reach(player_state.reach),
             set(player_state.reach.state.patches.pickup_assignment),
             player_state.pickup_index_ages,
             player_state.indices_groups,

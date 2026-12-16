@@ -13,7 +13,6 @@ from randovania.games.common import elevators
 from randovania.generator import reach_lib
 from randovania.generator.filler import filler_logging
 from randovania.generator.filler.action import Action
-from randovania.generator.filler.filler_library import UncollectedState
 from randovania.generator.filler.pickup_list import (
     PickupCombinations,
     get_pickups_that_solves_unreachable,
@@ -201,7 +200,7 @@ class PlayerState:
         self.hint_state.assign_available_locations(pickup_index, available)
 
     def current_state_report(self) -> str:
-        uncollected_pickup_indices = UncollectedState.pickup_indices_from_reach(self.reach)
+        collected_pickup_indices = self.reach.state.collected_pickup_indices(self.reach.graph)
         pickups_by_name_and_quantity: dict[str, int] = collections.defaultdict(int)
 
         _KEY_MATCH = re.compile(r"Key (\d+)")
@@ -277,7 +276,7 @@ class PlayerState:
             self.reach.state.node.full_name(),
             self.num_actions,
             self.num_assigned_pickups,
-            len(uncollected_pickup_indices),
+            len(collected_pickup_indices),
             sum(1 for n in self.reach.safe_nodes),
             ", ".join(
                 name if quantity == 1 else f"{name} x{quantity}"
