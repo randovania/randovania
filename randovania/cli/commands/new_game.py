@@ -79,6 +79,13 @@ def update_game_py(enum_name: str, enum_value: str) -> None:
         f.writelines(game_py)
 
 
+def replace_or_fail(code: str, old: str, new: str, description: str) -> str:
+    """Replaces `old` with `new`, failing if `old` is not present so a stale template can't go unnoticed."""
+    if old not in code:
+        raise ValueError(f"Template is missing {description}: {old!r} not found")
+    return code.replace(old, new)
+
+
 def copy_files_code(
     enum_name: str,
     enum_value: str,
@@ -128,16 +135,20 @@ def copy_files_code(
         code = code.replace("_Blank", f"_{short_name}")
 
         if relative.as_posix() == "game_data.py":
-            code = code.replace('short_name="Blank"', f'short_name="{short_name}"')
-            code = code.replace('long_name="Blank Development Game"', f'long_name="{long_name}"')
-            code = code.replace("defaults_available_in_game_sessions=randovania.is_dev_version(),", "")
-            code = code.replace(
+            code = replace_or_fail(code, 'short_name="Blank"', f'short_name="{short_name}"', "short name")
+            code = replace_or_fail(code, 'long_name="Blank Development Game"', f'long_name="{long_name}"', "long name")
+            code = replace_or_fail(
+                code, "defaults_available_in_game_sessions=randovania.is_dev_version(),", "", "defaults line"
+            )
+            code = replace_or_fail(
+                code,
                 "development_state=randovania.game.development_state.DevelopmentState.STAGING",
                 "development_state=randovania.game.development_state.DevelopmentState.SOURCE_ONLY",
+                "development state",
             )
 
         if file.name == "progressive_items.py":
-            code = code.replace('("Progressive Jump", ("Jump", "Double Jump")),', "")
+            code = replace_or_fail(code, '("Progressive Jump", ("Jump", "Double Jump")),', "", "progressive jump")
 
         new_root.joinpath(relative).write_text(code)
 
