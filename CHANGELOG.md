@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.
 
+- Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
+
 ### Metroid Fusion
 - Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
 
@@ -27,9 +29,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ##### Sector 2 (TRO)
 
 - Added: Cathedral: A Beginner Jump Bombjump to break the upper Bomb Block when climbing the room.
+- Added: Cathedral: Getting out of the mini-hole from Cathedral Corridor by using a frozen Kihunter with Ludicrous Stand on Frozen Enemies, or by using an Advanced Jump Bombjump.
+- Added: Cathedral: In the upper section, climbing from next to the drop to the Bomb Block section by using a frozen Kihunter and  Advanced Stand on Frozen Enemies.
 - Changed: Cultivation Station: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
 - Changed: Cultivation Station: Logic now doesn't expect you to rebreak the upper Bomb Blocks from below if you have already broken them from above.
 - Changed: Data Courtyard: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Added: Overgrown Spire: A way to go from Cloister to Overgrown Checkpoint by using Hi-Jump and freezing Kihunters with Advanced Stand on Frozen Enemies.
+- Changed: Overgrown Spire: Climbing from the Save Room to the upper level by freezing the Kihunter and getting up with Hi-Jump or a Walljump now only expects you to freeze the Kihunter instead of also freezing the Reo.
+- Added: Oasis Storage: A way to get the item with Bombs, an Intermediate Mid-Air Morph and a Beginner Underwater Wall Jump.
+- Changed: Ripper Tower: Getting the item with Space Jump only is now Expert Movement. Having either Screw Attack or a way to freeze the Rippers is now what makes it Advanced Movement.
+- Added: Kihunter Hallway: Added a Ludicrous Combat method of killing the Kihunters hitless with only Bombs.
+- Changed: Crumble City: Shinesparking halfway across the puzzle has been bumped down from Expert Shinesparking to Advanced.
+- Added: Overgrown Spire: Added a way to climb from the bottom level to the middle level by freezing the Kihunters without Hi-Jump, using Intermediate Walljumping and either Advanced Standing on Frozen Enemies or Expert depending on whether Diffusion is used for freezing.
 
 ##### Sector 3 (PYR)
 
