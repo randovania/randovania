@@ -8,8 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [12.2.0] - 2027-01-??
 
 - Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.
-
 - Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
+- Changed: The generator is longer considering actions that place multiple pickups when a subset of those pickups is also considered as an actiion.
 
 ### Metroid Fusion
 - Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
