@@ -166,6 +166,20 @@ def pickups_to_solve_list(
     return pickups
 
 
+def _is_superset_of(a: list[PickupEntry], b: list[PickupEntry]) -> bool:
+    if len(a) < len(b):
+        return False
+    # Note. We can't use is_subset from set because these lists can contain duplicates and we need the order to be
+    # deterministic.
+    a_copy = a.copy()
+    for e in b:
+        if e not in a_copy:
+            return False
+        else:
+            a_copy.remove(e)
+    return True
+
+
 def get_pickups_that_solves_unreachable(
     pickups_left: Sequence[PickupEntry],
     reach: GeneratorReach,
@@ -195,16 +209,22 @@ def get_pickups_that_solves_unreachable(
 
     all_lists = _requirement_lists_without_satisfied_resources(state, possible_sets, uncollected_resources)
 
-    # Hacky way to get rid of duplicates. Can't use a set as a set's order is not deterministic.
-    result = {}
+    pickup_lists: list[list[PickupEntry]] = []
     for requirement_list in sorted(all_lists, key=lambda it: it.as_stable_sort_tuple):
         pickups = pickups_to_solve_list(pickups_left, requirement_list, state)
         if pickups is not None and pickups:
-            result[tuple(pickups)] = ""
+            pickup_lists.append(pickups)
 
+    supersets_elimitated = []
+    for i in range(len(pickup_lists)):
+        for j in range(len(pickup_lists)):
+            if i != j and _is_superset_of(pickup_lists[i], pickup_lists[j]):
+                break
+        else:
+            supersets_elimitated.append(pickup_lists[i])
     if debug.debug_level() > debug.LogLevel.HIGH:
         print(">> All pickup combinations alternatives:")
-        for items in sorted(result.keys()):
+        for items in sorted(supersets_elimitated):
             print("* {}".format(", ".join(p.name for p in items)))
 
-    return tuple(result.keys())
+    return tuple(tuple(pickups) for pickups in supersets_elimitated)

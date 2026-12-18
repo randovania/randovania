@@ -288,13 +288,10 @@ async def test_get_pickups_that_solves_unreachable_quad(
 
     if has_light_beam:
         assert r2 == [
-            [*base, *tanks, bomb, "Progressive Suit", "Progressive Suit", "Spider Ball"],
             [*base, *tanks, bomb, "Progressive Suit", "Spider Ball"],
         ]
     else:
         assert r2 == [
-            [*base, *tanks, "Light Beam", bomb, "Progressive Suit", "Progressive Suit", "Spider Ball"],
             [*base, *tanks, "Light Beam", bomb, "Progressive Suit", "Spider Ball"],
-            [*base, *tanks, *missiles, bomb, "Progressive Suit", "Progressive Suit", "Spider Ball", "Super Missile"],
             [*base, *tanks, *missiles, bomb, "Progressive Suit", "Spider Ball", "Super Missile"],
         ]
