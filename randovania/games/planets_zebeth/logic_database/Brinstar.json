@@ -3121,7 +3121,7 @@
                         "Left Side": {
                             "type": "and",
                             "data": {
-                                "comment": "Hidden Passage: Use bombs to enter morph tunnel then jump to the left and bomb the floor",
+                                "comment": "Hidden Passage: Enter the morph tunnel then jump to the left and bomb the floor",
                                 "items": [
                                     {
                                         "type": "resource",
@@ -3140,14 +3140,6 @@
                                                 {
                                                     "type": "template",
                                                     "data": "Can Use Bombs"
-                                                },
-                                                {
-                                                    "type": "template",
-                                                    "data": "Can Break Floor Blocks"
-                                                },
-                                                {
-                                                    "type": "template",
-                                                    "data": "Can Break Blocks with Screw Attack"
                                                 },
                                                 {
                                                     "type": "and",
@@ -3189,19 +3181,57 @@
                                                                         {
                                                                             "type": "resource",
                                                                             "data": {
-                                                                                "type": "items",
-                                                                                "name": "Long Beam",
+                                                                                "type": "misc",
+                                                                                "name": "AllowDownwardShots",
                                                                                 "amount": 1,
                                                                                 "negate": false
                                                                             }
                                                                         },
                                                                         {
-                                                                            "type": "resource",
+                                                                            "type": "template",
+                                                                            "data": "Can Break Blocks with Screw Attack"
+                                                                        },
+                                                                        {
+                                                                            "type": "and",
                                                                             "data": {
-                                                                                "type": "items",
-                                                                                "name": "Missiles",
-                                                                                "amount": 5,
-                                                                                "negate": false
+                                                                                "comment": null,
+                                                                                "items": [
+                                                                                    {
+                                                                                        "type": "resource",
+                                                                                        "data": {
+                                                                                            "type": "tricks",
+                                                                                            "name": "ShotCollisionAbuse",
+                                                                                            "amount": 1,
+                                                                                            "negate": false
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "type": "or",
+                                                                                        "data": {
+                                                                                            "comment": null,
+                                                                                            "items": [
+                                                                                                {
+                                                                                                    "type": "resource",
+                                                                                                    "data": {
+                                                                                                        "type": "items",
+                                                                                                        "name": "Long Beam",
+                                                                                                        "amount": 1,
+                                                                                                        "negate": false
+                                                                                                    }
+                                                                                                },
+                                                                                                {
+                                                                                                    "type": "resource",
+                                                                                                    "data": {
+                                                                                                        "type": "items",
+                                                                                                        "name": "Missiles",
+                                                                                                        "amount": 5,
+                                                                                                        "negate": false
+                                                                                                    }
+                                                                                                }
+                                                                                            ]
+                                                                                        }
+                                                                                    }
+                                                                                ]
                                                                             }
                                                                         }
                                                                     ]
