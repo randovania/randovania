@@ -2146,15 +2146,13 @@
                         "Above E-Tank": {
                             "type": "and",
                             "data": {
-                                "comment": "Wall Jump up - https://www.youtube.com/watch?v=Jnt_464JIN0&t=125s",
+                                "comment": "TODO: redo after remote activation nodes",
                                 "items": [
                                     {
-                                        "type": "resource",
+                                        "type": "and",
                                         "data": {
-                                            "type": "tricks",
-                                            "name": "WallJump",
-                                            "amount": 2,
-                                            "negate": false
+                                            "comment": null,
+                                            "items": []
                                         }
                                     }
                                 ]
@@ -2752,6 +2750,41 @@
                                                     }
                                                 }
                                             ]
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "Above E-Tank": {
+                            "type": "and",
+                            "data": {
+                                "comment": "Wall Jump up - https://www.youtube.com/watch?v=Jnt_464JIN0&t=125s",
+                                "items": [
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "tricks",
+                                            "name": "Movement",
+                                            "amount": 3,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "tricks",
+                                            "name": "WallJump",
+                                            "amount": 3,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "ScrewAttack",
+                                            "amount": 1,
+                                            "negate": false
                                         }
                                     }
                                 ]
