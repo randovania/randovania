@@ -44,6 +44,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ##### Sector 3 (PYR)
 
+- Added: Alcove: You can now get the lower item with Advanced Movement, Beginner Knowledge and Screw Attack.
+- Added: Alcove: You can now get to the upper area with an Advanced Wall Jump, Advanced Movement, Beginner Knowledge and Screw Attack.
 - Changed: Sector 3 (PYR) Westbound Glass Tube: Breaking the Bomb Block from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
 
 ##### Sector 4 (AQA)
