@@ -212,14 +212,22 @@ def get_pickups_that_solves_unreachable(
     pickup_lists: list[list[PickupEntry]] = []
     for requirement_list in sorted(all_lists, key=lambda it: it.as_stable_sort_tuple):
         pickups = pickups_to_solve_list(pickups_left, requirement_list, state)
-        if pickups is not None and pickups:
+        # Only add if pickups are valid and not a duplicate
+        if pickups is not None and pickups and pickups not in pickup_lists:
             pickup_lists.append(pickups)
 
     supersets_elimitated = []
     for i in range(len(pickup_lists)):
         for j in range(len(pickup_lists)):
-            if i != j and _is_superset_of(pickup_lists[i], pickup_lists[j]):
-                break
+            if i != j:
+                lists_a, lists_b = pickup_lists[i], pickup_lists[j]
+                if lists_a == lists_b:
+                    raise ValueError(
+                        "For superset checking, both pickup lists should be unique as otherwise both of them "
+                        "will be considered a superset of one another."
+                    )
+                if _is_superset_of(lists_a, lists_b):
+                    break
         else:
             supersets_elimitated.append(pickup_lists[i])
     if debug.debug_level() > debug.LogLevel.HIGH:
