@@ -259,7 +259,7 @@ def weighted_potential_actions(
             for action, evaluation in evaluated_actions.items()
         }
 
-    deduplicated_actions = []
+    deduplicated_actions = set()
 
     for action in actions_weights.keys():
         if action.num_pickups or not any(
@@ -269,9 +269,9 @@ def weighted_potential_actions(
             == evaluated_actions[action].reach.set_of_reachable_node_indices()
             for base_action, base_evaluation in evaluated_actions.items()
         ):
-            deduplicated_actions.append(action)
+            deduplicated_actions.add(action)
         elif debug.debug_level() > debug.LogLevel.NORMAL:
-            print(f">>> Dropped aciton {action.name} - considered duplicate")
+            print(f">>> Dropped action {action.name} - considered duplicate")
     # Apply offset only at the end in order to preserve when all actions are weight 0
     final_weights = {
         action: evaluated_actions[action].apply_weight_modifiers_to(base_weight)
