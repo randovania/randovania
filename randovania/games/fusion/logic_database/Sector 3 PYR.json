@@ -157,7 +157,7 @@
                                                                 "type": "resource",
                                                                 "data": {
                                                                     "type": "misc",
-                                                                    "name": "DoorLockRando",
+                                                                    "name": "EntranceRando",
                                                                     "amount": 1,
                                                                     "negate": true
                                                                 }
@@ -2593,6 +2593,10 @@
                                                         "items": [
                                                             {
                                                                 "type": "template",
+                                                                "data": "Can Activate Pillar"
+                                                            },
+                                                            {
+                                                                "type": "template",
                                                                 "data": "Have Any Jump Upgrade"
                                                             },
                                                             {
@@ -2704,6 +2708,23 @@
                                                                                             "type": "tricks",
                                                                                             "name": "MidAirMorph",
                                                                                             "amount": 3,
+                                                                                            "negate": false
+                                                                                        }
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "type": "and",
+                                                                            "data": {
+                                                                                "comment": "JBJ from the ground",
+                                                                                "items": [
+                                                                                    {
+                                                                                        "type": "resource",
+                                                                                        "data": {
+                                                                                            "type": "tricks",
+                                                                                            "name": "JBJ",
+                                                                                            "amount": 1,
                                                                                             "negate": false
                                                                                         }
                                                                                     }
@@ -3123,6 +3144,23 @@
                                                                                                     "data": "Have Any Jump Upgrade"
                                                                                                 }
                                                                                             ]
+                                                                                        }
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "type": "and",
+                                                                            "data": {
+                                                                                "comment": "JBJ from the ground",
+                                                                                "items": [
+                                                                                    {
+                                                                                        "type": "resource",
+                                                                                        "data": {
+                                                                                            "type": "tricks",
+                                                                                            "name": "JBJ",
+                                                                                            "amount": 1,
+                                                                                            "negate": false
                                                                                         }
                                                                                     }
                                                                                 ]
@@ -9636,7 +9674,7 @@
                                                 {
                                                     "type": "and",
                                                     "data": {
-                                                        "comment": "Same height as grabbing item: https://youtu.be/T8CZbxC6r6Y?t=79",
+                                                        "comment": "JBJ up the same way as for the item: https://youtu.be/T8CZbxC6r6Y?t=79",
                                                         "items": [
                                                             {
                                                                 "type": "template",
@@ -9681,55 +9719,12 @@
                                                         "comment": "Manipulate shot for Dboost: https://youtu.be/sgPFgUr8pYI?t=18",
                                                         "items": [
                                                             {
-                                                                "type": "or",
+                                                                "type": "resource",
                                                                 "data": {
-                                                                    "comment": null,
-                                                                    "items": [
-                                                                        {
-                                                                            "type": "resource",
-                                                                            "data": {
-                                                                                "type": "damage",
-                                                                                "name": "NormalDamage",
-                                                                                "amount": 54,
-                                                                                "negate": false
-                                                                            }
-                                                                        },
-                                                                        {
-                                                                            "type": "and",
-                                                                            "data": {
-                                                                                "comment": null,
-                                                                                "items": [
-                                                                                    {
-                                                                                        "type": "resource",
-                                                                                        "data": {
-                                                                                            "type": "items",
-                                                                                            "name": "VariaSuit",
-                                                                                            "amount": 1,
-                                                                                            "negate": false
-                                                                                        }
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "resource",
-                                                                                        "data": {
-                                                                                            "type": "items",
-                                                                                            "name": "GravitySuit",
-                                                                                            "amount": 1,
-                                                                                            "negate": false
-                                                                                        }
-                                                                                    },
-                                                                                    {
-                                                                                        "type": "resource",
-                                                                                        "data": {
-                                                                                            "type": "damage",
-                                                                                            "name": "NormalDamage",
-                                                                                            "amount": 43,
-                                                                                            "negate": false
-                                                                                        }
-                                                                                    }
-                                                                                ]
-                                                                            }
-                                                                        }
-                                                                    ]
+                                                                    "type": "damage",
+                                                                    "name": "NormalDamage",
+                                                                    "amount": 54,
+                                                                    "negate": false
                                                                 }
                                                             },
                                                             {
@@ -9946,7 +9941,7 @@
                         "Pickup (Power Bomb Tank)": {
                             "type": "and",
                             "data": {
-                                "comment": "Shinespark: https://youtu.be/4LkNz-cjgUI",
+                                "comment": "Shinespark. Store the spark right before the speed blocks: https://youtu.be/4LkNz-cjgUI",
                                 "items": [
                                     {
                                         "type": "template",
@@ -11624,7 +11619,12 @@
                             "type": "and",
                             "data": {
                                 "comment": null,
-                                "items": []
+                                "items": [
+                                    {
+                                        "type": "template",
+                                        "data": "Can Break Single Bomb Blocks"
+                                    }
+                                ]
                             }
                         }
                     }
@@ -11686,7 +11686,7 @@
                                                             {
                                                                 "type": "and",
                                                                 "data": {
-                                                                    "comment": "JBJ: https://youtu.be/zAUo2uAluG0",
+                                                                    "comment": "JBJ from the ground: https://youtu.be/zAUo2uAluG0",
                                                                     "items": [
                                                                         {
                                                                             "type": "resource",
