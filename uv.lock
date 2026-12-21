@@ -3,8 +3,8 @@ revision = 5
 requires-python = ">=3.12"
 resolution-markers = [
     "python_full_version >= '3.15' and platform_python_implementation != 'PyPy'",
-    "python_full_version >= '3.13' and python_full_version < '3.15' and platform_python_implementation != 'PyPy'",
     "python_full_version >= '3.15' and platform_python_implementation == 'PyPy'",
+    "python_full_version >= '3.13' and python_full_version < '3.15' and platform_python_implementation != 'PyPy'",
     "python_full_version >= '3.13' and python_full_version < '3.15' and platform_python_implementation == 'PyPy'",
     "python_full_version < '3.13'",
 ]
@@ -2485,11 +2485,11 @@ wheels = [
 
 [[package]]
 name = "open-dread-rando-exlaunch"
-version = "1.4.0"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/73/1c/afc931e89c8409b28fb7ba2278e54ce77d5df57439d737279883ea44a763/open_dread_rando_exlaunch-1.4.0.tar.gz", hash = "sha256:a02fe40e45e20c90832b3550e7cb8bd485639f7402171821caf5992f15c4060f", size = 406212, upload-time = "2026-11-28T21:36:01.107Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/6a/0f/fbedca60348ab4901618a46e6610656901a00ba634497de4820f568b4df3/open_dread_rando_exlaunch-1.3.0.tar.gz", hash = "sha256:b6b59b61265cc61debd0f0cc3c457135c333e226e85c7ffd097065b92d3a6a24", size = 392196, upload-time = "2026-04-18T20:03:16.838Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/57/ca/a6bcc7597fe04e4a4a9b01c3795f96a7153fee0e2357d612bc76b9a49177/open_dread_rando_exlaunch-1.4.0-py3-none-any.whl", hash = "sha256:c66737d56ec7cba73bbf3c35d240b742ca231f41c022993147ea50db23e48c83", size = 169404, upload-time = "2026-11-28T21:35:59.404Z" },
+    { url = "https://files.pythonhosted.org/packages/49/56/bbee51397031f1310f65f68a3c382297d6a7af761bfd152732f0f4d1e40a/open_dread_rando_exlaunch-1.3.0-py3-none-any.whl", hash = "sha256:05f9735621f0c1863650349415547624f8ff15f1c94293b41129f19f85b9875f", size = 166090, upload-time = "2026-04-18T20:03:14.974Z" },
 ]
 
 [[package]]
@@ -3624,6 +3624,7 @@ exporters = [
     { name = "mars-patcher" },
     { name = "mp2hudcolor" },
     { name = "open-dread-rando" },
+    { name = "open-dread-rando-exlaunch" },
     { name = "open-prime-hunters-rando" },
     { name = "open-prime-rando", extra = ["nod"] },
     { name = "open-samus-returns-rando" },
@@ -3745,6 +3746,7 @@ requires-dist = [
     { name = "numpy", marker = "extra == 'gui'" },
     { name = "oauthlib", marker = "extra == 'server'" },
     { name = "open-dread-rando", marker = "extra == 'exporters'", specifier = "==2.21.0" },
+    { name = "open-dread-rando-exlaunch", marker = "extra == 'exporters'", specifier = "==1.3.0" },
     { name = "open-prime-hunters-rando", marker = "extra == 'exporters'", specifier = "==0.15.3" },
     { name = "open-prime-rando", extras = ["nod"], marker = "extra == 'exporters'", specifier = "==0.20.1" },
     { name = "open-samus-returns-rando", marker = "extra == 'exporters'", specifier = "==3.6.2" },
