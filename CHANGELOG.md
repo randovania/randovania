@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [12.2.0] - 2027-01-??
 
 - Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.
+- Fixed: Importing a permalink that the solver considers impossible now shows a "Solver Error" message instead of an unhandled error.
 - Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
 - Changed: The generator no longer considers actions that place multiple pickups when a subset of those pickups is also considered as an action.
 

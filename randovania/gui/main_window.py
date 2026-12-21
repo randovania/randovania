@@ -33,6 +33,7 @@ from randovania.layout.layout_description import LayoutDescription
 from randovania.layout.versioned_preset import InvalidPreset, VersionedPreset
 from randovania.lib import enum_lib, json_lib, version_lib
 from randovania.resolver import debug
+from randovania.resolver.exceptions import ImpossibleForSolver
 
 if typing.TYPE_CHECKING:
     from randovania.game_description.game_description import GameDescription
@@ -453,6 +454,9 @@ class MainWindow(WindowManager, BackgroundTaskMixin, Ui_MainWindow):
         try:
             new_layout = await BackgroundProcessDialog.open_for_background_task(work, "Creating a game...")
         except asyncio.exceptions.CancelledError:
+            return
+        except ImpossibleForSolver as e:
+            await async_dialog.warning(self, "Solver Error", f"{e}.")
             return
 
         if permalink.seed_hash is not None and permalink.seed_hash != new_layout.shareable_hash_bytes:

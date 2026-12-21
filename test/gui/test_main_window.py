@@ -24,6 +24,7 @@ from randovania.layout.generator_parameters import GeneratorParameters
 from randovania.layout.permalink import Permalink
 from randovania.layout.versioned_preset import VersionedPreset
 from randovania.network_common.multiplayer_session import MultiplayerSessionEntry
+from randovania.resolver.exceptions import ImpossibleForSolver
 
 if TYPE_CHECKING:
     import pytest_mock
@@ -183,6 +184,28 @@ async def test_generate_seed_from_permalink(default_main_window, mocker):
         progress_update=ANY, parameters=permalink.parameters, options=default_main_window._options
     )
     default_main_window.open_game_details.assert_called_once_with(mock_generate_layout.return_value)
+
+
+async def test_generate_seed_from_permalink_impossible_for_solver(default_main_window, mocker):
+    permalink = MagicMock(spec=Permalink)
+    permalink.seed_hash = None
+    default_main_window.open_game_details = MagicMock()
+    mocker.patch(
+        "randovania.gui.dialog.background_process_dialog.BackgroundProcessDialog.open_for_background_task",
+        new_callable=AsyncMock,
+        side_effect=ImpossibleForSolver("Generated game was considered impossible by the solver"),
+    )
+    mock_warning = mocker.patch(
+        "randovania.gui.lib.async_dialog.warning",
+        new_callable=AsyncMock,
+    )
+
+    # Run
+    await default_main_window.generate_seed_from_permalink(permalink)
+
+    # Assert
+    mock_warning.assert_awaited_once()
+    default_main_window.open_game_details.assert_not_called()
 
 
 @pytest.mark.parametrize("os_type", ["win32", "darwin", "linux"])
