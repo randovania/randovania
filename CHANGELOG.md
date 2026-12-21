@@ -44,7 +44,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ##### Sector 3 (PYR)
 
+- Added: Alcove: It's now expected to get the hidden Energy Tank with Screw Attack and a way to trigger activate the pillar.
+- Added: Alcove: A Beginner Jump Bombjump to break the Bomb Blocks to Entrance Lobby
+- Added: Alcove: A Beginner Jump Bombjump to break the Bomb Blocks from Deserted Runway to the middle of the room.
+- Fixed: Namihe's Lair: Erroneous health checking for damage boosting yourself out of the lair if you have Gravity and Varia Suit.
 - Changed: Sector 3 (PYR) Westbound Glass Tube: Breaking the Bomb Block from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Fixed: Sector 3 (PYR) Westbound Glass Tube: Added requirements for being able to break the Bomb Block after collecting the item.
 
 ##### Sector 4 (AQA)
 
