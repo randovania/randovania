@@ -48,9 +48,17 @@ It is acceptable if users need to open the Data Visualizer to understand the exa
 - Avoid heavily nested collections. Instead use type aliases, `dataclass`es, `NamedTuple`s, `TypedDict`s, etc.
 - Use or create semantic type aliases instead of primitive types where appropriate. For example, when working with JSON data, use the semantic `JsonType` type alias instead of just `dict`.
 
-## AI policy
+## AI / LLM policy
 
-Using AI tools is allowed, but with rules. Please read [AI_POLICY.md](AI_POLICY.md) before contributing.
+You may use AI / LLM tools (code assistants, chatbots, agents) to help with your contributions. However, you are fully responsible for everything you submit, and the following rules apply:
+
+- **You must review your changes manually.** By opening a pull request, you confirm that you have personally read and understood every change in it and that you can explain and defend it during review.
+- **All commit messages must be written by a human.**
+- **All pull requests must be opened by a human.**
+- **All interaction in issues and pull requests must be done by a human.** This includes descriptions, comments, review replies and reactions.
+- **Automated reply systems are not allowed.** No bots, agents or other tools may post or respond on your behalf in issues or pull requests.
+
+Contributions that do not follow these rules may be closed without review.
 
 ## Need some help?
 
