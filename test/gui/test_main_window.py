@@ -193,7 +193,9 @@ async def test_generate_seed_from_permalink_impossible_for_solver(default_main_w
     mocker.patch(
         "randovania.gui.dialog.background_process_dialog.BackgroundProcessDialog.open_for_background_task",
         new_callable=AsyncMock,
-        side_effect=ImpossibleForSolver("Generated game was considered impossible by the solver"),
+        side_effect=ImpossibleForSolver(
+            "Generated game was considered impossible by the solver", MagicMock(), MagicMock()
+        ),
     )
     mock_warning = mocker.patch(
         "randovania.gui.lib.async_dialog.warning",
