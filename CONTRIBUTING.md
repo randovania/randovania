@@ -48,6 +48,10 @@ It is acceptable if users need to open the Data Visualizer to understand the exa
 - Avoid heavily nested collections. Instead use type aliases, `dataclass`es, `NamedTuple`s, `TypedDict`s, etc.
 - Use or create semantic type aliases instead of primitive types where appropriate. For example, when working with JSON data, use the semantic `JsonType` type alias instead of just `dict`.
 
+## AI policy
+
+Using AI tools is allowed, but with rules. Please read [AI_POLICY.md](AI_POLICY.md) before contributing.
+
 ## Need some help?
 
 Join the [Randovania Discord](https://discord.gg/M23gCxj6fw), grab the `@Dev Chat` role in `#roles` and chat with us in the `dev-talk` channels.
