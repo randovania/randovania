@@ -220,7 +220,7 @@ def _is_node_action_with_duplicated_reach(
     if not action.num_pickups:
         return False
 
-    return not any(
+    return any(
         base_action in unique_actions
         and _reachable_for_action(action, evaluated_actions) == _reachable_for_action(base_action, evaluated_actions)
         for base_action, _ in evaluated_actions.items()
@@ -279,7 +279,7 @@ def weighted_potential_actions(
     deduplicated_actions = set[Action]()
 
     for action in actions_weights.keys():
-        if _is_node_action_with_duplicated_reach(action, deduplicated_actions, evaluated_actions):
+        if not _is_node_action_with_duplicated_reach(action, deduplicated_actions, evaluated_actions):
             deduplicated_actions.add(action)
         elif debug.debug_level() > debug.LogLevel.NORMAL:
             print(f">>> Dropped action {action.name} - considered duplicate")
