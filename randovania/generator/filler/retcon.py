@@ -11,6 +11,7 @@ from randovania.game_description.assignment import PickupTarget
 from randovania.game_description.pickup.pickup_entry import StartingPickupBehavior
 from randovania.generator import reach_lib
 from randovania.generator.filler import filler_logging
+from randovania.generator.filler.action import Action
 from randovania.generator.filler.filler_library import UnableToGenerate, UncollectedState
 from randovania.generator.filler.filler_logging import debug_print_collect_event
 from randovania.generator.filler.weighted_locations import WeightedLocations
@@ -25,7 +26,6 @@ if TYPE_CHECKING:
     from randovania.game_description.game_patches import GamePatches
     from randovania.game_description.pickup.pickup_entry import PickupEntry
     from randovania.game_description.resources.pickup_index import PickupIndex
-    from randovania.generator.filler.action import Action
     from randovania.generator.filler.player_state import PlayerState
     from randovania.generator.filler.weights import ActionWeights
     from randovania.generator.generator_reach import GeneratorReach
@@ -276,7 +276,7 @@ def weighted_potential_actions(
             for action, evaluation in evaluated_actions.items()
         }
 
-    deduplicated_actions = set()
+    deduplicated_actions = set[Action]()
 
     for action in actions_weights.keys():
         if _is_node_action_with_duplicated_reach(action, deduplicated_actions, evaluated_actions):
