@@ -210,6 +210,23 @@ def _evaluate_action(player_state: PlayerState, action_weights: ActionWeights, a
     )
 
 
+def _reachable_for_action(action: Action, evaluated_actions: dict[Action, EvaluatedAction]) -> set[int]:
+    return evaluated_actions[action].reach.set_of_reachable_node_indices()
+
+
+def _is_node_action_with_duplicated_reach(
+    action: Action, unique_actions: set[Action], evaluated_actions: dict[Action, EvaluatedAction]
+) -> bool:
+    if not action.num_pickups:
+        return False
+
+    return not any(
+        base_action in unique_actions
+        and _reachable_for_action(action, evaluated_actions) == _reachable_for_action(base_action, evaluated_actions)
+        for base_action, _ in evaluated_actions.items()
+    )
+
+
 def weighted_potential_actions(
     player_state: PlayerState, status_update: Callable[[str], None], locations_weighted: WeightedLocations
 ) -> tuple[dict[Action, float], dict[Action, EvaluatedAction]]:
@@ -262,13 +279,7 @@ def weighted_potential_actions(
     deduplicated_actions = set()
 
     for action in actions_weights.keys():
-        if action.num_pickups or not any(
-            base_action != action
-            and base_action in deduplicated_actions
-            and base_evaluation.reach.set_of_reachable_node_indices()
-            == evaluated_actions[action].reach.set_of_reachable_node_indices()
-            for base_action, base_evaluation in evaluated_actions.items()
-        ):
+        if _is_node_action_with_duplicated_reach(action, deduplicated_actions, evaluated_actions):
             deduplicated_actions.add(action)
         elif debug.debug_level() > debug.LogLevel.NORMAL:
             print(f">>> Dropped action {action.name} - considered duplicate")
