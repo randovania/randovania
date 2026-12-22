@@ -96,7 +96,7 @@ def _hash_words() -> list[str]:
 
 def _test_data() -> randovania.game.game_test_data.GameTestData:
     return randovania.game.game_test_data.GameTestData(
-        expected_seed_hash="MM657TN2",
+        expected_seed_hash="U3FD7BC5",
         database_collectable_ignore_events=("Event91", "Event92", "Event97"),
     )
 

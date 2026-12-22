@@ -11,6 +11,7 @@ from randovania.game_description.assignment import PickupTarget
 from randovania.game_description.pickup.pickup_entry import StartingPickupBehavior
 from randovania.generator import reach_lib
 from randovania.generator.filler import filler_logging
+from randovania.generator.filler.action import Action
 from randovania.generator.filler.filler_library import UnableToGenerate, UncollectedState
 from randovania.generator.filler.filler_logging import debug_print_collect_event
 from randovania.generator.filler.weighted_locations import WeightedLocations
@@ -25,7 +26,6 @@ if TYPE_CHECKING:
     from randovania.game_description.game_patches import GamePatches
     from randovania.game_description.pickup.pickup_entry import PickupEntry
     from randovania.game_description.resources.pickup_index import PickupIndex
-    from randovania.generator.filler.action import Action
     from randovania.generator.filler.player_state import PlayerState
     from randovania.generator.filler.weights import ActionWeights
     from randovania.generator.generator_reach import GeneratorReach
@@ -210,6 +210,23 @@ def _evaluate_action(player_state: PlayerState, action_weights: ActionWeights, a
     )
 
 
+def _reachable_for_action(action: Action, evaluated_actions: dict[Action, EvaluatedAction]) -> set[int]:
+    return evaluated_actions[action].reach.set_of_reachable_node_indices()
+
+
+def _is_node_action_with_duplicated_reach(
+    action: Action, unique_actions: set[Action], evaluated_actions: dict[Action, EvaluatedAction]
+) -> bool:
+    if action.num_pickups:
+        return False
+
+    return any(
+        base_action in unique_actions
+        and _reachable_for_action(action, evaluated_actions) == _reachable_for_action(base_action, evaluated_actions)
+        for base_action, _ in evaluated_actions.items()
+    )
+
+
 def weighted_potential_actions(
     player_state: PlayerState, status_update: Callable[[str], None], locations_weighted: WeightedLocations
 ) -> tuple[dict[Action, float], dict[Action, EvaluatedAction]]:
@@ -259,10 +276,18 @@ def weighted_potential_actions(
             for action, evaluation in evaluated_actions.items()
         }
 
+    deduplicated_actions = set[Action]()
+
+    for action in actions_weights.keys():
+        if not _is_node_action_with_duplicated_reach(action, deduplicated_actions, evaluated_actions):
+            deduplicated_actions.add(action)
+        elif debug.debug_level() > debug.LogLevel.NORMAL:
+            print(f">>> Dropped action {action.name} - considered duplicate")
     # Apply offset only at the end in order to preserve when all actions are weight 0
     final_weights = {
         action: evaluated_actions[action].apply_weight_modifiers_to(base_weight)
         for action, base_weight in actions_weights.items()
+        if action in deduplicated_actions
     }
 
     if debug.debug_level() > debug.LogLevel.NORMAL:
