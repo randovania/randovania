@@ -217,7 +217,7 @@ def _reachable_for_action(action: Action, evaluated_actions: dict[Action, Evalua
 def _is_node_action_with_duplicated_reach(
     action: Action, unique_actions: set[Action], evaluated_actions: dict[Action, EvaluatedAction]
 ) -> bool:
-    if not action.num_pickups:
+    if action.num_pickups:
         return False
 
     return any(
