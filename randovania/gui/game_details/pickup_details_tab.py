@@ -12,6 +12,7 @@ from randovania.game_description.filtered_game_database_view import LayerFiltere
 from randovania.gui.game_details.game_details_tab import GameDetailsTab
 from randovania.gui.generated.pickup_details_tab_ui import Ui_PickupDetailsTab
 from randovania.gui.lib import signal_handling
+from randovania.gui.widgets.foldable import Foldable
 
 if TYPE_CHECKING:
     from randovania.game.game_enum import RandovaniaGame
@@ -23,7 +24,7 @@ if TYPE_CHECKING:
     from randovania.layout.base.base_configuration import BaseConfiguration
 
 
-class PickupSpoilerGroupBox(QtWidgets.QGroupBox):
+class PickupSpoilerGroupBox(Foldable):
     vertical_layout: QtWidgets.QVBoxLayout
 
 
@@ -149,7 +150,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
 
             pickup_button.target_player = None
             if pickup_view.area_from_node(pickup_node).is_single_pickup_in_area():
-                node_identifier = pickup_view.node_from_pickup_index(pickup_button.pickup_index).identifier
+                node_identifier = pickup_node.identifier
                 pickup_button.item_name = "/".join([node_identifier.region, node_identifier.area])
             else:
                 pickup_button.item_name = pickup_node.full_name()
@@ -176,12 +177,12 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
             nodes_in_region[region.name].append((f"{area.name} - {node.name}", node.pickup_index))
 
         for region_name in sorted(nodes_in_region.keys()):
-            group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents)
-            group_box.setTitle(region_name)
-            vertical_layout = PickupSpoilerVerticalLayout(group_box)
+            group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents, title=region_name)
+            vertical_layout = PickupSpoilerVerticalLayout()
             vertical_layout.setContentsMargins(8, 4, 8, 4)
             vertical_layout.setSpacing(2)
             group_box.vertical_layout = vertical_layout
+            group_box.set_content_layout(vertical_layout)
 
             vertical_layout.horizontal_layouts = []
             self._pickup_spoiler_region_to_group[region_name] = group_box
@@ -234,12 +235,12 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
                         )
 
         for category_name in sorted(pickups_in_pickup_category.keys()):
-            group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents)
-            group_box.setTitle(category_name)
-            vertical_layout = PickupSpoilerVerticalLayout(group_box)
+            group_box = PickupSpoilerGroupBox(self.pickup_spoiler_scroll_contents, title=category_name)
+            vertical_layout = PickupSpoilerVerticalLayout()
             vertical_layout.setContentsMargins(8, 4, 8, 4)
             vertical_layout.setSpacing(2)
             group_box.vertical_layout = vertical_layout
+            group_box.set_content_layout(vertical_layout)
 
             vertical_layout.horizontal_layouts = []
             self._pickup_spoiler_pickup_category_to_group[category_name] = group_box
