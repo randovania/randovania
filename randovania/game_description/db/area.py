@@ -86,4 +86,4 @@ class Area:
         )
 
     def is_single_pickup_in_area(self) -> bool:
-        return len([node for node in self.nodes if isinstance(node, PickupNode)]) == 1
+        return len(list(self.pickup_indices)) == 1
