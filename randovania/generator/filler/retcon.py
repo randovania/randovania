@@ -262,7 +262,7 @@ def weighted_potential_actions(
         update_for_option()
 
     actions_weights = {
-        action: _calculate_weights_for(evaluation, current_uncollected, current_unsafe_uncollected)
+        action: _calculate_weights_for(evaluation, player_state.reach, current_uncollected, current_unsafe_uncollected)
         for action, evaluation in evaluated_actions.items()
     }
 
@@ -574,6 +574,7 @@ def _calculate_all_pickup_indices_weight(player_states: list[PlayerState]) -> We
 
 def _calculate_weights_for(
     evaluation: EvaluatedAction,
+    current_reach: GeneratorReach,
     current_uncollected: UncollectedState,
     current_unsafe_uncollected: UncollectedState,
 ) -> float:
@@ -630,10 +631,10 @@ def _calculate_weights_for(
     total_weight += hints_weight
 
     # If this action fills all remaining Pickup Locations, then we prefer actions that directly unlock more locations
-    old_spots_for_pickups = len(current_uncollected.pickup_indices)
-    new_spots_for_pickups = len(potential_uncollected.pickup_indices)
-    action_consumes_all_spots = old_spots_for_pickups > 0 and old_spots_for_pickups <= evaluation.action.num_pickups
-    if action_consumes_all_spots and new_spots_for_pickups <= evaluation.action.num_pickups:
+    old_unassigned_pickups = len(UncollectedState.unassigned_pickup_indices_from_reach(current_reach))
+    potential_unassigned_pickups = len(UncollectedState.unassigned_pickup_indices_from_reach(potential_reach))
+    action_consumes_all_spots = 0 < old_unassigned_pickups <= evaluation.action.num_pickups
+    if action_consumes_all_spots and potential_unassigned_pickups <= old_unassigned_pickups:
         total_weight = 0.0
 
     return total_weight
