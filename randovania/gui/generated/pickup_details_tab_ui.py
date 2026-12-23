@@ -17,8 +17,8 @@ from PySide6.QtGui import (QBrush, QColor, QConicalGradient, QCursor,
     QPalette, QPixmap, QRadialGradient, QTransform)
 from PySide6.QtWidgets import (QAbstractItemView, QAbstractScrollArea, QApplication, QCheckBox,
     QComboBox, QGridLayout, QHeaderView, QLabel,
-    QPushButton, QScrollArea, QSizePolicy, QTableView,
-    QVBoxLayout, QWidget)
+    QPushButton, QScrollArea, QSizePolicy, QSpacerItem,
+    QTableView, QVBoxLayout, QWidget)
 
 from randovania.gui.widgets.foldable import Foldable
 
@@ -61,6 +61,10 @@ class Ui_PickupDetailsTab(object):
         self.pickup_spoiler_scroll_content_layout.setObjectName(u"pickup_spoiler_scroll_content_layout")
 
         self.verticalLayout_3.addLayout(self.pickup_spoiler_scroll_content_layout)
+
+        self.pickup_spoiler_scroll_content_spacer = QSpacerItem(20, 40, QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Expanding)
+
+        self.verticalLayout_3.addItem(self.pickup_spoiler_scroll_content_spacer)
 
         self.pickup_spoiler_scroll_area.setWidget(self.pickup_spoiler_scroll_contents)
 
