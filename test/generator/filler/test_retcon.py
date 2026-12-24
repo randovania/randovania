@@ -35,6 +35,7 @@ def test_calculate_weights_for_output(capsys, blank_pickup):
     with debug.with_level(debug.LogLevel.EXTREME):
         weight = _calculate_weights_for(
             evaluated_action,
+            reach,
             empty_uncollected,
             empty_uncollected,
         )
