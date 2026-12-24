@@ -11,7 +11,7 @@ You are responsible for everything you submit. You may use any tool you want to 
 - **Automated reply systems are not allowed.** No bots, agents or other tools may post or respond on your behalf in issues or pull requests.
 - **All contributions and communication must be in English.** If you don't speak it well, you may use any translation tool to help you.
 
-Contributions that do not follow these rules may be closed without review.
+Contributions that do not follow these rules may be closed without review. Repeat offenders may be blocked from the organization and from contributing further.
 
 ## How to write a good pull request
 
