@@ -64,6 +64,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changed: Cavern Save Access: It's now considered logical to refill your health.
 - Changed: Entrance Lobby: Climbing up from Westbound Glass Tube now considers whether you have already broken the blocks before.
 
+### Metroid Prime Hunters
+
+- Fixed: A door in Arcterra - Sic Transit locking if events in the room were completed out of order.
+
 ## [12.1.0] - 2026-12-01
 
 - Added: In an async race played in teams, every member of a team can now rename their team's worlds.
