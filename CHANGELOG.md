@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
 - Changed: The generator no longer considers actions that place multiple pickups when a subset of those pickups is also considered as an action.
 - Changed: The generator no longer considers more than one dangerous resource action among options that each reach the same nodes.
-- Added: The Spoiler: Pickups tab in the Game Details window can now switch to a view sorted by pickups rather than pickup locations.
+- Added: The Spoiler: Pickups tab in the Game Details window now has a view sorted by pickups rather than pickup locations. This view is now the default.
 - Changed: The groups in the Spoiler: Pickups tab are now foldable.
 
 ### Metroid Fusion

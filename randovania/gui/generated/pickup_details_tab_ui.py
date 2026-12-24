@@ -137,7 +137,7 @@ class Ui_PickupDetailsTab(object):
         self.pickup_spoiler_label.setToolTip(QCoreApplication.translate("PickupDetailsTab", u"Enter text to the right to filter the list below", None))
 #endif // QT_CONFIG(tooltip)
         self.pickup_spoiler_label.setText(QCoreApplication.translate("PickupDetailsTab", u"Filter locations", None))
-        self.pickup_spoiler_type_checkbox.setText(QCoreApplication.translate("PickupDetailsTab", u"Display by pickup category", None))
+        self.pickup_spoiler_type_checkbox.setText(QCoreApplication.translate("PickupDetailsTab", u"Order by pickup", None))
         pass
     # retranslateUi
 

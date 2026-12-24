@@ -79,7 +79,7 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         self.pickup_spoiler_buttons_pickup_category = []
         self._pickup_spoiler_region_to_group = {}
         self._pickup_spoiler_pickup_category_to_group = {}
-        self.is_view_by_pickup = False
+        self.is_view_by_pickup = True
 
         self.search_pickup_group.set_content_layout(self.search_pickup_layout)
         self.search_pickup_model = QtGui.QStandardItemModel(0, 4, self.root)
@@ -89,6 +89,8 @@ class PickupDetailsTab(GameDetailsTab, Ui_PickupDetailsTab):
         self.search_pickup_proxy.setFilterKeyColumn(0)
         self.search_pickup_proxy.setFilterRole(QtCore.Qt.ItemDataRole.UserRole)
         self.search_pickup_view.setModel(self.search_pickup_proxy)
+
+        self.pickup_spoiler_type_checkbox.setChecked(self.is_view_by_pickup)
 
         self.pickup_spoiler_pickup_combobox.currentTextChanged.connect(self._on_change_pickup_filter)
         self.pickup_spoiler_show_all_button.clicked.connect(self._toggle_show_all_pickup_spoiler)
