@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added: The Spoiler: Pickups tab in the Game Details window now has a view sorted by pickups rather than pickup locations. This view is now the default.
 - Changed: The groups in the Spoiler: Pickups tab are now foldable.
 
+### Factorio
+
+- Fixed: The default output path when exporting on macOS and Linux is now the mods folder in your home directory, instead of a path starting with `~` that was rejected.
+
 ### Metroid Fusion
 - Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
 
