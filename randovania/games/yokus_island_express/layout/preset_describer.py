@@ -14,9 +14,6 @@ class YokuPresetDescriber(GamePresetDescriber):
         assert isinstance(configuration, YokuConfiguration)
         template_strings = super().format_params(configuration)
 
-        # There are no tricks atm
-        template_strings.pop("Logic Settings")
-
         beacons = configuration.required_beacons
         fruit = configuration.effective_starting_fruit
         extra_message_tree = {
