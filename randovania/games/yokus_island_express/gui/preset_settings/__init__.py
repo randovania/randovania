@@ -18,8 +18,10 @@ def preset_tabs(editor: PresetEditor, window_manager: WindowManager) -> list[typ
     from randovania.gui.preset_settings.dock_weakness_distributor_tab import PresetDockWeaknessDistributor
     from randovania.gui.preset_settings.location_pool_tab import PresetLocationPool
     from randovania.gui.preset_settings.pickup_pool_tab import PresetPickupPool
+    from randovania.gui.preset_settings.trick_level_tab import PresetTrickLevel
 
     return [
+        PresetTrickLevel,
         PresetLocationPool,
         PresetYokuGoal,
         PresetPickupPool,
