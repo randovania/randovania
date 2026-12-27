@@ -1007,17 +1007,29 @@
                             }
                         },
                         "Travel to Village (Lower)": {
-                            "type": "and",
+                            "type": "resource",
                             "data": {
-                                "comment": null,
-                                "items": []
+                                "type": "events",
+                                "name": "PathCloudburstCliffs",
+                                "amount": 1,
+                                "negate": false
                             }
                         },
                         "Right half": {
                             "type": "and",
                             "data": {
-                                "comment": null,
-                                "items": []
+                                "comment": "https://youtu.be/nrR_eIaxGPs",
+                                "items": [
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "tricks",
+                                            "name": "Movement",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    }
+                                ]
                             }
                         }
                     }
@@ -1296,10 +1308,6 @@
                                 "items": []
                             }
                         },
-                        "Travel to Sleek Slabs": {
-                            "type": "template",
-                            "data": "Has Vacuum"
-                        },
                         "Pickup (Mailbox 18: Waterfall)": {
                             "type": "resource",
                             "data": {
@@ -1320,6 +1328,10 @@
                         "Right half": {
                             "type": "template",
                             "data": "Can Dive"
+                        },
+                        "Event - Path Cloudburst Cliffs": {
+                            "type": "template",
+                            "data": "Has Vacuum"
                         }
                     }
                 },
@@ -1688,6 +1700,39 @@
                     "grants_on_collect": [],
                     "connections": {
                         "Travel to Village (Upper)": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        }
+                    }
+                },
+                "Event - Path Cloudburst Cliffs": {
+                    "node_type": "event",
+                    "heal": false,
+                    "coordinates": {
+                        "x": 7384.0,
+                        "y": -17392.0,
+                        "z": 0.0
+                    },
+                    "description": "",
+                    "layers": [
+                        "default"
+                    ],
+                    "extra": {},
+                    "valid_starting_location": false,
+                    "event_name": "PathCloudburstCliffs",
+                    "grants_on_collect": [],
+                    "connections": {
+                        "Travel to Sleek Slabs": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        },
+                        "Travel to Village (Lower)": {
                             "type": "and",
                             "data": {
                                 "comment": null,
