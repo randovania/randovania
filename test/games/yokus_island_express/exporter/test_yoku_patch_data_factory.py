@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import collections
+import dataclasses
 
+from randovania.game_description.db.node_identifier import NodeIdentifier
 from randovania.games.yokus_island_express.exporter.patch_data_factory import YokuPatchDataFactory
 from randovania.games.yokus_island_express.layout import YokuCosmeticPatches
 from randovania.interface_common.worlds_configuration import WorldsConfiguration
@@ -56,6 +58,20 @@ def test_create_data_shuffled_trackers_fruit_beacons(test_files_dir, mocker) -> 
     assert items["reward_fruit_medium"] == 39
     assert data["starting_fruit"] == 50
     assert data["required_beacons"] == 2
+
+
+def test_create_data_starting_location(test_files_dir, mocker) -> None:
+    factory, data = _create_data(test_files_dir, mocker, "yokus_island_express/starter_preset.rdvgame")
+    assert data["starting_location"] == {"level": "intro_landing", "spawner": -1}
+
+    # Run
+    factory.patches = dataclasses.replace(
+        factory.patches, starting_location=NodeIdentifier.create("Peak", "Beanstalk Base", "Save Spot")
+    )
+    data = factory.create_data()
+
+    # Assert
+    assert data["starting_location"] == {"level": "peak_beanstalk_base", "spawner": 2415}
 
 
 def test_create_data_seed_hash(test_files_dir, mocker) -> None:
