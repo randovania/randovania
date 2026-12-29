@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [12.3.0] - 2027-02-??
+
+- Fixed: In a Multiworld session, the Export Game button can no longer be used for abandoned worlds.
+- Fixed: In a Multiworld session, when pressing Export Game results in an error, the export dialog no longer opens after the error message.
+
 ## [12.2.0] - 2027-01-??
 
 - Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.

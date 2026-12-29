@@ -376,6 +376,9 @@ class MultiplayerSessionUsersWidget(QtWidgets.QTreeWidget):
         patch_data = await self._session_api.create_patcher_file(
             world_uid, options.generic_per_game_options(game_enum).cosmetic_patches.as_json
         )
+        if patch_data is None:
+            return
+
         self.GameExportRequested.emit(world_uid, patch_data)
 
     #

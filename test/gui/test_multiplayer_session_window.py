@@ -981,6 +981,50 @@ async def test_on_kicked(skip_qtbot, window: MultiplayerSessionWindow, mocker, a
         window.close.assert_called_once_with()
 
 
+@pytest.mark.parametrize(
+    ("abandoned", "expected_enabled"),
+    [
+        ([], False),
+        ([False], True),
+        ([True], False),
+        ([False, True], True),
+        ([True, True], False),
+    ],
+)
+async def test_export_game_button_with_abandoned_worlds(
+    window: MultiplayerSessionWindow,
+    sample_session: MultiplayerSessionEntry,
+    abandoned: list[bool],
+    expected_enabled: bool,
+) -> None:
+    # Setup
+    own_worlds = [
+        dataclasses.replace(world, is_abandoned=is_abandoned)
+        for world, is_abandoned in zip(sample_session.worlds, abandoned, strict=False)
+    ]
+    detail = UserWorldDetail(GameConnectionStatus.InGame, datetime.datetime(2019, 1, 3, 2, 50, tzinfo=datetime.UTC))
+    window.network_client.current_user = CurrentUser(id=12, name="Player A")
+    window._session = dataclasses.replace(
+        sample_session,
+        worlds=own_worlds + sample_session.worlds[len(own_worlds) :],
+        users_list=[MultiplayerUser(12, "Player A", True, True, worlds={world.id: detail for world in own_worlds})],
+        game_details=GameDetails(seed_hash="AB12", word_hash="Chykka Required", spoiler=True),
+    )
+
+    # Run
+    window.update_game_tab()
+
+    # Assert
+    assert window.export_game_button.isEnabled() == expected_enabled
+    if len(own_worlds) > 1:
+        assert window.export_game_button.menu() is window.export_game_menu
+        assert [(action.text(), action.isEnabled()) for action in window.export_game_menu.actions()] == [
+            (world.name, not world.is_abandoned) for world in own_worlds
+        ]
+    else:
+        assert window.export_game_button.menu() is None
+
+
 async def test_game_export_listener(
     window: MultiplayerSessionWindow, mocker: pytest_mock.MockerFixture, echoes_game_description, preset_manager
 ):

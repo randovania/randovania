@@ -476,23 +476,19 @@ class MultiplayerSessionWindow(QtWidgets.QMainWindow, Ui_MultiplayerSessionWindo
             game_details = session.game_details
             self.seed_hash_label.setText(f"Seed Hash: {game_details.word_hash} ({game_details.seed_hash})")
             self.view_game_details_button.setEnabled(game_details.spoiler and not is_race)
-            if len(own_entry.worlds) > 1:
-                self.export_game_button.setEnabled(True)
+            own_worlds = [session.get_world(world_uid) for world_uid in own_entry.worlds.keys()]
+            self.export_game_button.setEnabled(any(not world.is_abandoned for world in own_worlds))
+            if len(own_worlds) > 1:
                 self.export_game_menu.clear()
                 self.export_game_button.setMenu(self.export_game_menu)
 
-                for world_uid in own_entry.worlds.keys():
-                    connect_to(
-                        self.export_game_menu.addAction(session.get_world(world_uid).name),
-                        self.users_widget.world_export,
-                        world_uid,
-                    )
+                for world in own_worlds:
+                    export_action = self.export_game_menu.addAction(world.name)
+                    export_action.setEnabled(not world.is_abandoned)
+                    connect_to(export_action, self.users_widget.world_export, world.id)
 
-            elif len(own_entry.worlds) == 1:
-                self.export_game_button.setEnabled(True)
+            elif len(own_worlds) == 1:
                 self.export_game_button.setMenu(None)
-            else:
-                self.export_game_button.setEnabled(False)
 
             # FIXME: this triggers on every meta update as opposed to just when the generation status gets updated
             # common_qt_lib.alert_user_on_generation(self, self._options)
