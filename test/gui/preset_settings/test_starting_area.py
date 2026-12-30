@@ -11,6 +11,9 @@ from randovania.game.game_enum import RandovaniaGame
 from randovania.game_description import default_database
 from randovania.game_description.db.node_identifier import NodeIdentifier
 from randovania.games.cave_story.gui.preset_settings.cs_starting_area_tab import PresetCSStartingArea
+from randovania.games.yokus_island_express.gui.preset_settings.yokus_island_express_starting_area_tab import (
+    PresetYokuStartingArea,
+)
 from randovania.gui.preset_settings.starting_area_tab import PresetMetroidStartingArea, PresetStartingArea
 from randovania.interface_common.preset_editor import PresetEditor
 from randovania.layout.base.base_configuration import StartingLocationList
@@ -123,6 +126,25 @@ def test_quick_fill_cs_classic(skip_qtbot, preset_manager):
         NodeIdentifier.create("Mimiga Village", "Arthur's House", "Room Spawn"),
         NodeIdentifier.create("Labyrinth", "Camp", "Room Spawn"),
     }
+    assert set(editor.configuration.starting_location.locations) == expected
+
+
+def test_quick_fill_yoku_save_spot(skip_qtbot, preset_manager):
+    # Setup
+    base = preset_manager.default_preset_for_game(RandovaniaGame.YOKUS_ISLAND_EXPRESS).get_preset()
+    preset = dataclasses.replace(base, uuid=uuid.UUID("b41fde84-1f57-4b79-8cd6-3e5a78077fa6"))
+    options = MagicMock()
+    editor = PresetEditor(preset, options)
+    window = PresetYokuStartingArea(editor, default_database.game_description_for(preset.game), MagicMock())
+    skip_qtbot.addWidget(window)
+
+    # Run
+    skip_qtbot.mouseClick(window.starting_area_quick_fill_save_spot, QtCore.Qt.MouseButton.LeftButton)
+
+    # Assert: every starting location except the default one is a Save Spot
+    game = window.game_description
+    expected = {node.identifier for node in game.region_list.all_nodes if node.valid_starting_location}
+    expected.remove(game.starting_location)
     assert set(editor.configuration.starting_location.locations) == expected
 
 

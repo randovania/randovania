@@ -141,6 +141,7 @@ game_data: randovania.game.data.GameData = randovania.game.data.GameData(
         what_can_randomize=(
             "All 249 locations",
             "Abilities, keys, quest items, trackers, wallet upgrades, Wickerlings and fruit",
+            "Starting locations",
         ),
         need_to_play=("Yoku's Island Express for PC (GOG/Steam/Epic)",),
     ),
