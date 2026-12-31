@@ -3,6 +3,7 @@ import json
 import uuid
 from unittest.mock import AsyncMock, MagicMock
 
+import pytest
 from PySide6 import QtWidgets
 
 from randovania.game.game_enum import RandovaniaGame
@@ -325,6 +326,24 @@ async def test_world_abandon_only(skip_qtbot, preset_manager, mocker):
 
     window._session_api.abandon_world.assert_awaited_once_with(WORLD_1, 12, False)
     register.assert_not_called()
+
+
+@pytest.mark.parametrize("request_succeeds", [False, True])
+async def test_world_export(skip_qtbot, preset_manager, request_succeeds):
+    window = _users_widget_for(skip_qtbot, _abandoned_world_session(preset_manager, claimed=False))
+    patch_data = {"some": "data"}
+    # When the request fails, the session api shows the error to the user and returns None
+    window._session_api.create_patcher_file = AsyncMock(return_value=patch_data if request_succeeds else None)
+    export_requested = MagicMock()
+    window.GameExportRequested.connect(export_requested)
+
+    await window.world_export(WORLD_1)
+
+    window._session_api.create_patcher_file.assert_awaited_once()
+    if request_succeeds:
+        export_requested.assert_called_once_with(WORLD_1, patch_data)
+    else:
+        export_requested.assert_not_called()
 
 
 def test_widgets_in_coop_session(skip_qtbot, preset_manager):

@@ -452,6 +452,7 @@ class MultiplayerSessionWindow(QtWidgets.QMainWindow, Ui_MultiplayerSessionWindo
 
         self.update_background_process_button()
         self.update_generate_game_button()
+        self.update_export_game_button()
         self.generate_game_with_spoiler_action.setEnabled(self_is_admin)
         self.generate_game_without_spoiler_action.setEnabled(self_is_admin)
         self.import_permalink_action.setEnabled(self_is_admin)
@@ -471,28 +472,10 @@ class MultiplayerSessionWindow(QtWidgets.QMainWindow, Ui_MultiplayerSessionWindo
         if session.game_details is None:
             self.seed_hash_label.setText("Seed Hash: <Game not generated>")
             self.view_game_details_button.setEnabled(False)
-            self.export_game_button.setEnabled(False)
         else:
             game_details = session.game_details
             self.seed_hash_label.setText(f"Seed Hash: {game_details.word_hash} ({game_details.seed_hash})")
             self.view_game_details_button.setEnabled(game_details.spoiler and not is_race)
-            if len(own_entry.worlds) > 1:
-                self.export_game_button.setEnabled(True)
-                self.export_game_menu.clear()
-                self.export_game_button.setMenu(self.export_game_menu)
-
-                for world_uid in own_entry.worlds.keys():
-                    connect_to(
-                        self.export_game_menu.addAction(session.get_world(world_uid).name),
-                        self.users_widget.world_export,
-                        world_uid,
-                    )
-
-            elif len(own_entry.worlds) == 1:
-                self.export_game_button.setEnabled(True)
-                self.export_game_button.setMenu(None)
-            else:
-                self.export_game_button.setEnabled(False)
 
             # FIXME: this triggers on every meta update as opposed to just when the generation status gets updated
             # common_qt_lib.alert_user_on_generation(self, self._options)
@@ -1064,6 +1047,24 @@ class MultiplayerSessionWindow(QtWidgets.QMainWindow, Ui_MultiplayerSessionWindo
         self.generate_game_button.setEnabled(is_enabled)
         self.generate_game_button.setText(text)
         self.generate_game_button.setMenu(self.generate_game_menu if has_menu else None)
+
+    def update_export_game_button(self) -> None:
+        if self._session.game_details is None:
+            self.export_game_button.setEnabled(False)
+            return
+
+        own_worlds = [self._session.get_world(world_uid) for world_uid in self.current_player_membership.worlds]
+        self.export_game_button.setEnabled(any(not world.is_abandoned for world in own_worlds))
+
+        if len(own_worlds) > 1:
+            self.export_game_menu.clear()
+            self.export_game_button.setMenu(self.export_game_menu)
+            for world in own_worlds:
+                export_action = self.export_game_menu.addAction(world.name)
+                export_action.setEnabled(not world.is_abandoned)
+                connect_to(export_action, self.users_widget.world_export, world.id)
+        else:
+            self.export_game_button.setMenu(None)
 
     def _can_cancel_generation(self) -> bool:
         return self._session.game_details is None and self._session.generation_in_progress is not None
