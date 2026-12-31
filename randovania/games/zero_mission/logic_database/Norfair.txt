@@ -16,7 +16,9 @@ Extra - room_id: [0]
   > Open Passage to Elevator to Norfair
       Any of the following:
           Screw Attack and Climb Ledges
-          Ice Beam and Can Use Springball
+          All of the following:
+              Ice Beam
+              Can Use Springball or Tunnel Climb
   > Door to Save Station (North)
       Trivial
 
@@ -44,7 +46,7 @@ Extra - room_id: [1]
   * Blue Door to Elevator to Brinstar/Door to Western Lava Corridor
   * Extra - door_idx: [3]
   > Pickup (Missile Tank)
-      Morph Ball and Power Grip
+      Tunnel Climb
   > Door to Transport to Crateria
       Morph Ball
 
@@ -149,6 +151,11 @@ Extra - room_id: [5]
   * Extra - door_idx: [10]
   > Door to Heated Missile Room
       Trivial
+  > Door to Save Station (Southeast)
+      All of the following:
+          Missiles ≥ 2 and Space Jump (Unknown Item 2) and Tunnel Climb
+          # Requirements to get past Bomb Blocks TODO: add regular Bombs + WJ
+          Can Use Power Bombs
 
 > Door to Heated Missile Room; Heals? False
   * Layers: default
@@ -199,13 +206,22 @@ Extra - room_id: [5]
   * Extra - door_idx: [16]
   > Pickup (2nd Missile Tank)
       Can Bounce in Ball and Climb Ledges
+  > Door to Ice Beam Chamber Access
+      Space Jump (Unknown Item 2) and Can Use Any Bombs and Tunnel Climb
   > Door to Kiru-Giru Larval Hall
-      Trivial
+      All of the following:
+          Missiles and Tunnel Climb
+          # To climb next to the Missile Block
+          Space Jump (Unknown Item 2) or Can Bounce in Ball
+          # To break final shot block
+          Wave Beam or Can Use Any Bombs
 
 > Door to Kiru-Giru Larval Hall; Heals? False
   * Layers: default
   * Blue Door to Kiru-Giru Larval Hall/Door to Blue-Bubble Hub
   * Extra - door_idx: [94]
+  > Door to Main Corridor
+      Speed Booster and After Boss Kiru-Giru Blockade Defeated
   > Door to Save Station (Southeast)
       Speed Booster and After Boss Kiru-Giru Blockade Defeated
   > Door to Guide Statue (Varia) (Lower)
@@ -243,6 +259,14 @@ Extra - room_id: [5]
   * Layers: default
   > Door to Main Corridor
       Can Use Bombs
+  > Door to Kiru-Giru Larval Hall
+      All of the following:
+          Knowledge (Beginner)
+          Any of the following:
+              Missiles ≥ 2 or Super Missiles ≥ 2
+              All of the following:
+                  Morph Ball
+                  Missiles or Super Missiles
   > Door to Guide Statue (Varia) (Upper)
       Trivial
 
@@ -302,7 +326,7 @@ Extra - room_id: [8]
   * Blue Door to Ice Beam Tutorial A/Door to Ice Beam Chamber
   * Extra - door_idx: [21]
   > Door to Ice Beam Chamber Access
-      Morph Ball
+      Morph Ball and Climb Ledges
 
 > Door to Ice Beam Chamber Access; Heals? False
   * Layers: default
@@ -312,11 +336,10 @@ Extra - room_id: [8]
       All of the following:
           Morph Ball
           Any of the following:
-              Can Use Any Bombs
+              Long Beam or Can Use Any Bombs
+              # Climb behind the statue and shoot out the blocks
               Wave Beam and Knowledge (Beginner)
-          Any of the following:
-              Climb High Ledges
-              Ice Beam and Climb Ledges
+          Ice Beam or Climb High Ledges
   > Pickup (Ice Beam)
       Trivial
 
@@ -436,14 +459,18 @@ Extra - room_id: [14]
   * Blue Door to Superheated Runway Access/Door to Superheated Runway
   * Extra - door_idx: [31]
   > Door to Barisute Chamber
-      Hi-Jump Boots and Varia Suit and Can Use Any Bombs
+      All of the following:
+          Varia Suit
+          Any of the following:
+              Space Jump (Unknown Item 2)
+              Speed Booster and Can Use Any Bombs and Climb Ledges
 
 > Door to Barisute Chamber; Heals? False
   * Layers: default
   * Blue Door to Barisute Chamber/Door to Superheated Runway
   * Extra - door_idx: [32]
   > Door to Superheated Runway Access
-      Varia Suit
+      Varia Suit and Climb Ledges
 
 ----------------
 Barisute Chamber
@@ -534,10 +561,14 @@ Extra - room_id: [17]
   * Blue Door to East Green Bubble Hub (Upper)/Door to Screw Attack Chamber Access
   * Extra - door_idx: [40]
   > Pickup (Missile Tank)
-      Screw Attack and Have Any Jump Upgrade
+      All of the following:
+          Screw Attack
+          Ice Beam or Have Any Jump Upgrade
   > Door to Screw Attack Chamber
       All of the following:
-          Hi-Jump Boots or Wall Jumps (Beginner)
+          # Climb over pillar
+          Ice Beam or Climb Ledges
+          # Deal with Enemies TODO: use enemy name
           Ice Beam or Screw Attack
 
 > Door to Screw Attack Chamber; Heals? False
@@ -546,8 +577,10 @@ Extra - room_id: [17]
   * Extra - door_idx: [41]
   > Door to East Green Bubble Hub (Upper)
       All of the following:
+          # Climb over pillar
+          Ice Beam or Climb Ledges
+          # Deal with enemies TODO: enemy name
           Ice Beam or Screw Attack
-          Hi-Jump Boots or Wall Jumps (Beginner)
 
 ----------------
 Screw Attack Chamber
@@ -576,18 +609,20 @@ Extra - room_id: [19]
   * Blue Door to East Green Bubble Hub (Upper)/Door to Three Rock Corridor
   * Extra - door_idx: [43]
   > Door to West Green Bubble Hub
-      Any of the following:
-          Use Space Jump
-          Morph Ball and Power Grip
+      All of the following:
+          Varia Suit
+          Any of the following:
+              Use Space Jump
+              Ice Beam and Climb High Ledges
 
 > Door to West Green Bubble Hub; Heals? False
   * Layers: default
   * Blue Door to West Green Bubble Hub/Door to Three Rock Corridor
   * Extra - door_idx: [44]
   > Door to East Green Bubble Hub (Upper)
-      Any of the following:
-          Use Space Jump
-          Morph Ball and Power Grip
+      All of the following:
+          Varia Suit
+          Climb High Ledges or Use Space Jump
 
 ----------------
 West Green Bubble Hub
@@ -600,7 +635,7 @@ Extra - room_id: [20]
   > Door to Twin Hill Room
       Trivial
   > Open Passage to Secret Tunnel
-      Missiles and Power Grip
+      Missiles and Climb High Ledges and Tunnel Climb
 
 > Door to Twin Hill Room; Heals? False
   * Layers: default
@@ -618,9 +653,9 @@ Extra - room_id: [20]
   * Blue Door to Hopping-Mad Corridor/Door to West Green Bubble Hub
   * Extra - door_idx: [47]
   > Door to Twin Hill Room
-      Trivial
+      Climb Ledges
   > Door to Lava-Filled Passage
-      Gravity Suit and Missiles and Varia Suit
+      Gravity Suit and Missiles ≥ 2 and Varia Suit
 
 > Door to Map Station; Heals? False
   * Layers: default
@@ -634,7 +669,7 @@ Extra - room_id: [20]
   * Blue Door to Lava-Filled Passage/Door to West Green Bubble Hub
   * Extra - door_idx: [125]
   > Door to Hopping-Mad Corridor
-      Gravity Suit and Missiles and Varia Suit
+      Gravity Suit and Missiles ≥ 2 and Varia Suit and Climb Ledges
 
 > Tunnel to Lava-Filled Passage; Heals? False
   * Layers: default
@@ -648,7 +683,7 @@ Extra - room_id: [20]
   * Horizontal Passage to Secret Tunnel/Open Passage to West Green Bubble Hub
   * Extra - door_idx: [131]
   > Door to Three Rock Corridor
-      Missiles
+      Missiles and Morph Ball
 
 ----------------
 Twin Hill Room
@@ -711,7 +746,7 @@ Extra - room_id: [23]
   * Blue Door to Dual Tank Chamber/Door to East Green Bubble Hub (Lower)
   * Extra - door_idx: [54]
   > Door to Vine-Infested Passage
-      Power Grip
+      Climb Ledges
 
 > Open Passage to Speed Transporter C; Heals? False
   * Layers: default
@@ -734,14 +769,16 @@ Extra - room_id: [24]
   * Blue Door to East Green Bubble Hub (Lower)/Door to Vine-Infested Passage
   * Extra - door_idx: [55]
   > Door to Illusionary Lava Pool
-      Missiles
+      # Only the red vines require missiles
+      Missiles ≥ 4 or Super Missiles ≥ 2
 
 > Door to Illusionary Lava Pool; Heals? False
   * Layers: default
   * Blue Door to Illusionary Lava Pool/Door to Vine-Infested Passage
   * Extra - door_idx: [56]
   > Door to East Green Bubble Hub (Lower)
-      Missiles
+      # Only the red vines require missiles
+      Missiles ≥ 4 or Super Missiles ≥ 2
 
 ----------------
 Illusionary Lava Pool
@@ -844,14 +881,23 @@ Extra - room_id: [29]
   * Blue Door to Save Station (South)/Door to Path of Destruction
   * Extra - door_idx: [64]
   > Door to Kiru-Giru Larval Hall
-      Morph Ball and Power Grip
+      All of the following:
+          Speed Booster
+          Wave Beam or Can Use Power Bombs
+  > Refill - Enemies
+      Varia Suit
 
 > Door to Kiru-Giru Larval Hall; Heals? False
   * Layers: default
   * Blue Door to Kiru-Giru Larval Hall/Door to Path of Destruction
   * Extra - door_idx: [91]
   > Door to Save Station (South)
-      Speed Booster and Wave Beam
+      Tunnel Climb
+
+> Refill - Enemies; Heals? True
+  * Layers: default
+  > Door to Save Station (South)
+      Trivial
 
 ----------------
 Precarious Path
@@ -869,7 +915,7 @@ Extra - room_id: [30]
   * Blue Door to Short Green Shaft/Door to Precarious Path
   * Extra - door_idx: [72]
   > Door to East Green Bubble Hub (Upper)
-      Morph Ball
+      Morph Ball or Speed Booster
 
 ----------------
 Short Green Shaft
@@ -887,7 +933,7 @@ Extra - room_id: [31]
   * Blue Door to Fire-Sea Room/Door to Short Green Shaft
   * Extra - door_idx: [74]
   > Door to Precarious Path
-      Trivial
+      Climb Ledges
 
 ----------------
 Fire-Sea Room
@@ -907,16 +953,19 @@ Extra - room_id: [32]
   * Extra - blockx: 4
   * Extra - blocky: 5
   > Door to Short Green Shaft
-      Speed Booster
+      Speed Booster or Can Bounce in Ball
 
 > Door to Short Green Shaft; Heals? False
   * Layers: default
   * Blue Door to Short Green Shaft/Door to Fire-Sea Room
   * Extra - door_idx: [75]
   > Pickup (Super Missile Tank)
-      Have Any Jump Upgrade
+      Any of the following:
+          Space Jump (Unknown Item 2)
+          # Lure the ENEMY to the left to freeze and use as a platform TODO: enemy name
+          Ice Beam and Climb Ledges
   > Pickup (Missile Tank)
-      Speed Booster
+      Space Jump (Unknown Item 2)
 
 ----------------
 Path of Vines
@@ -927,14 +976,16 @@ Extra - room_id: [33]
   * Blue Door to Save Station (Southeast)/Door to Path of Vines
   * Extra - door_idx: [65]
   > Door to Kiru-Giru Arena (FINAL)
-      Missiles
+      # Only red vines require missiles
+      Missiles ≥ 6 or Super Missiles ≥ 3
 
 > Door to Kiru-Giru Arena (FINAL); Heals? False
   * Layers: default
   * Blue Door to Kiru-Giru Arena (FINAL)/Door to Path of Vines
   * Extra - door_idx: [66]
   > Door to Save Station (Southeast)
-      Missiles
+      # Only red vines require missiles
+      Missiles ≥ 6 or Super Missiles ≥ 3
 
 > Open Passage to Broken Statue Room; Heals? False
   * Layers: default
@@ -988,8 +1039,10 @@ Extra - room_id: [36]
   > Save Station
       Trivial
 
-> Save Station; Heals? False
+> Save Station; Heals? False; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Door to Barisute Chamber
       Trivial
   > Door to East Green Bubble Hub (Upper)
@@ -1005,7 +1058,7 @@ Extra - room_id: [37]
   * Extra - blockx: 21
   * Extra - blocky: 3
   > Door to Gauntlet C
-      Trivial
+      Varia Suit
 
 > Door to Gauntlet A; Heals? False
   * Layers: default
@@ -1019,7 +1072,7 @@ Extra - room_id: [37]
   * Blue Door to Gauntlet C/Door to Gauntlet B
   * Extra - door_idx: [82]
   > Pickup (Missile Tank)
-      Trivial
+      Varia Suit
   > Door to Gauntlet A
       Varia Suit
 
@@ -1040,7 +1093,11 @@ Extra - room_id: [38]
   * Blue Door to Gauntlet B/Door to Gauntlet C
   * Extra - door_idx: [83]
   > Pickup (Super Missile Tank)
-      Can Use Bombs
+      Any of the following:
+          All of the following:
+              Can Use Bombs
+              Can Use Springball or Tunnel Climb
+          Space Jump (Unknown Item 2) and Can Use Power Bombs
 
 ----------------
 Save Station (North)
@@ -1060,8 +1117,10 @@ Extra - room_id: [39]
   > Save Station
       Trivial
 
-> Save Station; Heals? False
+> Save Station; Heals? False; Spawn Point
   * Layers: default
+  * Extra - X: 8
+  * Extra - Y: 9
   > Door to Elevator to Brinstar
       Trivial
   > Door to Main Corridor
@@ -1101,8 +1160,10 @@ Extra - room_id: [41]
   > Save Station
       Trivial
 
-> Save Station; Heals? False
+> Save Station; Heals? False; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Door to Illusionary Lava Pool
       Trivial
   > Door to Path of Destruction
@@ -1125,9 +1186,9 @@ Extra - room_id: [42, 46]
   * Blue Door to Path of Destruction/Door to Kiru-Giru Larval Hall
   * Extra - door_idx: [92]
   > Door to Blue-Bubble Hub
-      After Boss Kiru-Giru Blockade Defeated
+      After Boss Kiru-Giru Blockade Defeated and Can Bounce in Ball and Tunnel Climb
   > Event - Kill Kiru-Giru Blockade
-      Morph Ball and Power Grip and Wave Beam and Can Use Bombs
+      Wave Beam and Can Bounce in Ball and Can Use Any Bombs and Tunnel Climb
 
 > Door to Blue-Bubble Hub; Heals? False
   * Layers: default
@@ -1136,7 +1197,7 @@ Extra - room_id: [42, 46]
   > Pickup (Energy Tank)
       Missiles and After Boss Kiru-Giru Blockade Defeated
   > Door to Path of Destruction
-      Morph Ball and Power Grip and After Boss Kiru-Giru Blockade Defeated
+      After Boss Kiru-Giru Blockade Defeated and Can Bounce in Ball and Tunnel Climb
 
 > Event - Kill Kiru-Giru Blockade; Heals? False
   * Layers: default
@@ -1153,29 +1214,41 @@ Extra - room_id: [43, 34, 54]
   * Blue Door to Path of Vines/Door to Kiru-Giru Arena (FINAL)
   * Extra - door_idx: [95, 67, 123]
   > Arena
-      Trivial
+      Can Use Any Bombs
 
 > Door to Elevator to Ridley; Heals? False
   * Layers: default
   * Blue Door to Elevator to Ridley/Door to Kiru-Giru Arena (FINAL)
   * Extra - door_idx: [96, 68, 124]
   > Arena
-      Trivial
+      After Boss TODO Defeated
 
 > Open Passage to Ridley; Heals? False
   * Layers: default
   * Vertical Passage to Cocoon Cave (Upper)/Open Passage to Norfair
   * Extra - door_idx: [108]
   > Arena
-      Trivial
+      After Boss TODO Defeated and Climb High Ledges
 
 > Arena; Heals? False
   * Layers: default
-  > Door to Path of Vines
-      Trivial
   > Door to Elevator to Ridley
-      Trivial
+      After Boss TODO Defeated
   > Open Passage to Ridley
+      After Boss TODO Defeated
+  > Event - TODO
+      Any of the following:
+          Can Use Power Bombs
+          All of the following:
+              Normal Damage ≥ 300
+              Ice Beam or Space Jump (Unknown Item 2)
+              # TODO 6 vine hp (3 missiles each)
+              Missiles ≥ 25 or Super Missiles ≥ 8
+
+> Event - TODO; Heals? False
+  * Layers: default
+  * Event Boss TODO Defeated
+  > Arena
       Trivial
 
 ----------------
@@ -1189,8 +1262,10 @@ Extra - room_id: [44]
   > Save Station
       Trivial
 
-> Save Station; Heals? False
+> Save Station; Heals? False; Spawn Point
   * Layers: default
+  * Extra - X: 8
+  * Extra - Y: 9
   > Door to Ice Beam Tutorial A
       Trivial
 
@@ -1212,8 +1287,10 @@ Extra - room_id: [45]
   > Save Station
       Trivial
 
-> Save Station; Heals? False
+> Save Station; Heals? False; Spawn Point
   * Layers: default
+  * Extra - X: 9
+  * Extra - Y: 9
   > Door to Path of Vines
       Trivial
   > Door to Blue-Bubble Hub
@@ -1245,9 +1322,13 @@ Extra - room_id: [47]
   * Blue Door to Blue-Bubble Hub/Door to Ice Beam Tutorial C
   * Extra - door_idx: [101]
   > Pickup (Missile Tank)
-      Tunnel Climb
+      All of the following:
+          Tunnel Climb
+          Ice Beam or Climb High Ledges
   > Door to Guide Statue (Speed Booster)
-      Morph Ball or Power Grip
+      All of the following:
+          Climb Ledges
+          Can Use Springball or Tunnel Climb
 
 ----------------
 Broken Statue Room
@@ -1258,13 +1339,7 @@ Extra - room_id: [48]
   * Missile Door to Elevator to Ridley/Door to Broken Statue Room
   * Extra - door_idx: [103]
   > Open Passage to Path of Vines
-      All of the following:
-          Can Use Bombs
-          Any of the following:
-              Screw Attack
-              All of the following:
-                  Missiles
-                  Power Grip or Can Bounce in Ball
+      Screw Attack and Can Use Ball Launcher and Tunnel Climb
   > Open Passage to Speed Transporter A
       Trivial
 
@@ -1278,7 +1353,9 @@ Extra - room_id: [48]
   * Horizontal Passage to Speed Transporter A/Open Passage to Broken Statue Room
   * Extra - door_idx: [109]
   > Door to Elevator to Ridley
-      Have Any Jump Upgrade
+      Climb High Ledges and Tunnel Climb
+  > Open Passage to Path of Vines
+      Missiles and Can Bounce in Ball and Can Use Ball Launcher and Climb Ledges
 
 ----------------
 Superheated Runway Access
@@ -1291,7 +1368,7 @@ Extra - room_id: [49]
   > Tunnel to Hi-Jump Chamber
       All of the following:
           Varia Suit and Can Use Any Bombs
-          Power Grip or Can Use Springball
+          Ice Beam or Climb Ledges
 
 > Tunnel to Hi-Jump Chamber; Heals? False
   * Layers: default
@@ -1345,7 +1422,7 @@ Extra - room_id: [52]
   * Horizontal Passage to Speed Transporter B/Open Passage to Speed Transporter C
   * Extra - door_idx: [114]
   > Open Passage to East Green Bubble Hub (Lower)
-      Speed Booster and Can Use Bombs
+      Speed Booster and Can Use Ball Launcher
 
 > Open Passage to East Green Bubble Hub (Lower); Heals? False
   * Layers: default
@@ -1388,7 +1465,7 @@ Extra - room_id: [55]
   * Extra - blockx: 30
   * Extra - blocky: 23
   > Door to West Green Bubble Hub
-      Gravity Suit or Varia Suit
+      Gravity Suit and Varia Suit
 
 > Door to West Green Bubble Hub; Heals? False
   * Layers: default
@@ -1397,7 +1474,7 @@ Extra - room_id: [55]
   > Pickup (Power Bomb Tank)
       Gravity Suit and Missiles ≥ 3 and Varia Suit and Can Bounce in Ball and Use Space Jump
   > Pickup (Missile Tank)
-      Gravity Suit and Missiles and Morph Ball and Power Grip and Varia Suit
+      Gravity Suit and Missiles and Varia Suit and Tunnel Climb
   > Tunnel to West Green Bubble Hub
       Gravity Suit and Varia Suit and Climb Ledges
 
@@ -1406,7 +1483,7 @@ Extra - room_id: [55]
   * Tunnel to West Green Bubble Hub/Tunnel to Lava-Filled Passage
   * Extra - door_idx: [127]
   > Door to West Green Bubble Hub
-      Gravity Suit or Varia Suit
+      Gravity Suit and Varia Suit
 
 ----------------
 Secret Tunnel
