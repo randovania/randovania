@@ -1,0 +1,611 @@
+{
+    "schema_version": 44,
+    "info": {
+        "randovania_version": "12.2.0.dev189",
+        "randovania_version_git": "62356962",
+        "permalink": "DYjUJAh0OmI1aWIJOjjzPTowSIWIAMu0",
+        "has_spoiler": true,
+        "seed": 171362116,
+        "hash": "2QSAQ5B2",
+        "word_hash": "Sidehopper Sidehopper Tourian",
+        "presets": [
+            {
+                "schema_version": 122,
+                "base_preset_uuid": null,
+                "name": "Starter Preset with Layout Changes",
+                "uuid": "443a4ae8-cca2-4e35-86fe-686d86f34cd7",
+                "description": "A copy version of Starter Preset.",
+                "game": "planets_zebeth",
+                "configuration": {
+                    "trick_level": {
+                        "minimal_logic": false,
+                        "specific_levels": {}
+                    },
+                    "starting_location": [
+                        {
+                            "region": "Brinstar",
+                            "area": "Maru Mari Hall",
+                            "node": "Starting Point"
+                        }
+                    ],
+                    "available_locations": {
+                        "randomization_mode": "full",
+                        "excluded_indices": []
+                    },
+                    "standard_pickup_configuration": {
+                        "pickups_state": {
+                            "Bombs": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Screw Attack": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Varia Suit": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Hi-Jump Boots": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Ice Beam": {
+                                "num_shuffled_pickups": 2
+                            },
+                            "Wave Beam": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Long Beam": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Morph Ball": {
+                                "num_shuffled_pickups": 1
+                            },
+                            "Missile Launcher": {
+                                "num_shuffled_pickups": 1,
+                                "included_ammo": [
+                                    5
+                                ]
+                            },
+                            "Energy Tank": {
+                                "num_shuffled_pickups": 8
+                            }
+                        },
+                        "default_pickups": {},
+                        "minimum_random_starting_pickups": 0,
+                        "maximum_random_starting_pickups": 0
+                    },
+                    "ammo_pickup_configuration": {
+                        "pickups_state": {
+                            "Missile Tank": {
+                                "ammo_count": [
+                                    5
+                                ],
+                                "pickup_count": 20,
+                                "requires_main_item": true
+                            },
+                            "Big Missile Tank": {
+                                "ammo_count": [
+                                    75
+                                ],
+                                "pickup_count": 2,
+                                "requires_main_item": true
+                            }
+                        }
+                    },
+                    "damage_strictness": 1.5,
+                    "pickup_model_style": "all-visible",
+                    "pickup_model_data_source": "etm",
+                    "logical_resource_action": "randomly",
+                    "first_progression_must_be_local": false,
+                    "dock_weakness_distributor": {
+                        "types_state": {
+                            "door": {
+                                "mode": "original",
+                                "can_change_from": [
+                                    "Missile Door",
+                                    "Normal Door"
+                                ],
+                                "can_change_to": [
+                                    "Missile Door",
+                                    "Normal Door"
+                                ]
+                            }
+                        }
+                    },
+                    "single_set_for_pickups_that_solve": true,
+                    "check_if_beatable_after_base_patches": false,
+                    "logical_pickup_placement": "minimal",
+                    "hints": {
+                        "enable_random_hints": true,
+                        "enable_specific_location_hints": true,
+                        "specific_pickup_hints": {},
+                        "minimum_available_locations_for_hint_placement": 0,
+                        "minimum_location_weight_for_hint_placement": 0.0,
+                        "use_resolver_hints": false
+                    },
+                    "artifacts": {
+                        "vanilla_tourian_keys": true,
+                        "required_artifacts": 2
+                    },
+                    "energy_per_tank": 100,
+                    "warp_to_start": true,
+                    "open_missile_doors_with_one_missile": false,
+                    "allow_downward_shots": false,
+                    "allow_screw_attack_to_break_blocks": false,
+                    "remove_upper_blocks_morph_tunnel_the_overhang": true
+                }
+            }
+        ]
+    },
+    "game_modifications": [
+        {
+            "game": "planets_zebeth",
+            "starting_equipment": {
+                "pickups": [
+                    "Tourian Key 3",
+                    "Tourian Key 4",
+                    "Tourian Key 5",
+                    "Tourian Key 6",
+                    "Tourian Key 7",
+                    "Tourian Key 8",
+                    "Tourian Key 9"
+                ]
+            },
+            "starting_location": "Brinstar/Maru Mari Hall/Starting Point",
+            "dock_connections": {
+                "Brinstar/Norfair Prelude/Teleporter to Norfair": "Norfair/Norfair Entrance/Teleporter to Brinstar",
+                "Brinstar/Kraid Prelude/Teleporter to Kraid": "Kraid/Kraid Entrance/Teleporter to Brinstar",
+                "Brinstar/Tourian Prelude/Teleporter to Tourian": "Tourian/Tourian Entrance/Teleporter to Brinstar",
+                "Kraid/Kraid Entrance/Teleporter to Brinstar": "Brinstar/Kraid Prelude/Teleporter to Kraid",
+                "Norfair/Norfair Entrance/Teleporter to Brinstar": "Brinstar/Norfair Prelude/Teleporter to Norfair",
+                "Norfair/Ridley Prelude/Teleporter to Ridley": "Ridley/Ridley Entrance/Teleporter to Norfair",
+                "Ridley/Ridley Entrance/Teleporter to Norfair": "Norfair/Ridley Prelude/Teleporter to Ridley",
+                "Tourian/Tourian Entrance/Teleporter to Brinstar": "Brinstar/Tourian Prelude/Teleporter to Tourian"
+            },
+            "dock_weakness": {},
+            "locations": [
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Blue Rocks East",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 7,
+                    "pickup": "Missile Launcher",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Green Sanctuary E",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 5,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Green Sanctuary E",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 4,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Item Room (Bombs)",
+                        "node": "Pickup (Bombs)"
+                    },
+                    "index": 6,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Item Room (Ice Beam)",
+                        "node": "Pickup (Ice Beam)"
+                    },
+                    "index": 8,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Item Room (Long Beam)",
+                        "node": "Pickup (Long Beam)"
+                    },
+                    "index": 2,
+                    "pickup": "Hi-Jump Boots",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Item Room (Varia)",
+                        "node": "Pickup (Varia Suit)"
+                    },
+                    "index": 3,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Maru Mari Hall",
+                        "node": "Pickup (Morph Ball)"
+                    },
+                    "index": 0,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "Orange Corridor",
+                        "node": "Pickup (Missile Launcher)"
+                    },
+                    "index": 9,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Brinstar",
+                        "area": "The Overhang",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 1,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Acid Pier",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 34,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Arrival Chamber",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 37,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Back Storage",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 33,
+                    "pickup": "Big Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Blue Closet",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 35,
+                    "pickup": "Varia Suit",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Kraid Arena",
+                        "node": "Pickup (Big Missile Tank)"
+                    },
+                    "index": 39,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Kraid Arena",
+                        "node": "Pickup (Boss Key)"
+                    },
+                    "index": 38,
+                    "pickup": "Tourian Key 1",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Kraid Arena",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 32,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Kraid",
+                        "area": "Upper Hall",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 36,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Basalt Cache",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 22,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Bubble Cache",
+                        "node": "Pickup (Missile Tank 2)"
+                    },
+                    "index": 26,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Bubble Cache",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 25,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Bubble Wall",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 21,
+                    "pickup": "Bombs",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Fire Sea",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 17,
+                    "pickup": "Ice Beam",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Gauntlet",
+                        "node": "Pickup (Missile Tank 2)"
+                    },
+                    "index": 20,
+                    "pickup": "Screw Attack",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Gauntlet",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 19,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Hidden Cache",
+                        "node": "Pickup (Missile Tank 2)"
+                    },
+                    "index": 15,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Hidden Cache",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 14,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Item Room (High Jump)",
+                        "node": "Pickup (Hi-Jump)"
+                    },
+                    "index": 16,
+                    "pickup": "Big Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Item Room (Ice Beam)",
+                        "node": "Pickup (Ice Beam)"
+                    },
+                    "index": 10,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Item Room (Screw Attack)",
+                        "node": "Pickup (Screw Attack)"
+                    },
+                    "index": 23,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Item Room (Wave Beam)",
+                        "node": "Pickup (Wave Beam)"
+                    },
+                    "index": 24,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Path of Destruction",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 18,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Weapons Cache",
+                        "node": "Pickup (Missile Tank 2)"
+                    },
+                    "index": 12,
+                    "pickup": "Morph Ball",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Weapons Cache",
+                        "node": "Pickup (Missile Tank 3)"
+                    },
+                    "index": 13,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Norfair",
+                        "area": "Weapons Cache",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 11,
+                    "pickup": "Ice Beam",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Artificial Passage",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 28,
+                    "pickup": "Wave Beam",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Central Cache",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 31,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Infinite Gauntlet",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 30,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Lava Reliquary",
+                        "node": "Pickup (Energy Tank)"
+                    },
+                    "index": 29,
+                    "pickup": "Missile Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Purple Gauntlet",
+                        "node": "Pickup (Missile Tank)"
+                    },
+                    "index": 27,
+                    "pickup": "Energy Tank",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Ridley Arena",
+                        "node": "Pickup (Big Missile Tank)"
+                    },
+                    "index": 41,
+                    "pickup": "Long Beam",
+                    "owner": 0
+                },
+                {
+                    "node_identifier": {
+                        "region": "Ridley",
+                        "area": "Ridley Arena",
+                        "node": "Pickup (Boss Key)"
+                    },
+                    "index": 40,
+                    "pickup": "Tourian Key 2",
+                    "owner": 0
+                }
+            ],
+            "hints": {},
+            "game_specific": {}
+        }
+    ],
+    "item_order": [
+        "Missile Launcher at Brinstar/Blue Rocks East/Pickup (Energy Tank)",
+        "Bombs at Norfair/Bubble Wall/Pickup (Missile Tank)",
+        "Hi-Jump Boots at Brinstar/Item Room (Long Beam)/Pickup (Long Beam)",
+        "Morph Ball at Norfair/Weapons Cache/Pickup (Missile Tank 2)",
+        "Missile Tank at Norfair/Bubble Cache/Pickup (Missile Tank 2)",
+        "Varia Suit at Kraid/Blue Closet/Pickup (Energy Tank)",
+        "Missile Tank at Ridley/Lava Reliquary/Pickup (Energy Tank)",
+        "Missile Tank at Kraid/Kraid Arena/Pickup (Energy Tank)",
+        "Missile Tank at Brinstar/Green Sanctuary E/Pickup (Missile Tank)",
+        "Energy Tank at Brinstar/Item Room (Bombs)/Pickup (Bombs)",
+        "Ice Beam at Norfair/Fire Sea/Pickup (Energy Tank)",
+        "Energy Tank at Ridley/Infinite Gauntlet/Pickup (Missile Tank)",
+        "Energy Tank at Brinstar/The Overhang/Pickup (Energy Tank)",
+        "Big Missile Tank at Norfair/Item Room (High Jump)/Pickup (Hi-Jump)",
+        "Energy Tank at Norfair/Gauntlet/Pickup (Missile Tank)",
+        "Energy Tank at Norfair/Hidden Cache/Pickup (Missile Tank)",
+        "Energy Tank at Ridley/Purple Gauntlet/Pickup (Missile Tank)",
+        "Energy Tank at Norfair/Bubble Cache/Pickup (Missile Tank)"
+    ],
+    "checksum": "99d2442df78719924216f833b46c9d860d850a83851d2915f9ee529c2be6331e3c824feceb6a58aa9635b72e84cd2a5f894ea317f6464d3ee5e399c011646f68"
+}

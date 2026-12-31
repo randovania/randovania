@@ -24,6 +24,7 @@ class PlanetsZebethConfiguration(BaseConfiguration):
     open_missile_doors_with_one_missile: bool
     allow_downward_shots: bool
     allow_screw_attack_to_break_blocks: bool
+    remove_upper_blocks_morph_tunnel_the_overhang: bool
 
     @classmethod
     def game_enum(cls) -> RandovaniaGame:

@@ -157,6 +157,7 @@ class PlanetsZebethPatchDataFactory(PatchDataFactory[PlanetsZebethConfiguration,
 
         missile_tank_locked_text = get_locked_ammo_text("Missile Tank")
         big_missile_tank_locked_text = get_locked_ammo_text("Big Missile Tank")
+        remove_upper_blocks_morph_tunnel_the_overhang = self.configuration.remove_upper_blocks_morph_tunnel_the_overhang
 
         return {
             "starting_room": self._create_starting_location(),
@@ -173,6 +174,7 @@ class PlanetsZebethPatchDataFactory(PatchDataFactory[PlanetsZebethConfiguration,
             "allow_screw_attack_to_break_blocks": self.configuration.allow_screw_attack_to_break_blocks,
             "credits_string": self._credits_spoiler(),
             "required_amount_of_keys": required_amount_of_keys,
+            "remove_morph_requirement_for_the_overhang": remove_upper_blocks_morph_tunnel_the_overhang,
         }
 
     def _create_cosmetics(self) -> dict:

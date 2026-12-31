@@ -33,6 +33,7 @@ class PlanetsZebethBootstrap(Bootstrap[PlanetsZebethConfiguration]):
             "open_missile_doors_with_one_missile": "OpenMissileDoorWithOneMissile",
             "allow_downward_shots": "AllowDownwardShots",
             "allow_screw_attack_to_break_blocks": "AllowScrewAttackToBreakBlocks",
+            "remove_upper_blocks_morph_tunnel_the_overhang": "RemoveUpperBlocksMorphTunnelTheOverhang",
         }
 
         for name, index in logical_patches.items():
