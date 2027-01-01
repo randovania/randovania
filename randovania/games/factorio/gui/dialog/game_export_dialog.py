@@ -28,9 +28,9 @@ def get_global_user_data_dir() -> Path:
         case "Windows":
             return windows_lib.get_appdata().joinpath("Factorio")
         case "Darwin":
-            return Path("~/Library/Application Support/factorio")
+            return Path("~/Library/Application Support/factorio").expanduser()
         case "Linux":
-            return Path("~/.factorio")
+            return Path("~/.factorio").expanduser()
         case _:
             raise RuntimeError("Unsupported platform")
 
