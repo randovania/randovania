@@ -34,8 +34,8 @@ on:
     - cron: '0 16 * * 1'  # Prime 2
     - cron: '0 10 * * 3'  # Prime Hunters
     - cron: '0 16 * * 4'  # Samus Returns
-    - cron: '0 10 * * 1,5' # AM2R
-    - cron: '0 10 * * 2,6' # Fusion
+    - cron: '0 10 * * 5' # AM2R
+    - cron: '0 10 * * 6' # Fusion
 
 jobs:
   report:
@@ -49,7 +49,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           resolution-strategy: "lowest"
           enable-cache: true

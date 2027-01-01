@@ -92,8 +92,6 @@ def _construct_music_shuffle_dict(music_mode: MusicMode, rng: Random) -> dict[st
         "MESSAGE_POPUP",
         "OPERATIONS_DECK_ELEVATOR_OFFLINE_SOUND",
         "OBJECTIVE_COMPLETE",
-        "PRE_TITLE_END",
-        "EPILOGUE_END",
     ]
 
     if music_mode == MusicMode.VANILLA:

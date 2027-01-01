@@ -2158,20 +2158,12 @@
                             }
                         },
                         "Pickup (Tower's Peak Crystal)": {
-                            "type": "or",
+                            "type": "resource",
                             "data": {
-                                "comment": "TODO: Add \"Has Vacuum\" with a trick",
-                                "items": [
-                                    {
-                                        "type": "resource",
-                                        "data": {
-                                            "type": "items",
-                                            "name": "Hook",
-                                            "amount": 1,
-                                            "negate": false
-                                        }
-                                    }
-                                ]
+                                "type": "items",
+                                "name": "Hook",
+                                "amount": 1,
+                                "negate": false
                             }
                         },
                         "Pickup (Chest: Tower)": {
@@ -3844,6 +3836,13 @@
                                 "comment": null,
                                 "items": []
                             }
+                        },
+                        "Save Spot": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
                         }
                     }
                 },
@@ -3974,6 +3973,32 @@
                     },
                     "connections": {
                         "Travel to Landing Upper (Left)": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        }
+                    }
+                },
+                "Save Spot": {
+                    "node_type": "generic",
+                    "heal": false,
+                    "coordinates": {
+                        "x": -17664.0,
+                        "y": -20896.0,
+                        "z": 0.0
+                    },
+                    "description": "",
+                    "layers": [
+                        "default"
+                    ],
+                    "extra": {
+                        "spawner": 2678
+                    },
+                    "valid_starting_location": true,
+                    "connections": {
+                        "Beeline Island": {
                             "type": "and",
                             "data": {
                                 "comment": null,
@@ -4474,6 +4499,13 @@
                                 "name": "Noisemaker",
                                 "amount": 1,
                                 "negate": false
+                            }
+                        },
+                        "Save Spot": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
                             }
                         }
                     }
@@ -5189,6 +5221,32 @@
                             }
                         }
                     }
+                },
+                "Save Spot": {
+                    "node_type": "generic",
+                    "heal": false,
+                    "coordinates": {
+                        "x": 3832.0,
+                        "y": -16944.0,
+                        "z": 0.0
+                    },
+                    "description": "",
+                    "layers": [
+                        "default"
+                    ],
+                    "extra": {
+                        "spawner": 3433
+                    },
+                    "valid_starting_location": true,
+                    "connections": {
+                        "Travel to Festival": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        }
+                    }
                 }
             }
         },
@@ -5298,6 +5356,13 @@
                                 "name": "ShortcutWhiteCliff",
                                 "amount": 1,
                                 "negate": false
+                            }
+                        },
+                        "Save Spot": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
                             }
                         }
                     }
@@ -5543,6 +5608,32 @@
                             }
                         },
                         "Travel to Soaring Stone (Right)": {
+                            "type": "and",
+                            "data": {
+                                "comment": null,
+                                "items": []
+                            }
+                        }
+                    }
+                },
+                "Save Spot": {
+                    "node_type": "generic",
+                    "heal": false,
+                    "coordinates": {
+                        "x": -8648.0,
+                        "y": -18328.0,
+                        "z": 0.0
+                    },
+                    "description": "",
+                    "layers": [
+                        "default"
+                    ],
+                    "extra": {
+                        "spawner": 1412
+                    },
+                    "valid_starting_location": true,
+                    "connections": {
+                        "Travel to Left Lemur Lane": {
                             "type": "and",
                             "data": {
                                 "comment": null,

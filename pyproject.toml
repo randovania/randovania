@@ -51,7 +51,7 @@ dependencies = [
     # Versioning presets
     "dulwich>=0.24.6", # Older versions have an issue on windows when using ProcessPoolExecutor
     # error reports
-    "sentry-sdk",
+    "sentry-sdk>=3",
     # Patch GamesPatches JSON from rdvgame
     "json-delta",
     # For the Version class
@@ -80,12 +80,13 @@ exporters = [
 
     # Metroid Dread
     "open-dread-rando==2.21.0",
+    "open-dread-rando-exlaunch==1.3.0",
 
     # Metroid Fusion and Zero Mission
     "mars-patcher==0.19.0",
 
     # Metroid Planets
-    "planets-yapr==1.0.3",
+    "planets-yapr==1.1.0",
 
     # Metroid Prime 1
     "py-randomprime==1.33.2",
@@ -100,17 +101,17 @@ exporters = [
     "mp2hudcolor==1.0.14",
 
     # Metroid Prime Hunters
-    "open-prime-hunters-rando==0.15.3",
+    "open-prime-hunters-rando==0.15.4",
 
     # Metroid: Samus Returns
     "open-samus-returns-rando==3.6.2",
 
     # Yoku's Island Express
-    "open-yoku-rando==0.0.4",
+    "open-yoku-rando==1.0.0",
 ]
 
 gui = [
-    "PySide6-Essentials==6.12.0",
+    "PySide6-Essentials==6.12.1",
     "pyqtdarktheme-fork>=2.3.0",
     "markdown",
     "qasync",
@@ -128,7 +129,7 @@ gui = [
 ]
 
 server = [
-    "fastapi<0.164", # REST server
+    "fastapi<0.166", # REST server
     "jinja2", # templating
     "uvicorn[standard]", # server runner
     "itsdangerous", # for starlette SessionMiddleware
@@ -137,7 +138,7 @@ server = [
     "fastapi-socketio-handler>=0.4.0", # socketio server
 
     # monitoring
-    "sentry-sdk[fastapi]>=2.35.0",
+    "sentry-sdk[fastapi]>=3",
     "prometheus-fastapi-instrumentator",
 
     # discord auth
@@ -183,7 +184,7 @@ installer = [
 ]
 
 typing = [
-    "mypy<2.4.2",
+    "mypy<2.5.1",
     "types-aiofiles",
     "types-peewee<4",
     "types-qrcode>=8.0.0.20241004",

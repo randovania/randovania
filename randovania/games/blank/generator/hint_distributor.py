@@ -21,7 +21,7 @@ class BlankHintDistributor(HintDistributor):
     @override
     async def get_specific_location_precision_pairs(self) -> dict[NodeIdentifier, PrecisionPair]:
         c = NodeIdentifier.create
-        precision = PrecisionPair(HintLocationPrecision.DETAILED, HintItemPrecision.DETAILED)
+        precision = PrecisionPair(HintLocationPrecision.DETAILED, HintItemPrecision.DETAILED, include_owner=False)
 
         return {
             c("Intro", "Hint Room", "Hint Specific Location"): precision,

@@ -5,7 +5,70 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [12.1.0] - 2026-12-XX
+## [12.2.0] - 2027-01-??
+
+- Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.
+- Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
+- Changed: The generator no longer considers actions that place multiple pickups when a subset of those pickups is also considered as an action.
+- Changed: The generator no longer considers more than one dangerous resource action among options that each reach the same nodes.
+- Added: The Spoiler: Pickups tab in the Game Details window now has a view sorted by pickups rather than pickup locations. This view is now the default.
+- Changed: The groups in the Spoiler: Pickups tab are now foldable.
+
+### Metroid Fusion
+- Changed: The description for Jump Bombjumps now mentions in its trick description that the A-Button needs to be held for the air bombjumps to work.
+
+#### Logic Database
+
+##### Main Deck
+
+- Added: Central Reactor Core: An Intermediate Shinespark from door to Silo Checkpoint to reach Silo Catwalk or Silo Entry.
+- Changed: Climbing Habitation Deck Entrance with an Advanced Walljump and Jump extend does not require killing the Fune anymore.
+- Added: Habitation Deck Ventilation: A method to get to the top part by using an Advanced Shinespark.
+
+##### Sector 1 (SRX)
+
+- Changed: Hornoad Hole: It's now considered logical to refill your health.
+
+##### Sector 2 (TRO)
+
+- Added: Cathedral: A Beginner Jump Bombjump to break the upper Bomb Block when climbing the room.
+- Added: Cathedral: Getting out of the mini-hole from Cathedral Corridor by using a frozen Kihunter with Ludicrous Stand on Frozen Enemies, or by using an Advanced Jump Bombjump.
+- Added: Cathedral: In the upper section, climbing from next to the drop to the Bomb Block section by using a frozen Kihunter and  Advanced Stand on Frozen Enemies.
+- Changed: Cultivation Station: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Changed: Cultivation Station: Logic now doesn't expect you to rebreak the upper Bomb Blocks from below if you have already broken them from above.
+- Changed: Data Courtyard: Breaking the Bomb Blocks from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+- Added: Overgrown Spire: A way to go from Cloister to Overgrown Checkpoint by using Hi-Jump and freezing Kihunters with Advanced Stand on Frozen Enemies.
+- Changed: Overgrown Spire: Climbing from the Save Room to the upper level by freezing the Kihunter and getting up with Hi-Jump or a Walljump now only expects you to freeze the Kihunter instead of also freezing the Reo.
+- Added: Oasis Storage: A way to get the item with Bombs, an Intermediate Mid-Air Morph and a Beginner Underwater Wall Jump.
+- Changed: Ripper Tower: Getting the item with Space Jump only is now Expert Movement. Having either Screw Attack or a way to freeze the Rippers is now what makes it Advanced Movement.
+- Added: Kihunter Hallway: Added a Ludicrous Combat method of killing the Kihunters hitless with only Bombs.
+- Changed: Crumble City: Shinesparking halfway across the puzzle has been bumped down from Expert Shinesparking to Advanced.
+- Added: Overgrown Spire: Added a way to climb from the bottom level to the middle level by freezing the Kihunters without Hi-Jump, using Intermediate Walljumping and either Advanced Standing on Frozen Enemies or Expert depending on whether Diffusion is used for freezing.
+
+##### Sector 3 (PYR)
+
+- Changed: Sector 3 (PYR) Westbound Glass Tube: Breaking the Bomb Block from below with a Jump Bomb Jump is now Beginner instead of Intermediate.
+
+##### Sector 4 (AQA)
+
+- Changed: Cargo Hold: Breaking the Speed Booster blocks from the left is now trickless if you have Space Jump but no Hi-Jump.
+
+##### Sector 5 (ARC)
+
+- Fixed: Transmutation Trial: Climbing the room using the vanilla methods now requires 2 Missiles instead of 1.
+- Added: Transmutation Trial: Added a way to climb the room without Hi-Jump or Walljumps by using an Advanced Stand on Frozen Enemies.
+- Changed: Crow's Nest: The Walljump to get up to the Pirate section has been bumped to Walljump Advanced.
+
+##### Sector 6 (NOC)
+
+- Changed: Cavern Save Access: It's now considered logical to refill your health.
+- Changed: Entrance Lobby: Climbing up from Westbound Glass Tube now considers whether you have already broken the blocks before.
+
+### Metroid Prime Hunters
+
+- Fixed: A door in Arcterra - Sic Transit locking if events in the room were completed out of order.
+
+## [12.1.0] - 2026-12-01
 
 - Added: In an async race played in teams, every member of a team can now rename their team's worlds.
 - Changed: Adjusted how the generator decides on when each player should get progression in a Multiworld.
@@ -422,6 +485,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed: Typo in the knowledge trick description.
 - Fixed: Generation now takes takes into account when Open Hatches in Door Lock Rando are shuffled.
+- Changed: Removed short sounds from the title and epilogue sequences from the music shuffle pool.
 
 #### Logic Database
 

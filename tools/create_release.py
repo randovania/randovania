@@ -108,6 +108,15 @@ async def download_dotnet() -> None:
     print("Removing downloaded script")
     script_path.unlink()
 
+    if platform.system() == "Darwin":
+        remove_code_signatures(dotnet_path)
+
+
+def remove_code_signatures(folder: Path) -> None:
+    # codesign refuses to replace a broken signature (.NET 10.0.16's libclrgc.dylib). PyInstaller signs them again.
+    for library in folder.rglob("*.dylib"):
+        subprocess.run(["codesign", "--remove-signature", library], check=True)
+
 
 def remove_unnecessary_modules() -> None:
     """Removes python modules that should not be included in the final build."""

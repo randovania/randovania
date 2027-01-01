@@ -342,7 +342,7 @@ class ServerApp:
                 args = args[0]  # type: ignore[assignment] # ???
             self.logger.debug("Starting call with args %s", args)
 
-            with sentry_sdk.start_transaction(op="message", name=message) as span:
+            with sentry_sdk.start_span(name=message, attributes={"sentry.op": "message"}) as span:
                 try:
                     user = await self.get_current_user(sid)
                     ctx_who.set(user.name)
@@ -362,17 +362,17 @@ class ServerApp:
                         return error.UnsupportedClientError(error_msg).as_json
 
                 try:
-                    span.set_tag("message.error", 0)
+                    span.set_attribute("message.error", 0)
                     return {
                         "result": await callback(self, sid, *args, **kwargs),
                     }
 
                 except error.BaseNetworkError as err:
-                    span.set_tag("message.error", err.code())
+                    span.set_attribute("message.error", err.code())
                     return err.as_json
 
                 except (Exception, TypeError):
-                    span.set_tag("message.error", error.ServerError.code())
+                    span.set_attribute("message.error", error.ServerError.code())
                     self.logger.exception(
                         f"Unhandled exception while processing request for message {message}. Args: {args}"
                     )

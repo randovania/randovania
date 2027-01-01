@@ -22,6 +22,36 @@ if TYPE_CHECKING:
 
 
 MAX_CHARS_LIMIT_FOR_INGAME_MESSAGE_BOX = 33
+_RANDOMIZER_CREDITS = [
+    {"header": "Randomizer Staff"},
+    {
+        "header": "Project Lead",
+        "description": [
+            "UltiNaruto",
+        ],
+    },
+    {
+        "header": "Game Patching",
+        "description": [
+            "UltiNaruto",
+        ],
+    },
+    {
+        "header": "Logic Database",
+        "description": [
+            "UltiNaruto",
+            "hyperbola0",
+        ],
+    },
+    {
+        "header": "Additional Art",
+        "description": [
+            "UltiNaruto",
+            "",
+            "",
+        ],
+    },
+]
 
 
 class PlanetsZebethPatchDataFactory(PatchDataFactory[PlanetsZebethConfiguration, PlanetsZebethCosmeticPatches]):
@@ -170,7 +200,7 @@ class PlanetsZebethPatchDataFactory(PatchDataFactory[PlanetsZebethConfiguration,
         return RandovaniaGame.METROID_PLANETS_ZEBETH
 
     def _credits_spoiler(self) -> list:
-        spoiler = []
+        spoiler = _RANDOMIZER_CREDITS[:]
         spoiler_dict = credits_spoiler.generic_string_credits(
             self.configuration.standard_pickup_configuration,
             self.description.all_patches,
@@ -178,6 +208,9 @@ class PlanetsZebethPatchDataFactory(PatchDataFactory[PlanetsZebethConfiguration,
             PlanetsZebethHintNamer(self.description.all_patches, self.worlds_config),
             "{}",
             False,
+        )
+        spoiler.append(
+            {"header": "Major Item Locations"},
         )
         for key, value in spoiler_dict.items():
             spoiler.append(

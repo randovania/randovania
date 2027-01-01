@@ -78,7 +78,7 @@ def _hash_words() -> list[str]:
 
 def _test_data() -> randovania.game.game_test_data.GameTestData:
     return randovania.game.game_test_data.GameTestData(
-        expected_seed_hash="PXFNIPIP",
+        expected_seed_hash="II6S4M3A",
     )
 
 
@@ -141,6 +141,7 @@ game_data: randovania.game.data.GameData = randovania.game.data.GameData(
         what_can_randomize=(
             "All 249 locations",
             "Abilities, keys, quest items, trackers, wallet upgrades, Wickerlings and fruit",
+            "Starting locations",
         ),
         need_to_play=("Yoku's Island Express for PC (GOG/Steam/Epic)",),
     ),

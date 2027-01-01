@@ -56,6 +56,7 @@ a = Analysis(
         "pytest_mock.plugin",
         "pytest_localftpserver.plugin",
         "pytest_codspeed.plugin",
+        "sentry_sdk.integrations.unraisablehook",
     ],
     hookspath=[
         # https://github.com/pyinstaller/pyinstaller/issues/4040
