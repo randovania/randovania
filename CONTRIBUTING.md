@@ -1,3 +1,18 @@
+## Rules
+
+You are responsible for everything you submit. You may use any tool you want to help with your contributions (development environment, code assistants, chatbots, agents, etc.), but the following rules always apply:
+
+
+- **You must review your changes manually.** By opening a pull request, you confirm that you have personally read and understood every change in it and that you can explain and defend it during review.
+- **All commit messages must be written by a human.**
+- **Only humans may be listed as co-authors.**
+- **All pull requests must be opened by a human.**
+- **All interaction in issues and pull requests must be done by a human.** This includes descriptions, comments, review replies and reactions.
+- **Automated reply systems are not allowed.** No bots, agents or other tools may post or respond on your behalf in issues or pull requests.
+- **All contributions and communication must be in English.** If you don't speak it well, you may use any translation tool to help you.
+
+Contributions that do not follow these rules may be closed without review. Repeat offenders may be blocked from the organization and from contributing further.
+
 ## How to write a good pull request
 
 - Describe your motivation for your proposed changes
