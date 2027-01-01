@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [12.2.0] - 2027-01-??
+## [12.3.0] - 2027-02-??
+
+### Metroid Prime 2: Echoes
+
+- Added: Updated A-Kul's scan with the 2026 CGC Tournament winners.
+
+## [12.2.0] - 2027-01-01
 
 - Fixed: In Door Lock Rando, instances where only one side of the door is excluded from door lock rando, now the entire door will not be randomized.
 - Changed: Pickups and hints that are assigned before the main part of the generator now carry weight when the generator decides what to do.
