@@ -253,9 +253,10 @@ Extra - polygon: [[6712.0, -15088.0], [10320.0, -15088.0], [10320.0, -22296.0], 
   > Pickup (NPC: Cleepers)
       Noisemaker
   > Travel to Village (Lower)
-      Trivial
+      After Path Cloudburst Cliffs
   > Right half
-      Trivial
+      # https://youtu.be/nrR_eIaxGPs
+      Movement (Beginner)
 
 > Pickup (Chest: Waterfall); Heals? False
   * Layers: default
@@ -342,8 +343,6 @@ Extra - polygon: [[6712.0, -15088.0], [10320.0, -15088.0], [10320.0, -22296.0], 
       Trivial
   > Travel to Jungle (Crammed Canopy)
       Trivial
-  > Travel to Sleek Slabs
-      Has Vacuum
   > Pickup (Mailbox 18: Waterfall)
       Mail Bag
   > Pickup (Fruit 77: Waterfall Left)
@@ -352,6 +351,8 @@ Extra - polygon: [[6712.0, -15088.0], [10320.0, -15088.0], [10320.0, -22296.0], 
       Can Dive
   > Right half
       Can Dive
+  > Event - Path Cloudburst Cliffs
+      Has Vacuum
 
 > Right half; Heals? False
   * Layers: default
@@ -428,6 +429,14 @@ Extra - polygon: [[6712.0, -15088.0], [10320.0, -15088.0], [10320.0, -22296.0], 
   * Layers: default
   * Event Beeline Marrow Hills
   > Travel to Village (Upper)
+      Trivial
+
+> Event - Path Cloudburst Cliffs; Heals? False
+  * Layers: default
+  * Event Path Cloudburst Cliffs
+  > Travel to Sleek Slabs
+      Trivial
+  > Travel to Village (Lower)
       Trivial
 
 ----------------
@@ -601,6 +610,8 @@ Extra - polygon: [[20944.0, -14264.0], [29008.0, -14264.0], [29008.0, -19000.0],
       After Boss Spina
   > Event - Beeline Marrow Hills
       After Spina Quest Finished
+  > Save Spot
+      Trivial
 
 > Event - Gate Gangway Grotto; Heals? False
   * Layers: default
@@ -648,6 +659,12 @@ Extra - polygon: [[20944.0, -14264.0], [29008.0, -14264.0], [29008.0, -19000.0],
   > HQ
       Trivial
   > Beeline Marrow Hills 08
+      Trivial
+
+> Save Spot; Heals? False; Spawn Point
+  * Layers: default
+  * Extra - spawner: 4279
+  > HQ
       Trivial
 
 ----------------
@@ -868,7 +885,10 @@ Extra - polygon: [[15240.0, -19000.0], [18832.0, -19000.0], [18832.0, -21696.0],
   > Inside Hidden
       Noisemaker
   > Event - Path Shoddy Shanty
-      Noisemaker
+      Any of the following:
+          Noisemaker
+          # The flipper behind the cover on the left wall works without the Noisemaker
+          Knowledge (Beginner)
   > Event - Shortcut Shoddy Shanty
       After Shortcut Shoddy Shanty
 
@@ -1159,6 +1179,8 @@ Extra - polygon: [[18832.0, -19000.0], [24104.0, -19000.0], [24104.0, -21696.0],
       Has Vacuum
   > Event - Wickerling Beacon 5
       Trivial
+  > Save Spot
+      Trivial
 
 > Travel to Shoddy Shanty; Heals? False
   * Layers: default
@@ -1300,6 +1322,12 @@ Extra - polygon: [[18832.0, -19000.0], [24104.0, -19000.0], [24104.0, -21696.0],
   > Travel to Gangway Grotto
       Trivial
 
+> Save Spot; Heals? False; Spawn Point
+  * Layers: default
+  * Extra - spawner: 2657
+  > Travel to Gangway Grotto
+      Trivial
+
 ----------------
 Tortoise Tunnel
 Extra - level: spring_tortoise_tunnel
@@ -1346,8 +1374,9 @@ Extra - polygon: [[12704.0, -21160.0], [15240.0, -21160.0], [15240.0, -24800.0],
   > Travel to Hidden Hotspring
       Trivial
 
-> Save Spot; Heals? False
+> Save Spot; Heals? False; Spawn Point
   * Layers: default
+  * Extra - spawner: 3648
   > Travel to Jailhouse Japes
       After Path Tortoise Tunnel
   > Travel to Misty Meadow
