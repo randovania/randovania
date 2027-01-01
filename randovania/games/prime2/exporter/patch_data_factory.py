@@ -473,7 +473,7 @@ def _logbook_title_string_patches() -> list[dict[str, typing.Any]]:
 def akul_testament_string_patch(namer: HintNamer) -> list[dict[str, typing.Any]]:
     # update after each tournament! ordered from newest to oldest
     raw_champs = [
-        {"title": "CGC 2026 Champions", "name": "Storm and CatHuman"},
+        {"title": "CGC 2026 Champions", "name": "Storm and catHuman"},
         {"title": "2025 Co-op Champions", "name": "Naii the Baf, Bruh inc. and JayBee"},
         {"title": "2025 Mentor Champion", "name": "Storm"},
         {"title": "2024 Champion", "name": "Naii the Baf"},
