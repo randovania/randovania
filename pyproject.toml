@@ -114,7 +114,7 @@ gui = [
     "PySide6-Essentials==6.12.1",
     "pyqtdarktheme-fork>=2.3.0",
     "markdown",
-    "qasync",
+    "qasync<0.29", # 0.29 broke awaiting asyncSlot methods
     "natsort",
     "appdirs",
     # Minimum version compatible with PySide 6.4. 3.6 is also needed for Python 3.11
