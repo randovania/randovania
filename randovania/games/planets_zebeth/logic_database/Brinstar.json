@@ -313,12 +313,29 @@
                     "ui_custom_name": null,
                     "connections": {
                         "Door to Blue Tower": {
-                            "type": "resource",
+                            "type": "or",
                             "data": {
-                                "type": "items",
-                                "name": "Morph Ball",
-                                "amount": 1,
-                                "negate": false
+                                "comment": null,
+                                "items": [
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "items",
+                                            "name": "Morph Ball",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "misc",
+                                            "name": "RemoveUpperBlocksMorphTunnelTheOverhang",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    }
+                                ]
                             }
                         },
                         "Pickup (Energy Tank)": {
@@ -471,6 +488,15 @@
                                         "data": {
                                             "type": "items",
                                             "name": "Morph Ball",
+                                            "amount": 1,
+                                            "negate": false
+                                        }
+                                    },
+                                    {
+                                        "type": "resource",
+                                        "data": {
+                                            "type": "misc",
+                                            "name": "RemoveUpperBlocksMorphTunnelTheOverhang",
                                             "amount": 1,
                                             "negate": false
                                         }

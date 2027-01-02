@@ -85,6 +85,7 @@ game_data: randovania.game.data.GameData = randovania.game.data.GameData(
     development_state=randovania.game.development_state.DevelopmentState.STAGING,
     presets=[
         "starter_preset.rdvpreset",
+        "starter_preset_layout_changes.rdvpreset",
         "starter_preset_shuffle_keys.rdvpreset",
     ],
     faq=[
